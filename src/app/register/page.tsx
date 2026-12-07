@@ -1,98 +1,113 @@
-
-
-
-
 "use client";
 
-import { Button } from "@nextui-org/button";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Button } from "@nextui-org/button";
+import { Divider } from "@nextui-org/divider";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FieldValues, SubmitHandler } from "react-hook-form";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
-import loginValidationSchema from "@/src/schemas/logoin.schema";
-import Loading from "@/src/components/UI/Loading";
-import HTInput from "@/src/components/form/HTInput";
+import AuthShell from "@/src/components/modules/auth/AuthShell";
 import HTForm from "@/src/components/form/HTForm";
-import { useUserRegistration } from "@/src/hooks/auth.hook";
-import { useUser } from "@/src/context/user.provider";
+import HTInput from "@/src/components/form/HTInput";
+import Loading from "@/src/components/UI/Loading";
 import GoogleLoginBtn from "@/src/components/UI/buttons/GoogleLoginBtn";
-
-import { Divider } from "@nextui-org/divider";
 import GithubLoginBtn from "@/src/components/UI/buttons/GithubLoginBtn";
-import Container from "@/src/components/UI/wrapper/Container";
-import Logo from "@/src/components/UI/Logo";
+import { EyeIcon } from "@/src/components/icons";
+import { useUser } from "@/src/context/user.provider";
+import { useUserRegistration } from "@/src/hooks/auth.hook";
+import registerValidationSchema from "@/src/schemas/register.schema";
 
-const LoginPage = () => {
+export default function RegisterPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { setIsLoading: userLoading } = useUser();
   const redirect = searchParams.get("redirect");
-  const { mutate: handleUserLogin, isPending, isSuccess } = useUserRegistration();
+  const { setIsLoading: setUserLoading } = useUser();
+  const { mutate: handleRegistration, isPending, isSuccess } = useUserRegistration();
+  const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit: SubmitHandler<FieldValues> = (data) => {
-    handleUserLogin(data);
-    userLoading(true);
+    handleRegistration(data);
+    setUserLoading(true);
   };
 
   useEffect(() => {
     if (!isPending && isSuccess) {
-      if (redirect) {
-        router.push(redirect);
-      } else {
-        router.push("/");
-      }
+      router.push(redirect ?? "/");
     }
-  }, [isPending, isSuccess]);
+  }, [isPending, isSuccess, redirect, router]);
 
   return (
-    <>
+    <AuthShell mode="register">
       {isPending && <Loading />}
-      <Container>
-        <div className="flex h-[calc(100vh-200px)] w-full flex-col items-center justify-center">
-        <h3 className="my-2 text-2xl font-bold flex items-center  gap-3">Sign up with <Logo/></h3>
-          <p className="mb-4 text-default-50">
-            Welcome Back! Let&lsquo;s Get Started
-          </p>
-          <section className="flex flex-col-reverse lg:flex-row  justify-center w-full gap-3">
-            <div className="lg:w-[40%]">
-              <HTForm
-                resolver={zodResolver(loginValidationSchema)}
-                onSubmit={onSubmit}
-              >
-                <div className="py-3">
-                  <HTInput label="Name" name="username" />
-                </div>
-                <div className="py-3">
-                  <HTInput label="Email" name="email" type="email" />
-                </div>
-                <div className="py-3">
-                  <HTInput label="Password" name="password" type="password" />
-                </div>
+      <div>
+        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+          Sign up with HelpTech
+        </h2>
+        <p className="mb-5 mt-1 text-sm text-default-500">
+          Create your account. Let&apos;s Get Started
+        </p>
 
-                <Button
-                  className="my-3 w-full rounded-md bg-default-900 font-semibold text-default"
-                  size="lg"
-                  type="submit"
+        <HTForm resolver={zodResolver(registerValidationSchema)} onSubmit={onSubmit}>
+          <div className="mb-3">
+            <HTInput
+              className="w-full"
+              label="Name"
+              name="username"
+              placeholder="Your name"
+            />
+          </div>
+          <div className="mb-3">
+            <HTInput
+              className="w-full"
+              label="Email"
+              name="email"
+              placeholder="you@example.com"
+              type="email"
+            />
+          </div>
+          <div className="mb-5">
+            <HTInput
+              className="w-full"
+              endContent={
+                <button
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="text-default-500"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  type="button"
                 >
-                 Register
-                </Button>
-              </HTForm>
-              <div className="text-center">
-                Aleady have an account?{" "}
-                <Link href={"/login"}>Login</Link>
-              </div>
-            </div>
-            <div className="lg:w-[20%]">
-              <GoogleLoginBtn label="Sign in" />
-              <GithubLoginBtn label="Sign in" />
-              <Divider className="lg:hidden my-6" />
-            </div>
-          </section>
-        </div>
-      </Container>
-    </>
-  );
-};
+                  <EyeIcon />
+                </button>
+              }
+              label="Password"
+              name="password"
+              placeholder="••••••••"
+              type={showPassword ? "text" : "password"}
+            />
+          </div>
+          <Button
+            className="h-[54px] w-full rounded-xl bg-primaryColor font-semibold text-white shadow-[0_8px_24px_rgba(35,157,223,0.3)]"
+            type="submit"
+          >
+            Register
+          </Button>
+        </HTForm>
 
-export default LoginPage;
+        <div className="my-5 flex items-center gap-3 text-xs text-default-500">
+          <Divider className="flex-1" />
+          <span>or</span>
+          <Divider className="flex-1" />
+        </div>
+        <GoogleLoginBtn label="Sign up" />
+        <GithubLoginBtn label="Sign up" />
+
+        <p className="mt-5 text-center text-sm text-default-500">
+          Already have an account?{" "}
+          <Link className="font-semibold text-primaryColor" href="/login">
+            Login
+          </Link>
+        </p>
+      </div>
+    </AuthShell>
+  );
+}
