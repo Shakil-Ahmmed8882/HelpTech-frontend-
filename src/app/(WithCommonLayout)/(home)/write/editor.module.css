@@ -1,13 +1,40 @@
-/* Assuming you have a global CSS file or a CSS module */
-.jodit .jodit_wysiwyg {
-    background-color: transparent !important; /* Make the editor body transparent */
-    color: inherit; /* Ensure text color is inherited */
+.editor :global(.jodit-container:not(.jodit_inline)) {
+  border: 0 !important;
+  background: #18181b !important;
 }
 
-.jodit .jodit_toolbar {
-    background-color: rgba(255, 255, 255, 0.8); /* Optional: Make the toolbar semi-transparent */
+.editor :global(.jodit-toolbar__box) {
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: #1f1f23 !important;
+  scrollbar-width: none;
 }
 
-.jodit .jodit_toolbar button {
-    color: #000; /* Set button color for visibility */
+.editor :global(.jodit-toolbar__box::-webkit-scrollbar) {
+  display: none;
+}
+
+.editor :global(.jodit-toolbar-button__button) {
+  color: #d4d4d8 !important;
+}
+
+.editor :global(.jodit-toolbar-button__button:hover) {
+  background: #27272a !important;
+}
+
+.editor :global(.jodit-wysiwyg) {
+  min-height: 340px;
+  background: #18181b !important;
+  color: #fafafa !important;
+  font-family: Inter, sans-serif;
+}
+
+.editor :global(.jodit-wysiwyg)::before {
+  color: #71717a;
+}
+
+@media (max-width: 639px) {
+  .editor :global(.jodit-toolbar__box) {
+    white-space: nowrap;
+  }
 }

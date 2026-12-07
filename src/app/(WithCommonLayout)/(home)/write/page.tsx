@@ -6,13 +6,10 @@ import Container from "@/src/components/UI/Container";
 import PostForm from "./_component/PostForm";
 import Image from "next/image";
 import pen from "@/src/assets/images/write/pen.png";
-import { useUser } from "@/src/context/user.provider";
 
 
 const WritePage = ({redirect}:{redirect?:string | undefined}) => {
-  
-  
-
+  if (redirect) return <PostForm redirect={redirect} />;
 
   return (
     <Container>

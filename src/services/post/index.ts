@@ -12,7 +12,7 @@ export const createPost = async (postData: any) => {
     revalidateTag("POST");
     return data;
   } catch (error: any) {
-    throw new Error(error);
+    throw new Error(error?.response?.data?.message ?? error?.message ?? "Post could not be created");
   }
 };
 
