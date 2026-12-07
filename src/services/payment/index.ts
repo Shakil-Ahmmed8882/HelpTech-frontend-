@@ -26,32 +26,34 @@ export const pay = async (amount:number) => {
 
 
 
-// Fetch all posts, optionally filtered by category
-export const getAllPaymentHistories = async (searchTerm: string) => {
+export interface PaymentHistoryQuery {
+  searchTerm: string;
+  page: number;
+  limit: number;
+  sort: string;
+}
+
+export const getAllPaymentHistories = async (query: PaymentHistoryQuery) => {
   try {
     const { data } = await axiosInstance.get("/payments", {
-      params: { searchTerm },
+      params: query,
     });
-
-
-
     return data;
   } catch (error: any) {
-    throw new Error(`Failed to fetch login/logout histories: ${error?.message || error}`);
+    const message = error?.response?.data?.message || error?.message || "Request failed";
+    throw new Error(`Failed to fetch payment histories: ${message}`);
   }
 };
 
-// Fetch all posts, optionally filtered by category
-export const getAllPaymentHistoriesOfSingleUser = async (searchTerm: string) => {
+export const getAllPaymentHistoriesOfSingleUser = async (query: PaymentHistoryQuery) => {
   try {
     const { data } = await axiosInstance.get("/payments/single-user", {
-      params: { searchTerm },
+      params: query,
     });
-
-
     return data;
   } catch (error: any) {
-    throw new Error(`Failed to fetch login/logout histories: ${error?.message || error}`);
+    const message = error?.response?.data?.message || error?.message || "Request failed";
+    throw new Error(`Failed to fetch payment histories: ${message}`);
   }
 };
 
