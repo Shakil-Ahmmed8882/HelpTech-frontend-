@@ -1,23 +1,23 @@
 "use client"
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 const categories = [
   { id: 1, name: "All", tag: "all" },
-  { id: 1, name: "Technology", tag: "Technology" },
-  { id: 2, name: "Software", tag: "Software" },
-  { id: 3, name: "Health", tag: "Health" },
-  { id: 4, name: "Mindfulness", tag: "Mindfulness" },
-  { id: 5, name: "Startups", tag: "Startups" },
-  { id: 6, name: "Productivity", tag: "Productivity" },
-  { id: 7, name: "Entrepreneurship", tag: "Entrepreneurship" },
+  { id: 2, name: "Technology", tag: "Technology" },
+  { id: 3, name: "Software", tag: "Software" },
+  { id: 4, name: "Health", tag: "Health" },
+  { id: 5, name: "Mindfulness", tag: "Mindfulness" },
+  { id: 6, name: "Startups", tag: "Startups" },
+  { id: 7, name: "Productivity", tag: "Productivity" },
+  { id: 8, name: "Entrepreneurship", tag: "Entrepreneurship" },
 ];
 
 const Category = () => {
   const [activeTag, setActiveTag] = useState(categories[0].tag);
   const router = useRouter();
-  const searchParams  = useSearchParams() || ""
+  const searchParams = useSearchParams();
 
 
   const handleCategory = (category: string) => {

@@ -18,11 +18,8 @@ export const pay = async (amount:number) => {
           }
         }
       );
-      console.log({data})
-      
       return data
     } catch (error: any) {
-    console.log({error})
     throw new Error(error);
   }
 };

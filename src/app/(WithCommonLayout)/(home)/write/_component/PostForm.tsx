@@ -50,7 +50,7 @@ export default function CreatePost({redirect}:{redirect:string | undefined}) {
       tags: [data?.tags],
       images: [imageUrl],
       content,
-      isPremium:data.ispremium === "true" ? true : false
+      isPremium: data.isPremium === "true",
     };
 
     handleCreatePost(postData);

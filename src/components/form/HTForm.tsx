@@ -35,7 +35,7 @@ export default function HTForm({
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={submitHandler(onSubmit)}>{children}</form>
+      <form method="post" onSubmit={submitHandler(onSubmit)}>{children}</form>
     </FormProvider>
   );
 }
