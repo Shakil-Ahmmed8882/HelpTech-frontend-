@@ -3,7 +3,7 @@ export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
   name: "HelpTech",
-  description: "HelpTech is your beautiful place grow your tech knowledge.",
+  description: "Your beautiful place to grow your tech knowledge.",
   navItems: [
 
     {

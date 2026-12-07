@@ -12,12 +12,12 @@ const GoogleLoginBtn = ({label}:{label:string}) => {
 
   return (
     <Button
-      className="w-full mt-3 flex items-center bg-default-50"
+      className="mt-3 h-[52px] w-full justify-center gap-3 rounded-xl border border-white/10 bg-default-100 text-foreground"
       onClick={() => {
         signIn("google", { callbackUrl: redirect ? redirect : "/" });
       }}
     >
-      <Image alt="google icon" height={25} src={googleIcon} width={25} /> {label} with Google
+      <Image alt="Google" height={24} src={googleIcon} width={24} /> {label} with Google
     </Button>
   );
 };
