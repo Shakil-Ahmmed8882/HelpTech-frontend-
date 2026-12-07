@@ -10,7 +10,7 @@ function PaymentListSkeleton() {
   return (
     <div aria-label="Loading payments" className="grid gap-2.5" role="status">
       {Array.from({ length: 6 }, (_, index) => (
-        <div className="flex min-h-[88px] items-center gap-4 rounded-[18px] border border-white/10 bg-[#18181b] px-5 py-4" key={index}>
+        <div className="flex min-h-[88px] items-center gap-4 rounded-[18px] border border-default-200 bg-default-50 px-5 py-4 dark:border-white/10 dark:bg-[#18181b]" key={index}>
           <Skeleton className="h-10 w-10 shrink-0 rounded-xl" />
           <div className="grid min-w-0 flex-1 gap-2">
             <Skeleton className="h-2.5 w-32 rounded" />
@@ -27,7 +27,7 @@ function PaymentListSkeleton() {
 
 function EmptyPayments() {
   return (
-    <section className="grid min-h-[330px] justify-items-center content-center rounded-[22px] border border-white/10 bg-[#18181b] px-6 py-10 text-center">
+    <section className="grid min-h-[330px] justify-items-center content-center rounded-[22px] border border-default-200 bg-default-50 px-6 py-10 text-center dark:border-white/10 dark:bg-[#18181b]">
       <span aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-primaryColor/15 text-primaryColor">
         <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24">
           <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.8" />
@@ -86,7 +86,7 @@ export default function PaymentHistoryTable() {
             <h1 className="text-[28px] font-extrabold leading-tight tracking-[-.03em] text-foreground">Payment History</h1>
             <p className="mt-2 max-w-[640px] text-sm text-default-400">Your payments and transactions.</p>
           </div>
-          <label className="flex h-11 w-full items-center gap-2.5 rounded-xl bg-[#27272a] px-4 text-default-500 sm:mt-1 sm:w-[300px] sm:shrink-0">
+          <label className="flex h-11 w-full items-center gap-2.5 rounded-xl bg-default-100 px-4 text-default-500 dark:bg-[#27272a] sm:mt-1 sm:w-[300px] sm:shrink-0">
             <svg aria-hidden="true" className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2.2" />
               <path d="m16 16 5 5" stroke="currentColor" strokeLinecap="round" strokeWidth="2.2" />
@@ -112,7 +112,7 @@ export default function PaymentHistoryTable() {
         ) : isEmpty ? (
           <EmptyPayments />
         ) : payments.length === 0 && hasSearch ? (
-          <section className="grid min-h-[250px] justify-items-center content-center rounded-[22px] border border-white/10 bg-[#18181b] px-6 py-10 text-center">
+          <section className="grid min-h-[250px] justify-items-center content-center rounded-[22px] border border-default-200 bg-default-50 px-6 py-10 text-center dark:border-white/10 dark:bg-[#18181b]">
             <h2 className="text-base font-semibold">No payments match your search</h2>
           </section>
         ) : (
@@ -128,12 +128,12 @@ export default function PaymentHistoryTable() {
               ))}
             </div>
             {total > 0 && (
-              <div className="mt-4 flex flex-col gap-3 rounded-[18px] border border-white/10 bg-[#18181b] px-4 py-3 text-xs text-default-500 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+              <div className="mt-4 flex flex-col gap-3 rounded-[18px] border border-default-200 bg-default-50 px-4 py-3 text-xs text-default-500 dark:border-white/10 dark:bg-[#18181b] sm:flex-row sm:items-center sm:justify-between sm:px-5">
                 <span>{(page - 1) * 6 + 1}–{Math.min(page * 6, total)} of {total}</span>
                 <div className="flex items-center gap-3">
                   <span aria-live="polite">Page {page} of {pageCount}</span>
-                  <button aria-label="Previous page" className="rounded-lg border border-white/10 px-3 py-1.5 text-foreground transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40" disabled={page <= 1} onClick={() => setPage((current) => current - 1)} type="button">Previous</button>
-                  <button aria-label="Next page" className="rounded-lg border border-white/10 px-3 py-1.5 text-foreground transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40" disabled={page >= pageCount} onClick={() => setPage((current) => current + 1)} type="button">Next</button>
+                  <button aria-label="Previous page" className="rounded-lg border border-default-200 px-3 py-1.5 text-foreground transition-colors hover:bg-default-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:hover:bg-white/5" disabled={page <= 1} onClick={() => setPage((current) => current - 1)} type="button">Previous</button>
+                  <button aria-label="Next page" className="rounded-lg border border-default-200 px-3 py-1.5 text-foreground transition-colors hover:bg-default-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:hover:bg-white/5" disabled={page >= pageCount} onClick={() => setPage((current) => current + 1)} type="button">Next</button>
                 </div>
               </div>
             )}

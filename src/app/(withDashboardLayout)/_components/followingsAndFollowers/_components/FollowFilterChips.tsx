@@ -21,8 +21,8 @@ export default function FollowFilterChips({
           aria-pressed={activeFilter === value}
           className={`rounded-full border px-4 py-[7px] text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor ${
             activeFilter === value
-              ? "border-white bg-white text-black"
-              : "border-white/10 text-default-500 hover:border-white/25 hover:text-foreground"
+              ? "border-primaryColor bg-primaryColor text-white dark:border-white dark:bg-white dark:text-black"
+              : "border-default-200 text-default-500 hover:border-default-300 hover:text-foreground dark:border-white/10 dark:hover:border-white/25"
           }`}
           key={value}
           onClick={() => onChange(value)}

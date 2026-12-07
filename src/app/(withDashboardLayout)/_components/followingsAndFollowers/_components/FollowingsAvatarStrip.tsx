@@ -14,7 +14,7 @@ export default function FollowingsAvatarStrip({
   users: FollowProfile[];
 }) {
   return (
-    <section className="mb-[18px] flex min-w-0 items-center gap-4 rounded-[22px] border border-white/10 bg-[#18181b] px-5 py-5 sm:gap-[22px] sm:px-6 sm:py-[22px]">
+    <section className="mb-[18px] flex min-w-0 items-center gap-4 rounded-[22px] border border-default-200 bg-default-50 px-5 py-5 dark:border-white/10 dark:bg-[#18181b] sm:gap-[22px] sm:px-6 sm:py-[22px]">
       <h2 className="w-[84px] shrink-0 text-sm font-bold">Followings</h2>
       {isLoading ? (
         <div aria-label="Loading followed people" className="flex min-w-0 flex-1 gap-6 overflow-hidden" role="status">

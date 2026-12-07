@@ -40,7 +40,7 @@ function ChevronIcon({ expanded }: { expanded: boolean }) {
 
 function DetailTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="grid min-w-0 gap-2.5 rounded-[14px] bg-[#1f1f23] p-3.5">
+    <div className="grid min-w-0 gap-2.5 rounded-[14px] bg-default-100 p-3.5 dark:bg-[#1f1f23]">
       <span className="text-[11px] font-semibold uppercase tracking-[.08em] text-default-500">{label}</span>
       <span className="break-all text-sm font-medium text-foreground">{value}</span>
     </div>
@@ -78,7 +78,7 @@ export default function PaymentRow({
   };
 
   return (
-    <article className={`overflow-hidden rounded-[18px] border bg-[#18181b] transition-colors duration-150 ${expanded ? "border-primaryColor/55" : "border-white/10 hover:border-white/20"}`}>
+    <article className={`overflow-hidden rounded-[18px] border bg-default-50 transition-colors duration-150 dark:bg-[#18181b] ${expanded ? "border-primaryColor/55" : "border-default-200 hover:border-default-300 dark:border-white/10 dark:hover:border-white/20"}`}>
       <div className="flex min-h-[88px] items-center gap-3 px-4 py-4 sm:gap-[18px] sm:px-[22px]">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primaryColor/15 text-primaryColor"><ReceiptIcon /></span>
         <div className="grid min-w-0 flex-1 gap-1">
@@ -96,7 +96,7 @@ export default function PaymentRow({
             </button>
             <button
               aria-label="Copy transaction ID"
-              className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-default-500 transition-colors hover:bg-white/5 hover:text-primaryColor focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor disabled:opacity-40"
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-primaryColor dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor disabled:opacity-40"
               disabled={!payment.transactionID || copying}
               onClick={(event) => void copyTransactionId(event)}
               title="Copy transaction ID"
@@ -110,7 +110,7 @@ export default function PaymentRow({
         </div>
         <button aria-controls={detailsId} aria-expanded={expanded} aria-label={`${expanded ? "Collapse" : "Expand"} payment details for ${payment.transactionID || "payment"}`} className="hidden w-[170px] items-center gap-2 text-left text-xs text-default-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor lg:flex" onClick={onToggle} type="button"><TimeIcon />{date}</button>
         <button aria-controls={detailsId} aria-expanded={expanded} aria-label={`${expanded ? "Collapse" : "Expand"} payment details for ${payment.transactionID || "payment"}`} className="hidden w-[110px] shrink-0 justify-end text-left text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor sm:flex" onClick={onToggle} type="button">{amount}</button>
-        <button aria-controls={detailsId} aria-expanded={expanded} aria-label={`${expanded ? "Collapse" : "Expand"} payment details for ${payment.transactionID || "payment"}`} className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-[#27272a] text-default-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor" onClick={onToggle} type="button"><ChevronIcon expanded={expanded} /></button>
+        <button aria-controls={detailsId} aria-expanded={expanded} aria-label={`${expanded ? "Collapse" : "Expand"} payment details for ${payment.transactionID || "payment"}`} className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-default-100 text-default-400 dark:bg-[#27272a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor" onClick={onToggle} type="button"><ChevronIcon expanded={expanded} /></button>
       </div>
 
       <div className={expanded ? "grid grid-cols-1 gap-3 px-4 pb-4 sm:grid-cols-2 sm:px-[22px] sm:pb-[22px] lg:grid-cols-4" : "hidden"} id={detailsId}>

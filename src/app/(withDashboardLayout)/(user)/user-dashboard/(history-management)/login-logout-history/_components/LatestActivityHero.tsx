@@ -33,7 +33,7 @@ export default function LatestActivityHero({
 }) {
   if (isLoading) {
     return (
-      <section aria-label="Latest activity loading" className="flex min-h-[174px] items-center gap-6 rounded-[22px] border border-white/10 bg-[#18181b] p-7 sm:p-8" role="status">
+      <section aria-label="Latest activity loading" className="flex min-h-[174px] items-center gap-6 rounded-[22px] border border-default-200 bg-default-50 p-7 dark:border-white/10 dark:bg-[#18181b] sm:p-8" role="status">
         <Skeleton className="h-[76px] w-[76px] shrink-0 rounded-full" />
         <div className="min-w-0 flex-1">
           <Skeleton className="h-7 w-20 rounded-full" />
@@ -48,7 +48,7 @@ export default function LatestActivityHero({
 
   if (!activity) {
     return (
-      <section aria-label="Latest activity" className="flex min-h-[174px] items-center gap-5 rounded-[22px] border border-white/10 bg-[#18181b] p-6 sm:gap-[22px] sm:p-[30px]">
+      <section aria-label="Latest activity" className="flex min-h-[174px] items-center gap-5 rounded-[22px] border border-default-200 bg-default-50 p-6 dark:border-white/10 dark:bg-[#18181b] sm:gap-[22px] sm:p-[30px]">
         <span aria-hidden="true" className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-default-100 text-default-500 sm:h-[76px] sm:w-[76px]">
           <DetailIcon kind="time" />
         </span>
@@ -72,7 +72,7 @@ export default function LatestActivityHero({
   const identity = activity.name || activity.email || "—";
 
   return (
-    <section className="flex min-w-0 items-center gap-5 rounded-[22px] border border-white/10 bg-[linear-gradient(120deg,rgba(34,197,94,.16),rgba(35,157,223,.16)_60%,rgba(124,58,237,.16))] p-6 sm:gap-[22px] sm:p-[30px]">
+    <section className="flex min-w-0 items-center gap-5 rounded-[22px] border border-default-200 bg-default-50 bg-[linear-gradient(120deg,rgba(34,197,94,.16),rgba(35,157,223,.16)_60%,rgba(124,58,237,.16))] p-6 dark:border-white/10 dark:bg-[#18181b] sm:gap-[22px] sm:p-[30px]">
       <span className={`grid h-16 w-16 shrink-0 place-items-center rounded-full sm:h-[76px] sm:w-[76px] ${actionStyle}`}>
         <ActivityArrow actionType={activity.actionType} />
       </span>

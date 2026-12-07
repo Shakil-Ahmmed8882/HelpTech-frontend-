@@ -35,12 +35,12 @@ function ActionPill({ actionType }: { actionType: "login" | "logout" }) {
 
 function TableSkeleton() {
   return (
-    <div aria-label="Loading sign-in activity" className="overflow-x-auto rounded-[20px] border border-white/10 bg-[#18181b]" role="status">
-      <div className="hidden h-11 min-w-[680px] grid-cols-[1.1fr_1.6fr_1.3fr_1.3fr_1.4fr] items-center gap-4 border-b border-white/10 px-5 sm:grid lg:min-w-0 lg:grid-cols-[1.1fr_1.6fr_1.2fr_1.3fr_1.3fr_1.4fr]">
+    <div aria-label="Loading sign-in activity" className="overflow-x-auto rounded-[20px] border border-default-200 bg-default-50 dark:border-white/10 dark:bg-[#18181b]" role="status">
+      <div className="hidden h-11 min-w-[680px] grid-cols-[1.1fr_1.6fr_1.3fr_1.3fr_1.4fr] items-center gap-4 border-b border-default-200 px-5 dark:border-white/10 sm:grid lg:min-w-0 lg:grid-cols-[1.1fr_1.6fr_1.2fr_1.3fr_1.3fr_1.4fr]">
         {Array.from({ length: 6 }, (_, index) => <Skeleton className={`h-2.5 w-16 rounded ${index === 2 ? "hidden lg:block" : ""}`} key={index} />)}
       </div>
       {Array.from({ length: 6 }, (_, index) => (
-        <div className="grid gap-3 border-b border-white/10 px-5 py-4 last:border-0 sm:h-[58px] sm:min-w-[680px] sm:grid-cols-[1.1fr_1.6fr_1.3fr_1.3fr_1.4fr] sm:items-center sm:gap-4 lg:min-w-0 lg:grid-cols-[1.1fr_1.6fr_1.2fr_1.3fr_1.3fr_1.4fr]" key={index}>
+        <div className="grid gap-3 border-b border-default-200 px-5 py-4 last:border-0 dark:border-white/10 sm:h-[58px] sm:min-w-[680px] sm:grid-cols-[1.1fr_1.6fr_1.3fr_1.3fr_1.4fr] sm:items-center sm:gap-4 lg:min-w-0 lg:grid-cols-[1.1fr_1.6fr_1.2fr_1.3fr_1.3fr_1.4fr]" key={index}>
           <Skeleton className="h-6 w-24 rounded-full" />
           <Skeleton className="h-3 w-full rounded" />
           <Skeleton className="hidden h-3 w-3/4 rounded lg:block" />
@@ -65,7 +65,7 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
 
 function NoMatches({ onClear }: { onClear: () => void }) {
   return (
-    <div className="grid min-h-[190px] justify-items-center content-center rounded-[20px] border border-white/10 bg-[#18181b] p-6 text-center">
+    <div className="grid min-h-[190px] justify-items-center content-center rounded-[20px] border border-default-200 bg-default-50 p-6 text-center dark:border-white/10 dark:bg-[#18181b]">
       <h2 className="text-base font-semibold">No activity matches your search</h2>
       <button className="mt-3 text-sm font-semibold text-primaryColor underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor" onClick={onClear} type="button">Clear</button>
     </div>
@@ -125,9 +125,9 @@ export default function ActivityTable({
   const end = Math.min(page * pageSize, total);
 
   return (
-    <section aria-label="Sign-in activity" className="overflow-hidden rounded-[20px] border border-white/10 bg-[#18181b]">
+    <section aria-label="Sign-in activity" className="overflow-hidden rounded-[20px] border border-default-200 bg-default-50 dark:border-white/10 dark:bg-[#18181b]">
       <div className="hidden overflow-x-auto sm:block">
-        <div className="grid h-11 min-w-[680px] grid-cols-[1.1fr_1.6fr_1.3fr_1.3fr_1.4fr] items-center gap-4 border-b border-white/10 px-5 text-[11px] font-semibold uppercase tracking-[.08em] text-default-500 lg:min-w-0 lg:grid-cols-[1.1fr_1.6fr_1.2fr_1.3fr_1.3fr_1.4fr]">
+        <div className="grid h-11 min-w-[680px] grid-cols-[1.1fr_1.6fr_1.3fr_1.3fr_1.4fr] items-center gap-4 border-b border-default-200 px-5 text-[11px] font-semibold uppercase tracking-[.08em] text-default-500 dark:border-white/10 lg:min-w-0 lg:grid-cols-[1.1fr_1.6fr_1.2fr_1.3fr_1.3fr_1.4fr]">
           <span>Action Type</span><span>Email</span><span className="hidden lg:block">Name</span><span>IP Address</span><span>Device</span><span>Date</span>
         </div>
         {activities.map((activity) => {
@@ -135,7 +135,7 @@ export default function ActivityTable({
           const ip = firstIpAddress(activity.ip);
           const device = activity.device || "Unknown";
           return (
-            <div className="grid min-h-[58px] min-w-[680px] grid-cols-[1.1fr_1.6fr_1.3fr_1.3fr_1.4fr] items-center gap-4 border-b border-white/10 px-5 py-3 text-xs text-default-400 transition-colors duration-150 last:border-0 hover:bg-white/[.035] lg:min-w-0 lg:grid-cols-[1.1fr_1.6fr_1.2fr_1.3fr_1.3fr_1.4fr]" key={activity._id}>
+            <div className="grid min-h-[58px] min-w-[680px] grid-cols-[1.1fr_1.6fr_1.3fr_1.3fr_1.4fr] items-center gap-4 border-b border-default-200 px-5 py-3 text-xs text-default-400 transition-colors duration-150 last:border-0 hover:bg-default-100 dark:border-white/10 dark:hover:bg-white/[.035] lg:min-w-0 lg:grid-cols-[1.1fr_1.6fr_1.2fr_1.3fr_1.3fr_1.4fr]" key={activity._id}>
               <ActionPill actionType={activity.actionType} />
               <span className="flex min-w-0 items-center gap-2 truncate" title={activity.email}><MailIcon />{activity.email || "—"}</span>
               <span className="hidden min-w-0 truncate text-foreground lg:block" title={activity.name}>{activity.name || "—"}</span>
@@ -152,18 +152,18 @@ export default function ActivityTable({
       </div>
 
       {total > 0 && (
-        <div className="flex flex-col gap-3 border-t border-white/10 px-4 py-4 text-xs text-default-500 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex flex-col gap-3 border-t border-default-200 px-4 py-4 text-xs text-default-500 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <span>{start}–{end} of {total}</span>
           <div className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2">
               Rows per page
-              <select aria-label="Rows per page" className="rounded-lg border border-white/10 bg-[#27272a] px-2 py-1.5 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor" onChange={(event) => onPageSizeChange(Number(event.target.value))} value={pageSize}>
+              <select aria-label="Rows per page" className="rounded-lg border border-default-200 bg-default-100 px-2 py-1.5 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor dark:border-white/10 dark:bg-[#27272a]" onChange={(event) => onPageSizeChange(Number(event.target.value))} value={pageSize}>
                 {[10, 25, 50].map((size) => <option key={size} value={size}>{size}</option>)}
               </select>
             </label>
             <span aria-live="polite">Page {page} of {pageCount}</span>
-            <button aria-label="Previous page" className="rounded-lg border border-white/10 px-3 py-1.5 text-foreground transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40" disabled={page <= 1} onClick={() => onPageChange(page - 1)} type="button">Previous</button>
-            <button aria-label="Next page" className="rounded-lg border border-white/10 px-3 py-1.5 text-foreground transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40" disabled={page >= pageCount} onClick={() => onPageChange(page + 1)} type="button">Next</button>
+            <button aria-label="Previous page" className="rounded-lg border border-default-200 px-3 py-1.5 text-foreground transition-colors hover:bg-default-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:hover:bg-white/5" disabled={page <= 1} onClick={() => onPageChange(page - 1)} type="button">Previous</button>
+            <button aria-label="Next page" className="rounded-lg border border-default-200 px-3 py-1.5 text-foreground transition-colors hover:bg-default-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:hover:bg-white/5" disabled={page >= pageCount} onClick={() => onPageChange(page + 1)} type="button">Next</button>
           </div>
         </div>
       )}

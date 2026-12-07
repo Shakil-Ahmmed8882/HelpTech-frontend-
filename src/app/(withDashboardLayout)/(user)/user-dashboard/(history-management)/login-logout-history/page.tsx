@@ -10,7 +10,7 @@ import { mostRecentActivity } from "./_components/ActivityFormatting";
 
 function EmptyActivity() {
   return (
-    <section className="grid min-h-[330px] justify-items-center content-center rounded-[22px] border border-white/10 bg-[#18181b] px-6 py-10 text-center">
+    <section className="grid min-h-[330px] justify-items-center content-center rounded-[22px] border border-default-200 bg-default-50 px-6 py-10 text-center dark:border-white/10 dark:bg-[#18181b]">
       <span aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-primaryColor/15 text-primaryColor">
         <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
@@ -60,7 +60,7 @@ export default function LoginHistoryTable() {
             <h1 className="text-[28px] font-extrabold leading-tight tracking-[-.03em] text-foreground">Login/Logout History</h1>
             <p className="mt-2 max-w-[640px] text-sm text-default-400">Every sign-in and sign-out of your account.</p>
           </div>
-          <label className="flex h-11 w-full items-center gap-2.5 rounded-xl bg-[#27272a] px-4 text-default-500 md:mt-1 md:w-[360px] md:shrink-0">
+          <label className="flex h-11 w-full items-center gap-2.5 rounded-xl bg-default-100 px-4 text-default-500 dark:bg-[#27272a] md:mt-1 md:w-[360px] md:shrink-0">
             <svg aria-hidden="true" className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
               <path d="m16.5 16.5 4.5 4.5" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />

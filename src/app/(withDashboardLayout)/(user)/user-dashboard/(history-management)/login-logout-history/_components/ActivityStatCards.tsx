@@ -25,7 +25,7 @@ export default function ActivityStatCards({
     return (
       <>
         {Array.from({ length: 2 }, (_, index) => (
-          <div aria-label="Activity summary loading" className="flex min-h-[174px] items-start gap-4 rounded-[20px] border border-white/10 bg-[#18181b] p-6" key={index} role="status">
+          <div aria-label="Activity summary loading" className="flex min-h-[174px] items-start gap-4 rounded-[20px] border border-default-200 bg-default-50 p-6 dark:border-white/10 dark:bg-[#18181b]" key={index} role="status">
             <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
             <div className="flex-1">
               <Skeleton className="h-6 w-20 rounded-full" />
@@ -45,7 +45,7 @@ export default function ActivityStatCards({
   ] as const).map(({ actionType, activity, label, empty }) => {
         const color = actionType === "login" ? "bg-green-500/15 text-green-400" : "bg-red-400/15 text-red-400";
         return (
-          <section className="flex min-h-[174px] items-start gap-4 rounded-[20px] border border-white/10 bg-[#18181b] p-6" key={actionType}>
+          <section className="flex min-h-[174px] items-start gap-4 rounded-[20px] border border-default-200 bg-default-50 p-6 dark:border-white/10 dark:bg-[#18181b]" key={actionType}>
             <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${color}`}><StatIcon actionType={actionType} /></span>
             <div className="min-w-0 flex-1">
               <span className={`inline-flex items-center rounded-full border px-[11px] py-1 text-xs font-semibold ${actionType === "login" ? "border-green-500/30 bg-green-500/10 text-green-400" : "border-red-400/30 bg-red-400/10 text-red-400"}`}>

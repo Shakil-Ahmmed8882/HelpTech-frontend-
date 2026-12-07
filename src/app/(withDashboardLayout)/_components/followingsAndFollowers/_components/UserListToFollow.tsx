@@ -35,7 +35,7 @@ export default function UserListToFollow({
       {isFollowingsLoading || usersQuery.isLoading ? (
         <ul aria-label="Loading suggested people" className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3" role="status">
           {Array.from({ length: 6 }, (_, index) => (
-            <li className="flex items-center gap-3 rounded-[18px] border border-white/10 bg-[#18181b] p-4" key={index}>
+            <li className="flex items-center gap-3 rounded-[18px] border border-default-200 bg-default-50 p-4 dark:border-white/10 dark:bg-[#18181b]" key={index}>
               <Skeleton className="h-[46px] w-[46px] shrink-0 rounded-full" />
               <div className="grid min-w-0 flex-1 gap-2">
                 <Skeleton className="h-3 w-24 rounded-full" />
@@ -58,7 +58,7 @@ export default function UserListToFollow({
           </button>
         </div>
       ) : suggestedUsers.length === 0 ? (
-        <p className="rounded-[18px] border border-white/10 bg-[#18181b] px-5 py-6 text-sm text-default-500">
+        <p className="rounded-[18px] border border-default-200 bg-default-50 px-5 py-6 text-sm text-default-500 dark:border-white/10 dark:bg-[#18181b]">
           No suggested users are available.
         </p>
       ) : (

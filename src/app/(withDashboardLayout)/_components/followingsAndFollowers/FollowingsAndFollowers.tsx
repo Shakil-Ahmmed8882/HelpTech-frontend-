@@ -38,7 +38,7 @@ function ScreenSkeleton() {
         </div>
         <Skeleton className="h-[42px] w-full rounded-xl md:w-[280px]" />
       </div>
-      <div className="mt-2 grid gap-4 rounded-[22px] border border-white/10 bg-[#18181b] p-5 sm:grid-cols-[84px_minmax(0,1fr)] sm:items-center sm:p-6">
+      <div className="mt-2 grid gap-4 rounded-[22px] border border-default-200 bg-default-50 p-5 dark:border-white/10 dark:bg-[#18181b] sm:grid-cols-[84px_minmax(0,1fr)] sm:items-center sm:p-6">
         <Skeleton className="h-4 w-20 rounded" />
         <div className="flex gap-6 overflow-hidden">
           {Array.from({ length: 10 }, (_, index) => <Skeleton className="h-16 w-16 shrink-0 rounded-full" key={index} />)}
@@ -50,7 +50,7 @@ function ScreenSkeleton() {
       </div>
       <ul aria-label="Loading people" className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3" role="status">
         {Array.from({ length: 6 }, (_, index) => (
-          <li className="flex items-center gap-3 rounded-[18px] border border-white/10 bg-[#18181b] p-4" key={index}>
+          <li className="flex items-center gap-3 rounded-[18px] border border-default-200 bg-default-50 p-4 dark:border-white/10 dark:bg-[#18181b]" key={index}>
             <Skeleton className="h-[46px] w-[46px] shrink-0 rounded-full" />
             <div className="grid min-w-0 flex-1 gap-2">
               <Skeleton className="h-3 w-24 rounded-full" />
@@ -68,7 +68,7 @@ function PeopleListSkeleton() {
   return (
     <ul aria-label="Loading people" className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3" role="status">
       {Array.from({ length: 6 }, (_, index) => (
-        <li className="flex items-center gap-3 rounded-[18px] border border-white/10 bg-[#18181b] p-4" key={index}>
+        <li className="flex items-center gap-3 rounded-[18px] border border-default-200 bg-default-50 p-4 dark:border-white/10 dark:bg-[#18181b]" key={index}>
           <Skeleton className="h-[46px] w-[46px] shrink-0 rounded-full" />
           <div className="grid min-w-0 flex-1 gap-2">
             <Skeleton className="h-3 w-24 rounded-full" />
@@ -115,7 +115,7 @@ function EmptyPeople({
   const message = kind === "followers" ? "You have no followers yet" : "You are not following anyone yet";
 
   return (
-    <section className="grid min-h-[220px] justify-items-center content-center rounded-[22px] border border-white/10 bg-[#18181b] px-5 py-8 text-center">
+    <section className="grid min-h-[220px] justify-items-center content-center rounded-[22px] border border-default-200 bg-default-50 px-5 py-8 text-center dark:border-white/10 dark:bg-[#18181b]">
       <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-full bg-primaryColor/15 text-primaryColor">
         <svg className="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
           <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM3.5 21c.2-4.4 3.7-7 8.5-7s8.3 2.6 8.5 7z" />
@@ -132,7 +132,7 @@ function EmptyPeople({
 
 function NoPeopleMatch({ onClear }: { onClear: () => void }) {
   return (
-    <section className="grid min-h-[180px] justify-items-center content-center rounded-[22px] border border-white/10 bg-[#18181b] px-5 py-8 text-center">
+    <section className="grid min-h-[180px] justify-items-center content-center rounded-[22px] border border-default-200 bg-default-50 px-5 py-8 text-center dark:border-white/10 dark:bg-[#18181b]">
       <h3 className="text-base font-bold">No people match</h3>
       <button className="mt-3 text-sm font-semibold text-primaryColor underline underline-offset-4" onClick={onClear} type="button">
         Clear filters
@@ -301,7 +301,7 @@ export default function FollowingsAndFollowers() {
           <h1 className="text-[28px] font-extrabold leading-[1.15] tracking-tight">Followers &amp; Followings</h1>
           <p className="mt-2 text-sm text-default-500">People who follow you and people you follow.</p>
         </div>
-        <div className="flex h-[42px] w-full items-center gap-2.5 rounded-xl bg-[#27272a] px-3.5 text-default-500 md:w-[280px]">
+        <div className="flex h-[42px] w-full items-center gap-2.5 rounded-xl bg-default-100 px-3.5 text-default-500 dark:bg-[#27272a] md:w-[280px]">
           <svg aria-hidden="true" className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24">
             <circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" strokeWidth="2" />
             <path d="m16 16 4.5 4.5" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
@@ -333,21 +333,21 @@ export default function FollowingsAndFollowers() {
       </div>
 
       <div className="mb-3 flex flex-col items-start justify-between gap-3 xl:flex-row xl:items-center">
-        <div aria-label="Choose followers or followings" className="inline-flex rounded-full bg-[#27272a] p-1" role="tablist">
+        <div aria-label="Choose followers or followings" className="inline-flex rounded-full bg-default-100 p-1 dark:bg-[#27272a]" role="tablist">
           {(["followers", "followings"] as const).map((tab) => {
             const selected = activeTab === tab;
             const count = tab === "followers" ? followerPeople.length : followingPeople.length;
             return (
               <button
                 aria-selected={selected}
-                className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor ${selected ? "bg-white text-black" : "text-default-500 hover:text-foreground"}`}
+                className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor ${selected ? "bg-primaryColor text-white dark:bg-white dark:text-black" : "text-default-500 hover:text-foreground"}`}
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 role="tab"
                 type="button"
               >
                 {tab === "followers" ? "Followers" : "Followings"}
-                <span className={`rounded-full px-1.5 text-[11px] ${selected ? "bg-black/10 text-black/70" : "bg-white/10 text-default-400"}`}>
+                <span className={`rounded-full px-1.5 text-[11px] ${selected ? "bg-white/15 text-white/90 dark:bg-black/10 dark:text-black/70" : "bg-default-200 text-default-500 dark:bg-white/10 dark:text-default-400"}`}>
                   {count.toLocaleString()}
                 </span>
               </button>

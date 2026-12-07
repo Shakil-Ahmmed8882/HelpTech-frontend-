@@ -35,14 +35,14 @@ export default function FollowUserTile({
   ].filter(Boolean);
 
   return (
-    <li className="flex min-w-0 items-center gap-3 rounded-[18px] border border-white/10 bg-[#18181b] px-4 py-4 transition-colors duration-150 hover:border-white/25">
+    <li className="flex min-w-0 items-center gap-3 rounded-[18px] border border-default-200 bg-default-50 px-4 py-4 transition-colors duration-150 hover:border-default-300 dark:border-white/10 dark:bg-[#18181b] dark:hover:border-white/25">
       <Avatar
         alt={user.username}
         className={`h-[46px] w-[46px] shrink-0 bg-gradient-to-br from-primaryColor to-violet-700 text-sm text-white ${
           user.isPremiumUser
             ? "ring-2 ring-amber-400 ring-offset-2 ring-offset-[#09090b]"
             : ""
-        } focus-visible:ring-2 focus-visible:ring-primaryColor focus-visible:ring-offset-2 focus-visible:ring-offset-[#18181b]`}
+        } focus-visible:ring-2 focus-visible:ring-primaryColor focus-visible:ring-offset-2 focus-visible:ring-offset-default-50 dark:focus-visible:ring-offset-[#18181b]`}
         name={user.username}
         showFallback
         src={user.profilePhoto}
@@ -84,7 +84,7 @@ export default function FollowUserTile({
             : status === "following"
               ? "border border-primaryColor/50 bg-primaryColor/10 text-primaryColor"
               : "border border-red-400/40 bg-red-400/10 text-red-300"
-        } focus-visible:ring-2 focus-visible:ring-primaryColor focus-visible:ring-offset-2 focus-visible:ring-offset-[#18181b]`}
+        } focus-visible:ring-2 focus-visible:ring-primaryColor focus-visible:ring-offset-2 focus-visible:ring-offset-default-50 dark:focus-visible:ring-offset-[#18181b]`}
         isDisabled={isPending || isDisabled}
         isLoading={isPending}
         onPress={onAction}
