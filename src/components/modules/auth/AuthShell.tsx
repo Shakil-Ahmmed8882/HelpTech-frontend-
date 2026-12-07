@@ -24,7 +24,7 @@ export default function AuthShell({
 }) {
   return (
     <main className="grid min-h-screen bg-background text-foreground lg:grid-cols-2">
-      <aside className="flex min-h-[250px] flex-col justify-center overflow-hidden bg-gradient-to-br from-[#0f3a57] to-[#0b1118] px-8 py-10 sm:px-12 lg:min-h-screen lg:px-20">
+      <aside className="flex min-h-[250px] flex-col justify-center overflow-hidden bg-gradient-to-br from-[#0f3a57] to-[#0b1118] px-8 py-10 text-white sm:px-12 lg:min-h-screen lg:px-20">
         <Image
           alt="HelpTech"
           className="mb-6 h-14 w-14 object-contain lg:mb-8 lg:h-16 lg:w-16"

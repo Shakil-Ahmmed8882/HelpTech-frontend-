@@ -18,7 +18,7 @@ import notFoundImage from "@/src/assets/images/general/404.png";
 
 function PublicPostCard({ post }: { post: IPost }) {
   return (
-    <article className="rounded-[18px] border border-white/10 bg-[#18181b] p-5 sm:p-6">
+    <article className="rounded-[18px] border border-default-200 bg-default-50 p-5 dark:border-white/10 dark:bg-[#18181b] sm:p-6">
       <div className="mb-4 flex items-center gap-3">
         <Avatar className="h-8 w-8" src={post.author?.profilePhoto} />
         <span className="text-sm font-medium">{post.author?.username}</span>
@@ -72,7 +72,7 @@ export default function Landing() {
             {isLoading ? (
               <PostHorizontalSkeleton />
             ) : isError ? (
-              <div className="rounded-[18px] border border-danger/30 bg-[#18181b] p-6">
+              <div className="rounded-[18px] border border-danger/30 bg-default-50 p-6 dark:bg-[#18181b]">
                 <p className="text-sm text-danger">Posts could not be loaded.</p>
                 <button
                   className="mt-4 rounded-full bg-primaryColor px-5 py-2 text-sm font-semibold text-white"
@@ -106,7 +106,7 @@ export default function Landing() {
                 )}
               </div>
             ) : (
-              <div className="flex flex-col items-center rounded-[18px] border border-white/10 bg-[#18181b] px-6 py-10 text-center">
+              <div className="flex flex-col items-center rounded-[18px] border border-default-200 bg-default-50 px-6 py-10 text-center dark:border-white/10 dark:bg-[#18181b]">
                 <Image alt="" className="mb-4 h-32 w-32 object-contain opacity-70" src={notFoundImage} />
                 <h2 className="text-xl font-semibold">Sign In to Unlock Exclusive Content</h2>
                 <Link
@@ -119,7 +119,7 @@ export default function Landing() {
             )}
           </section>
 
-          <aside className="hidden border-l border-white/10 pl-7 lg:block">
+          <aside className="hidden border-l border-default-200 pl-7 dark:border-white/10 lg:block">
             <h2 className="text-3xl font-bold">Top Picks</h2>
             <p className="pt-2 text-sm leading-6 text-default-500">
               Handpicked content just for you. These articles are making waves and are highly recommended by our experts.
