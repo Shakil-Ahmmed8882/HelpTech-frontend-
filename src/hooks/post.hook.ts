@@ -9,14 +9,9 @@ import {
   updatePost,
 } from "../services/post";
 import { toast } from "sonner";
-import { IPost } from "../types";
+import { PostQueryParams } from "../types/post.type";
 
-export interface FeedPostParams {
-  category: string;
-  sort: string;
-  isPremium: boolean;
-  searchTerm: string;
-}
+export type FeedPostParams = Required<PostQueryParams>;
 
 export const useCreatePost = () => {
   return useMutation({
@@ -33,30 +28,16 @@ export const useCreatePost = () => {
 
 
 
-export const useGetAllPosts = (query: string | FeedPostParams | null) => {
+export const useGetAllPosts = (query: string | FeedPostParams | null, enabled = true) => {
   const category = typeof query === "string" ? query : query?.category;
-  const searchTerm = typeof query === "object" && query ? query.searchTerm : "";
 
   return useQuery({
     queryKey: ["GET_ALL_POSTS", query],
     queryFn: async () => {
       if (!category) return undefined;
-      const [categoryResponse, searchResponse] = await Promise.all([
-        getAllPosts(category),
-        searchTerm ? getAllSearchedPosts(searchTerm) : Promise.resolve(null),
-      ]);
-
-      if (!searchResponse) return categoryResponse;
-
-      const matchingIds = new Set(
-        (searchResponse.data ?? []).map((post: IPost) => post._id),
-      );
-      return {
-        ...categoryResponse,
-        data: categoryResponse.data.filter((post) => matchingIds.has(post._id)),
-      };
+      return await getAllPosts(query ?? category);
     },
-    enabled: Boolean(category),
+    enabled: Boolean(category) && enabled,
   });
 };
 

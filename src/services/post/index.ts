@@ -2,7 +2,7 @@
 
 import axiosInstance from "@/src/lib/AxiosInstance";
 import { IPost } from "@/src/types";
-import { PostsResponse } from "@/src/types/post.type";
+import { PostQueryParams, PostsResponse } from "@/src/types/post.type";
 import { revalidateTag } from "next/cache";
 import { cookies } from "next/headers";
 
@@ -38,16 +38,21 @@ export const deletePost = async (id: string) => {
 };
 
 
-// Fetch all posts, optionally filtered by category 
-export const getAllPosts = async (category: string):Promise<PostsResponse> => {
+// Fetch posts using the same filters as the feed and premium content views.
+export const getAllPosts = async (query: string | PostQueryParams): Promise<PostsResponse> => {
   try {
     const token = cookies().get("accessToken")?.value;
-
-    // if cateory is all or intially null fetch all data
-    const apiUrl = category && category !== "all" && category !== "null" && category !== ""
-  ? `${process.env.NEXT_PUBLIC_BASE_API}/posts?category=${category}`
-  : `${process.env.NEXT_PUBLIC_BASE_API}/posts`;
-
+    const filters = typeof query === "string" ? { category: query } : query;
+    const params = new URLSearchParams();
+    const category = filters.category?.trim();
+    if (category && category !== "all" && category !== "null") {
+      params.set("category", category);
+    }
+    if (filters.sort) params.set("sort", filters.sort);
+    if (filters.isPremium) params.set("isPremium", "true");
+    if (filters.searchTerm?.trim()) params.set("searchTerm", filters.searchTerm.trim());
+    const queryString = params.toString();
+    const apiUrl = `${process.env.NEXT_PUBLIC_BASE_API}/posts${queryString ? `?${queryString}` : ""}`;
 
     const res = await fetch(apiUrl, {
       method: "GET",
@@ -62,6 +67,7 @@ export const getAllPosts = async (category: string):Promise<PostsResponse> => {
     });
     revalidateTag("POST");
     const data = await res.json();
+    if (!res.ok) throw new Error(data?.message ?? "Posts could not be loaded");
     return data;
   } catch (error: any) {
     throw new Error(error);
