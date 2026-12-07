@@ -106,7 +106,9 @@ export const updateUserInfo = async (id:string,userData: FieldValues) => {
     }
     return data;
   } catch (error: any) {
-    throw new Error(error);
+    throw new Error(
+      error?.response?.data?.message || error?.message || "Something went wrong",
+    );
   }
 };
 

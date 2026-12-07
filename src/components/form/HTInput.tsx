@@ -2,12 +2,14 @@
 
 import { IInput } from "@/src/types";
 import { Input } from "@nextui-org/input";
-import { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { useFormContext } from "react-hook-form";
 
 interface IProps extends IInput {
   placeholder?: string;
   endContent?: ReactNode;
+  id?: string;
+  classNames?: ComponentProps<typeof Input>["classNames"];
 }
 
 export default function HTInput({
@@ -20,7 +22,9 @@ export default function HTInput({
   name,
   placeholder,
   endContent,
-  ...props
+  disabled,
+  id,
+  classNames,
 }: IProps) {
   const {
     register,
@@ -31,9 +35,12 @@ export default function HTInput({
     <Input
       {...register(name)}
       className={`${className}`}
+      classNames={classNames}
       errorMessage={errors[name] ? (errors[name]!.message as string) : ""}
+      id={id}
       isInvalid={!!errors[name]}
-      label={label}
+      isDisabled={disabled}
+      label={label || undefined}
       placeholder={placeholder}
       endContent={endContent}
       required={required}
