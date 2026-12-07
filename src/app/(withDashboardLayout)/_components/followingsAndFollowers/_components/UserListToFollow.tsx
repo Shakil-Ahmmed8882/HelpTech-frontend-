@@ -1,97 +1,79 @@
+"use client";
 
-
-const SuggestedUsersToFollow: React.FC<SuggestedUsersToFollowProps> = ({ followingList, toggleFollow }) => {
-  // State and context hooks
-  const { data, isLoading } = useGetAllUsers();
-  const { user } = useUser();
-  const currentUserId = user?.userId;
-
-  // State to manage suggested users and followed users
-  const [suggestedUsers, setSuggestedUsers] = useState<User[]>([]);
-  const [followedUsers, setFollowedUsers] = useState<Set<string>>(new Set());
-
-  // Fetch and filter users when data changes
-  useEffect(() => {
-    if (data?.data) {
-      const users: User[] = data.data;
-      const filteredUsers = users.filter(individualUser => individualUser._id !== currentUserId);
-      setSuggestedUsers(filteredUsers);
-    }
-  }, [data, currentUserId]);
-
-  // Function to handle follow action
-  const handleFollow = (userId: string, username: string) => {
-    toggleFollow({ type: "follow", id: userId });
-    setFollowedUsers(prev => new Set(prev).add(username));
-  };
-
-  // Loading and empty state handling
-  if (isLoading) {
-    return <FollowSkeleton/>
-  }
-
-  if (suggestedUsers.length === 0) {
-    return <p>No suggested users to follow.</p>;
-  }
-
-  return (
-    <div className="w-full md:w-4/5 mx-auto">
-      <h3 className="text-2xl font-semibold my-4 pb-5">Suggested Users to Follow</h3>
-      <ul>
-        {suggestedUsers.map(user => {
-          const isFollowing = followedUsers.has(user.username) || followingList.some(follow => follow.name === user.username);
-
-          return (
-            <li key={user._id} className="flex my-4 bg-white shadow-sm dark:bg-[#191919] p-5 px-3 rounded-lg items-center justify-between mb-2">
-              <div className="flex items-center">
-                <img src={user.profilePhoto} alt={user.username} className="w-10 h-10 rounded-full mr-2" />
-                <span className="font-semibold">{user.username}</span>
-              </div>
-              <button
-                onClick={() => !isFollowing && handleFollow(user._id, user.username)}
-                disabled={isFollowing}
-                className={`rounded px-2 py-1 text-xs ${isFollowing ? 'bg-gray-400  text-white cursor-not-allowed' : 'bg-blue-500 text-white'}`}
-              >
-                {isFollowing ? 'Following' : 'Follow'}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-};
-
-export default SuggestedUsersToFollow;
-
-
-
-
-// Import statements are at the bottom
-
-import React, { useState, useEffect } from "react";
+import { Skeleton } from "@nextui-org/skeleton";
 import { useGetAllUsers } from "@/src/hooks/admin.analytics.hook";
 import { useUser } from "@/src/context/user.provider";
-import { Skeleton } from "@nextui-org/skeleton";
-import FollowSkeleton from "./FollowSkeleton";
+import FollowUserTile, { FollowProfile } from "./FollowUserTile";
 
-// User interface definition
-interface User {
-  _id: string;
-  username: string;
-  profilePhoto: string;
+export default function UserListToFollow({
+  confirmedFollowingIds,
+  isFollowingsLoading,
+  onFollow,
+  pendingIds,
+}: {
+  confirmedFollowingIds: Set<string>;
+  isFollowingsLoading: boolean;
+  onFollow: (user: FollowProfile) => void;
+  pendingIds: Set<string>;
+}) {
+  const usersQuery = useGetAllUsers();
+  const { user } = useUser();
+  const currentUserId = user?._id;
+  const allUsers: FollowProfile[] = Array.isArray(usersQuery.data?.data)
+    ? usersQuery.data.data
+    : [];
+  const suggestedUsers = allUsers.filter(
+    (person) => person._id !== currentUserId && !confirmedFollowingIds.has(person._id),
+  );
+
+  return (
+    <section className="mt-8 scroll-mt-6" id="follow-suggestions">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <h2 className="text-lg font-bold">Suggested Users to Follow</h2>
+      </div>
+
+      {isFollowingsLoading || usersQuery.isLoading ? (
+        <ul aria-label="Loading suggested people" className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3" role="status">
+          {Array.from({ length: 6 }, (_, index) => (
+            <li className="flex items-center gap-3 rounded-[18px] border border-white/10 bg-[#18181b] p-4" key={index}>
+              <Skeleton className="h-[46px] w-[46px] shrink-0 rounded-full" />
+              <div className="grid min-w-0 flex-1 gap-2">
+                <Skeleton className="h-3 w-24 rounded-full" />
+                <Skeleton className="h-2 w-32 rounded-full" />
+              </div>
+              <Skeleton className="h-9 w-[94px] rounded-full" />
+            </li>
+          ))}
+        </ul>
+      ) : usersQuery.isError ? (
+        <div className="flex flex-col items-start gap-3 rounded-[18px] border border-danger/30 bg-default-50 p-5 dark:bg-[#18181b] sm:flex-row sm:items-center">
+          <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-danger/10 font-bold text-danger">!</span>
+          <p className="flex-1 text-sm text-danger">Suggested users could not be loaded.</p>
+          <button
+            className="rounded-full bg-primaryColor px-4 py-2 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor"
+            onClick={() => void usersQuery.refetch()}
+            type="button"
+          >
+            Retry
+          </button>
+        </div>
+      ) : suggestedUsers.length === 0 ? (
+        <p className="rounded-[18px] border border-white/10 bg-[#18181b] px-5 py-6 text-sm text-default-500">
+          No suggested users are available.
+        </p>
+      ) : (
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {suggestedUsers.map((person) => (
+            <FollowUserTile
+              isPending={pendingIds.has(person._id)}
+              key={person._id}
+              onAction={() => onFollow(person)}
+              status="follow"
+              user={person}
+            />
+          ))}
+        </ul>
+      )}
+    </section>
+  );
 }
-
-// Props interface definition for the SuggestedUsersToFollow component
-interface SuggestedUsersToFollowProps {
-  followingList: Array<{
-    id: string;
-    name: string; // Username
-    friends: string;
-    profilePhoto: string;
-    isFollowing: boolean;
-  }>;
-  toggleFollow: (payload: { type: string; id: string }) => void;
-}
-
-
