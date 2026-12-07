@@ -13,26 +13,30 @@ import { getAllLoginAndOutHistories, getAllLoginAndOutHistoriesOfSingleUser } fr
 
 
 
-export const useGetAllLoginAndOutHistories = (searchTerm: string) => {
+export const useGetAllLoginAndOutHistories = (
+  searchTerm: string,
+  page = 1,
+  limit = 10,
+  sort = "-createdAt",
+) => {
   return useQuery({
-    queryKey: ["LOGIN_LOGOUT_HISTORY", searchTerm], // Include searchTerm in query key
-    queryFn: async () => {
-      const response = await getAllLoginAndOutHistories(searchTerm);
-      return response;
-    },
-    enabled: !!searchTerm, // Only fetch if searchTerm is truthy
+    queryKey: ["LOGIN_LOGOUT_HISTORY", searchTerm, page, limit, sort],
+    queryFn: () => getAllLoginAndOutHistories({ searchTerm, page, limit, sort }),
+    placeholderData: (previousData) => previousData,
   });
 };
 
 
-export const useGetAllLoginAndOutHistoriesOfSingleUser = (searchTerm: string) => {
+export const useGetAllLoginAndOutHistoriesOfSingleUser = (
+  searchTerm: string,
+  page = 1,
+  limit = 10,
+  sort = "-createdAt",
+) => {
   return useQuery({
-    queryKey: ["LOGIN_LOGOUT_SINGLE_HISTORY", searchTerm],
-    queryFn: async () => {
-      const response = await getAllLoginAndOutHistoriesOfSingleUser(searchTerm);
-      return response;
-    },
-    enabled: !!searchTerm, // Only fetch if searchTerm is truthy
+    queryKey: ["LOGIN_LOGOUT_SINGLE_HISTORY", searchTerm, page, limit, sort],
+    queryFn: () => getAllLoginAndOutHistoriesOfSingleUser({ searchTerm, page, limit, sort }),
+    placeholderData: (previousData) => previousData,
   });
 };
 
