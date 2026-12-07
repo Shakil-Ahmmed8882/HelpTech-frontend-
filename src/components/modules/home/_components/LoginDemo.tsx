@@ -1,33 +1,19 @@
 
-import Image from "next/image";
-import React from "react";
 import Link from "next/link";
-import loginImage from "@/src/assets/images/login/login.png";
-import Container from "@/src/components/UI/Container";
-import { Button } from "@nextui-org/button";
 
 const LoginDemo = () => {
   return (
-    <Container>
-      <div className="flex flex-col-reverse -mt-11 md:flex-row justify-center min-h-screen items-center gap-3">
-        <div className="w-full md:w-2/4 flex flex-col justify-center items-start space-y-4">
-          <h2 className="text-4xl md:text-5xl leading-[40px] md:leading-[60px] font-bold">
-            Sign In to Unlock Exclusive Content
-          </h2>
-          <p className="text-lg text-default-500 pb-5">
-            Sign in now to enjoy personalized recommendations, early access to
-            new releases, and much more.
-          </p>
-          <Button className="border border-primaryColor mt-8 bg-black text-white py-2 px-4 w-1/2">
-            <Link href="/login">Sign In Now</Link>
-          </Button>
-        </div>
-
-        <div className="w-full md:w-2/4">
-          <Image width={500} height={500} src={loginImage} alt="login-vector" />
-        </div>
-      </div>
-    </Container>
+    <section className="mx-4 mb-7 flex flex-col items-start justify-between gap-4 rounded-2xl border border-primaryColor/40 bg-gradient-to-r from-[#0f3a57] to-[#0b1118] px-5 py-4 sm:mx-10 sm:flex-row sm:items-center sm:px-6">
+      <p className="text-sm font-medium text-foreground sm:text-base">
+        Sign in now to enjoy personalized recommendations and early access to new releases.
+      </p>
+      <Link
+        className="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black"
+        href="/login"
+      >
+        Sign In Now
+      </Link>
+    </section>
   );
 };
 export default LoginDemo

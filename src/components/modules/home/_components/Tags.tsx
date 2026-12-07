@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 
 const categories = [
@@ -14,27 +14,59 @@ const categories = [
   { id: 8, name: "Entrepreneurship", tag: "Entrepreneurship" },
 ];
 
-const Category = () => {
-  const [activeTag, setActiveTag] = useState(categories[0].tag);
+const Category = ({ variant = "chips" }: { variant?: "chips" | "rail" }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const activeTag = searchParams.get("category") ?? "all";
 
-
-  const handleCategory = (category: string) => {
-    
+  const handleCategory = (tag: string) => {
     const params = new URLSearchParams(searchParams.toString());
-    const [key, value] = category.split("=");
-    params.set(key, value);
-
+    params.set("category", tag);
     router.push(`/?${params.toString()}`);
   };
 
-
-  const handleTagClick = (tag: string) => {
-    setActiveTag(tag);
-    handleCategory(`category=${tag}`);
-  };
-
+  if (variant === "rail") {
+    return (
+      <nav aria-label="Categories" className="flex flex-col">
+        <Link
+          className="mb-6 block rounded-full bg-primaryColor px-4 py-3 text-center font-semibold text-white"
+          href="/write"
+        >
+          ✎ Write
+        </Link>
+        <h2 className="mb-2 mt-1 font-mono text-xs uppercase tracking-[0.14em] text-default-500">
+          Categories
+        </h2>
+        {categories.map((category) => (
+          <button
+            aria-current={activeTag === category.tag ? "page" : undefined}
+            className={`rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
+              activeTag === category.tag
+                ? "bg-default-100 text-default-900 dark:text-foreground"
+                : "text-default-500 hover:bg-default-100 hover:text-foreground"
+            }`}
+            key={category.id}
+            onClick={() => handleCategory(category.tag)}
+            type="button"
+          >
+            {category.name}
+          </button>
+        ))}
+        <h2 className="mb-2 mt-6 font-mono text-xs uppercase tracking-[0.14em] text-default-500">
+          More
+        </h2>
+        <Link className="rounded-xl px-3 py-2.5 text-sm text-default-500 hover:bg-default-100 hover:text-foreground" href="/pricing">
+          Pricing/Plan
+        </Link>
+        <Link className="rounded-xl px-3 py-2.5 text-sm text-default-500 hover:bg-default-100 hover:text-foreground" href="/about">
+          About Us
+        </Link>
+        <Link className="rounded-xl px-3 py-2.5 text-sm text-default-500 hover:bg-default-100 hover:text-foreground" href="/blog">
+          Blog
+        </Link>
+      </nav>
+    );
+  }
 
   return (
     <div className="flex flex-wrap gap-y-8 mb-5 gap-x-5 border-b border-default-200 pt-5 pb-8 ">
@@ -46,7 +78,7 @@ const Category = () => {
               ? "bg-primaryColor text-white rounded-full"
               : "text-default-500 hover:primaryColor"
           }`}
-          onClick={() => handleTagClick(tag.tag)}
+            onClick={() => handleCategory(tag.tag)}
         >
           {tag.name}
         </button>
