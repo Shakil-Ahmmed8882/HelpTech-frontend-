@@ -9,7 +9,14 @@ import {
   updatePost,
 } from "../services/post";
 import { toast } from "sonner";
-import { revalidateTag } from "next/cache";
+import { IPost } from "../types";
+
+export interface FeedPostParams {
+  category: string;
+  sort: string;
+  isPremium: boolean;
+  searchTerm: string;
+}
 
 export const useCreatePost = () => {
   return useMutation({
@@ -19,29 +26,44 @@ export const useCreatePost = () => {
       toast.success("Post is created successully");
     },
     onError: (error) => {
-      toast.success(error.message);
+      toast.error(error.message);
     },
   });
 };
 
 
 
-export const useGetAllPosts = (category: string | null) => {
+export const useGetAllPosts = (query: string | FeedPostParams | null) => {
+  const category = typeof query === "string" ? query : query?.category;
+  const searchTerm = typeof query === "object" && query ? query.searchTerm : "";
+
   return useQuery({
-    queryKey: ["GET_ALL_POSTS", category], 
+    queryKey: ["GET_ALL_POSTS", query],
     queryFn: async () => {
-      if (!category) return; 
-      const response = await getAllPosts(category);
-      return response;
+      if (!category) return undefined;
+      const [categoryResponse, searchResponse] = await Promise.all([
+        getAllPosts(category),
+        searchTerm ? getAllSearchedPosts(searchTerm) : Promise.resolve(null),
+      ]);
+
+      if (!searchResponse) return categoryResponse;
+
+      const matchingIds = new Set(
+        (searchResponse.data ?? []).map((post: IPost) => post._id),
+      );
+      return {
+        ...categoryResponse,
+        data: categoryResponse.data.filter((post) => matchingIds.has(post._id)),
+      };
     },
-    enabled: !!category , 
+    enabled: Boolean(category),
   });
 };
 
 
 export const useGetAllSearchedPosts = (searchValue: string) => {
   return useQuery({
-    queryKey: ["GET_ALL_POSTS", searchValue],
+    queryKey: ["GET_ALL_SEARCHED_POSTS", searchValue],
     queryFn: async () => await getAllSearchedPosts(searchValue), 
     enabled: !!searchValue, // Only fetch when searchValue is provided
   });

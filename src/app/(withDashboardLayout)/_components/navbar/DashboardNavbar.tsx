@@ -1,12 +1,12 @@
 "use client";
 
-import { ReactNode } from "react";
+import { FormEvent, ReactNode, useEffect, useState } from "react";
 import Link from "next/link";
 import { Input } from "@nextui-org/input";
 import { MenuIcon, NotificationIcon, SettingsIcon } from "@/src/assets/icons";
 import { ThemeSwitch } from "@/src/components/UI/theme-switch";
 import DashboardNavbarDropdown from "./DashboardNavbarDropdown";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export default function DashboardNavbar({
   children,
@@ -16,10 +16,27 @@ export default function DashboardNavbar({
   onMenuClick: () => void;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState(searchParams.get("searchTerm") ?? "");
   const isAdmin = pathname.startsWith("/admin-dashboard");
   const settingsPath = isAdmin
     ? "/admin-dashboard/activity-logs"
     : "/user-dashboard/notification-settings";
+
+  useEffect(() => {
+    setSearchTerm(searchParams.get("searchTerm") ?? "");
+  }, [searchParams]);
+
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const params = new URLSearchParams(searchParams.toString());
+    const query = searchTerm.trim();
+    if (query) params.set("searchTerm", query);
+    else params.delete("searchTerm");
+    const suffix = params.toString();
+    router.push(suffix ? `${pathname}?${suffix}` : pathname, { scroll: false });
+  };
 
   return (
     <div className="min-h-screen min-w-0">
@@ -35,14 +52,17 @@ export default function DashboardNavbar({
         <h1 className="block w-auto shrink-0 text-lg font-bold sm:w-[200px]">
           Dashboard
         </h1>
-        <Input
-          aria-label="Search"
-          className="hidden w-full max-w-[520px] sm:flex"
-          classNames={{ inputWrapper: "bg-default-100" }}
-          placeholder="search"
-          size="sm"
-          type="search"
-        />
+        <form className="hidden w-full max-w-[520px] sm:block" onSubmit={submitSearch}>
+          <Input
+            aria-label="Search"
+            classNames={{ inputWrapper: "bg-default-100" }}
+            onValueChange={setSearchTerm}
+            placeholder="search"
+            size="sm"
+            type="search"
+            value={searchTerm}
+          />
+        </form>
         <div className="ml-auto flex items-center gap-4">
           <ThemeSwitch />
           <Link
