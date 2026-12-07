@@ -118,6 +118,12 @@ export const resetPassword = async (userData: FieldValues) => {
     const { data } = await axiosInstance.post(`/auth/reset-password`, userData);
     return data;
   } catch (error: any) {
-    throw new Error(error);
+    if (error?.response) {
+      throw new Error(
+        error?.response?.data?.message || error?.message || "Password update failed",
+      );
+    }
+
+    throw new Error(`Network error: ${error?.message || "Unable to reach the server"}`);
   }
 };

@@ -15,7 +15,7 @@ export const resetPasswordSchema = z.object({
   newPassword: z
     .string()
     .trim()
-    .min(6, "Password needs to be at lest 6 character"),
+    .min(6, "Password needs to be at least 6 characters"),
 });
 
 export default loginValidationSchema;

@@ -44,15 +44,17 @@ export const useUpdateUserInfo = (successMessage = "User updated successfully.")
   });
 };
 
-export const useResetPassword = () => {
+export const useResetPassword = (successMessage = "Password is updated successfully.") => {
   return useMutation<any, Error, FieldValues >({
     mutationKey: ["RESET_PASSWORD"],
     mutationFn: async (userData) => await resetPassword(userData),
     onSuccess: () => {
-      toast.success("Password is updated successfully.");
+      toast.success(successMessage);
     },
     onError: (error) => {
-      toast.error(error.message);
+      const serverMessage = (error as Error & { response?: { data?: { message?: string } } })
+        .response?.data?.message;
+      toast.error(serverMessage || error.message);
     },
   });
 };
