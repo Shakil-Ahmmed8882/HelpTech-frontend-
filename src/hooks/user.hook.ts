@@ -2,13 +2,14 @@ import { useQuery} from "@tanstack/react-query";
 import { getDBStoredUser } from "../services/authService";
 
 
-export const useGetDBStoredUser = (id: string) => {
+export const useGetDBStoredUser = (id: string | undefined) => {
     return useQuery({
         queryKey: ["DB_USER", id],
-        queryFn: async ({ queryKey }) => {
-            const [, userId] = queryKey; // Extract id from queryKey
-            return await getDBStoredUser(userId as string);
-        }
+        queryFn: async () => {
+            if (!id) return null;
+            return await getDBStoredUser(id);
+        },
+        enabled: Boolean(id),
     });
 };
 

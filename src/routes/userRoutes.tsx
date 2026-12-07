@@ -52,6 +52,10 @@ export const userRoutes: TDashboarRoutes[] = [
       path: '/user-dashboard/news-feed',
     },
     {
+      label: 'Premium Contents',
+      path: '/user-dashboard/premium-contents',
+    },
+    {
       label: 'History Management',
       children: [
         {
@@ -78,4 +82,3 @@ export const userRoutes: TDashboarRoutes[] = [
       ],
     }
   ];
-  

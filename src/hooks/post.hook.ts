@@ -48,10 +48,11 @@ export const useGetAllSearchedPosts = (searchValue: string) => {
 };
 
 
-export const useGetAllOfMyPosts = () => {
+export const useGetAllOfMyPosts = (enabled = true) => {
   return useQuery({
     queryKey: ["MY_POSTS"],
     queryFn: async () => await getOfMyPosts(),
+    enabled,
   });
 };
 

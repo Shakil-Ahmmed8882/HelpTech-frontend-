@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { getUserActions } from "../services/user-analytics";
 
-export const useGetUserActionCounts = () => {
+export const useGetUserActionCounts = (enabled = true) => {
     return useQuery({
-      queryKey: ["GET_ALL_POSTS"],
+      queryKey: ["USER_ACTION_COUNTS"],
       queryFn: async () => await getUserActions(),
+      enabled,
     });
-  };
-  
+};

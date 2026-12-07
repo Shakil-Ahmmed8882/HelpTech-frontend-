@@ -1,69 +1,120 @@
-"use"
-import { TItem, TDashboarRoutes } from "@/src/routes/userRoutes";
-import { Accordion, AccordionItem } from "@nextui-org/accordion";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { Button } from "@nextui-org/button";
-import { logout } from "@/src/services/authService";
-import LogoutButton from "./LogoutButton";
+"use client";
 
-export const SidebarMenu = ({ routes, isCollapsed }: { routes: TDashboarRoutes[], isCollapsed: boolean }) => {
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { TDashboarRoutes } from "@/src/routes/userRoutes";
+
+const routeIcons: Record<string, string> = {
+  Home: "⌂",
+  "Profile Management": "☺",
+  "Post Management": "✎",
+  "News Feed": "☰",
+  "Premium Contents": "✦",
+  "History Management": "◷",
+  Settings: "⚙",
+};
+
+export function SidebarMenu({
+  routes,
+  onNavigate,
+}: {
+  routes: TDashboarRoutes[];
+  onNavigate: () => void;
+}) {
+  const pathname = usePathname();
+  const [expandedGroups, setExpandedGroups] = useState(
+    () => new Set(routes.filter((route) => route.children).map((route) => route.label)),
+  );
+
+  const isCurrentPath = (path?: string) =>
+    Boolean(path && (pathname === path || pathname === path.replace(/\/$/, "")));
+
+  const toggleGroup = (label: string) => {
+    setExpandedGroups((current) => {
+      const next = new Set(current);
+      if (next.has(label)) next.delete(label);
+      else next.add(label);
+      return next;
+    });
+  };
 
   return (
-    <motion.div
-      animate={{ opacity: isCollapsed ? 0 : 1 }}
-      className={` h-full w-64 shadow-lg pr-4  transition-transform duration-500 ${isCollapsed ? 'transform translate-x-full' : 'transform translate-x-0'}`}
-      exit={{ opacity: 0 }}
-      initial={{ opacity: 0 }}
-    >
-      <ul>
-        {routes.map((route) => (
-          <motion.li
-            key={route.label}
-            animate={{ translateY: isCollapsed ? 20 : 0, opacity: isCollapsed ? 0 : 1 }}
-            initial={{ translateY: 20, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            {route.children ? (
-              <Accordion >
-                <AccordionItem
-                  className={`transition-all duration-500 ease-in-out ${isCollapsed ? 'max-h-0 opacity-0 overflow-hidden' : 'max-h-[500px] opacity-100'}`}
-                  title={route.label}
-                >
-                  <ul className={`pl-3 p-2 rounded-b-lg`}>
-                    {route.children.map((child: TItem) => (
-                      <motion.li
-                        key={child.path}
-                        animate={{ translateY: isCollapsed ? 20 : 0, opacity: isCollapsed ? 0 : 1 }}
-                        initial={{ translateY: 20, opacity: 0 }}
-                        transition={{ duration: 0.3, delay: 0.1 }} // Add a slight delay for children
-                      >
-                        <Link className="pb-6 block" href={`${child?.path}`}>
-                          {child.label}
-                        </Link>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </AccordionItem>
-              </Accordion>
-            ) : (
-              <motion.div
-                animate={{ translateY: isCollapsed ? 20 : 0, opacity: isCollapsed ? 0 : 1 }}
-                initial={{ translateY: 20, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-              >
+    <nav aria-label="Dashboard sections">
+      <ul className="space-y-1">
+        {routes.map((route) => {
+          const activeChild = route.children?.some((child) => isCurrentPath(child.path)) ?? false;
+          const isActive = isCurrentPath(route.path) || activeChild;
+          const icon = routeIcons[route.label];
+          const iconColor = route.label === "Premium Contents" ? "text-amber-400" : "text-primaryColor";
+
+          return (
+            <li key={route.label}>
+              {route.children ? (
+                <>
+                  <button
+                    aria-expanded={expandedGroups.has(route.label)}
+                    className={`flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-sm font-semibold transition-colors ${
+                      isActive
+                        ? "bg-default-100 text-foreground"
+                        : "text-default-700 hover:bg-default-100/60 hover:text-foreground"
+                    }`}
+                    onClick={() => toggleGroup(route.label)}
+                    type="button"
+                  >
+                    {icon && (
+                      <span aria-hidden="true" className={`w-4 text-center ${iconColor}`}>
+                        {icon}
+                      </span>
+                    )}
+                    {route.label}
+                  </button>
+                  {expandedGroups.has(route.label) && (
+                    <ul className="ml-7 mt-1 space-y-0.5 border-l border-default-200 pl-3 dark:border-white/10">
+                      {route.children.map((child) =>
+                        child.path ? (
+                          <li key={child.path}>
+                            <Link
+                              aria-current={isCurrentPath(child.path) ? "page" : undefined}
+                              className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
+                                isCurrentPath(child.path)
+                                  ? "bg-default-100 text-foreground"
+                                  : "text-default-500 hover:bg-default-100/60 hover:text-foreground"
+                              }`}
+                              href={child.path}
+                              onClick={onNavigate}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        ) : null,
+                      )}
+                    </ul>
+                  )}
+                </>
+              ) : route.path ? (
                 <Link
-                  className={`block  pl-2 py-3 transition-all duration-300`}
-                  href={`${route.path}`}
+                  aria-current={isCurrentPath(route.path) ? "page" : undefined}
+                  className={`flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-semibold transition-colors ${
+                    isCurrentPath(route.path)
+                      ? "bg-default-100 text-foreground"
+                      : "text-default-700 hover:bg-default-100/60 hover:text-foreground"
+                  }`}
+                  href={route.path ?? "#"}
+                  onClick={onNavigate}
                 >
+                  {icon && (
+                    <span aria-hidden="true" className={`w-4 text-center ${iconColor}`}>
+                      {icon}
+                    </span>
+                  )}
                   {route.label}
                 </Link>
-              </motion.div>
-            )}
-          </motion.li>
-        ))}
+              ) : null}
+            </li>
+          );
+        })}
       </ul>
-      <LogoutButton/>
-    </motion.div>
+    </nav>
   );
-};
+}

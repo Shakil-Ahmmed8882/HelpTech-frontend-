@@ -1,17 +1,15 @@
 import { Skeleton } from "@nextui-org/skeleton";
 
-const DashboardCardSkeleton = () => {
+export default function DashboardCardSkeleton() {
   return (
-    <div className="h-screen flex  gap-3 ">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-6">
-        <Skeleton className="h-32 sm:w-[300px] rounded-lg"></Skeleton>
-        <Skeleton className="h-32 sm:w-[300px] rounded-lg"></Skeleton>
-        <Skeleton className="h-32 sm:w-[300px] rounded-lg"></Skeleton>
-        
-
-      </div>
+    <div
+      aria-label="Loading activity counts"
+      className="grid grid-cols-1 gap-4 lg:grid-cols-3"
+      role="status"
+    >
+      {[0, 1, 2].map((item) => (
+        <Skeleton className="h-[154px] rounded-[20px]" key={item} />
+      ))}
     </div>
   );
-};
-
-export default DashboardCardSkeleton;
+}

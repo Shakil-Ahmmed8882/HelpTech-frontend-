@@ -1,58 +1,56 @@
 "use client";
 
-import { useState } from "react";
-import { LeftArrowIcon, MenuIcon } from "@/src/assets/icons";
-
-import { motion } from "framer-motion";
-
-import { SidebarMenu } from "./SidebarMenu";
-import { Divider } from "@nextui-org/divider";
-import Logo from "@/src/components/UI/Logo";
-import { userRoutes } from "@/src/routes/userRoutes";
+import Link from "next/link";
+import { WriteIcon } from "@/src/assets/icons";
 import { useUser } from "@/src/context/user.provider";
 import { adminRoutes } from "@/src/routes/adminRoutes";
+import { userRoutes } from "@/src/routes/userRoutes";
+import { SidebarMenu } from "./SidebarMenu";
+import LogoutButton from "./LogoutButton";
 
-const SidebarWrapper = () => {
-  const [isCollapsed, setIsCollapsed] = useState(false);
-
-  const {user} = useUser()
-  const conditionalDashboardRoutes = user && user?.role === "user"? userRoutes : adminRoutes
-  const toggleSidebar = () => {
-    setIsCollapsed((prevState) => !prevState);
-  };
+export default function SidebarWrapper({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) {
+  const { user } = useUser();
+  const isAdmin = user?.role === "admin";
+  const routes = isAdmin ? adminRoutes : userRoutes;
+  const createPostPath = isAdmin
+    ? "/admin-dashboard/create-post"
+    : "/user-dashboard/create-post";
 
   return (
-    <motion.aside
-      animate={{ width: isCollapsed ? "3rem" : "20rem" }}
-      className={`${isCollapsed ? 'h-11 sm:min-h-screen sm:h-screen' : ' min-h-screen'} ms:from-[#000] bg-gradient-to-b from-[#ffff] to-[#ebebebe5] dark:from-[#000] dark:to-[#272727] rounded-tl-lg p-3 pt-3 z-[99] md:sticky  fixed top-2 left-1 sm:h-screen sm:sticky sm:top-0
-         md:top-0 lg:sticky lg:top-0 
-        md:h-[100vh] lg:h-[100vh]`}
-      initial={{ width: "20rem" }}
-      style={{ overflow: "hidden" }}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
+    <aside
+      aria-label="Dashboard navigation"
+      className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-default-200 bg-background px-4 py-[22px] transition-transform duration-200 dark:border-white/10 lg:translate-x-0 ${
+        isOpen ? "translate-x-0" : "-translate-x-full"
+      }`}
     >
-      <div className="flex items-center justify-between">
-        {isCollapsed ? (
-          <MenuIcon className="mx-auto" onClick={toggleSidebar} />
-        ) : (
-          <Logo />
-        )}
-        {!isCollapsed && (
-          <LeftArrowIcon className="cursor-pointer" onClick={toggleSidebar} />
-        )}
+      <button
+        aria-label="Close dashboard menu"
+        className="absolute right-3 top-3 rounded-lg p-2 text-default-500 hover:bg-default-100 lg:hidden"
+        onClick={onClose}
+        type="button"
+      >
+        ×
+      </button>
+      <Link
+        className="mx-1 mb-5 flex h-[46px] items-center justify-center gap-2 rounded-xl bg-primaryColor font-semibold text-white"
+        href={createPostPath}
+        onClick={onClose}
+      >
+        <WriteIcon className="h-4 w-4" />
+        Write
+      </Link>
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <SidebarMenu onNavigate={onClose} routes={routes} />
       </div>
-        <Divider className="mt-4 mb-8"/>
-      <SidebarMenu isCollapsed={isCollapsed} routes={conditionalDashboardRoutes} />
-    </motion.aside>
+      <div className="border-t border-default-200 pt-4 dark:border-white/10">
+        <LogoutButton />
+      </div>
+    </aside>
   );
-};
-
-
-
-
-
-export default SidebarWrapper;
-
-
-
-
+}

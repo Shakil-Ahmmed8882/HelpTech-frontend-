@@ -62,6 +62,10 @@ export interface IUser {
   status?: string;
   mobileNumber?: string;
   profilePhoto?: string;
+  bio?: string;
+  followers?: number;
+  followings?: number;
+  posts?: number;
   isPremiumUser: boolean;
   createdAt?: string;
   updatedAt?: string;
