@@ -67,9 +67,19 @@ export interface IUser {
   followings?: number;
   posts?: number;
   isPremiumUser: boolean;
+  notificationPreferences?: INotificationPreferences;
   createdAt?: string;
   updatedAt?: string;
   __v?: number;
+}
+
+export interface INotificationPreferences {
+  newFollower: boolean;
+  commentOnPost: boolean;
+  votesOnPost: boolean;
+  newPremiumPost: boolean;
+  paymentReceipts: boolean;
+  securityAlerts: boolean;
 }
 
 export interface IInput {
