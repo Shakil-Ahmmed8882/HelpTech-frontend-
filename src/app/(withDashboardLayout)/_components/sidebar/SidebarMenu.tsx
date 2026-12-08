@@ -1,18 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TDashboarRoutes } from "@/src/routes/userRoutes";
+import { AdminIcon, type AdminIconName } from "@/src/components/admin/AdminIcon";
+import { SettingsIcon } from "@/src/assets/icons";
 
-const routeIcons: Record<string, string> = {
-  Home: "⌂",
-  "Profile Management": "☺",
-  "Post Management": "✎",
-  "News Feed": "☰",
-  "Premium Contents": "✦",
-  "History Management": "◷",
-  Settings: "⚙",
+const routeIcons: Record<string, AdminIconName> = {
+  Home: "home",
+  "Profile Management": "user",
+  "User Management": "users",
+  "Post Management": "edit",
+  "News Feed": "filter",
+  "Premium Contents": "star",
+  "History Management": "clock",
 };
 
 export function SidebarMenu({
@@ -23,20 +25,20 @@ export function SidebarMenu({
   onNavigate: () => void;
 }) {
   const pathname = usePathname();
-  const [expandedGroups, setExpandedGroups] = useState(
-    () => new Set(routes.filter((route) => route.children).map((route) => route.label)),
-  );
-
   const isCurrentPath = (path?: string) =>
     Boolean(path && (pathname === path || pathname === path.replace(/\/$/, "")));
 
+  const activeChildGroup = routes.find((route) =>
+    route.children?.some((child) => isCurrentPath(child.path)),
+  )?.label;
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(activeChildGroup ?? null);
+
+  useEffect(() => {
+    setExpandedGroup(activeChildGroup ?? null);
+  }, [activeChildGroup]);
+
   const toggleGroup = (label: string) => {
-    setExpandedGroups((current) => {
-      const next = new Set(current);
-      if (next.has(label)) next.delete(label);
-      else next.add(label);
-      return next;
-    });
+    setExpandedGroup((current) => current === label ? null : label);
   };
 
   return (
@@ -45,7 +47,7 @@ export function SidebarMenu({
         {routes.map((route) => {
           const activeChild = route.children?.some((child) => isCurrentPath(child.path)) ?? false;
           const isActive = isCurrentPath(route.path) || activeChild;
-          const icon = routeIcons[route.label];
+          const iconName = routeIcons[route.label];
           const iconColor = route.label === "Premium Contents" ? "text-amber-400" : "text-primaryColor";
 
           return (
@@ -53,32 +55,34 @@ export function SidebarMenu({
               {route.children ? (
                 <>
                   <button
-                    aria-expanded={expandedGroups.has(route.label)}
-                    className={`flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-sm font-semibold transition-colors ${
+                    className={`flex w-full items-center gap-2.5 rounded-[10px] px-3 py-[9px] text-left text-sm font-semibold ${
                       isActive
                         ? "bg-default-100 text-foreground"
                         : "text-default-700 hover:bg-default-100/60 hover:text-foreground"
                     }`}
+                    aria-expanded={expandedGroup === route.label}
                     onClick={() => toggleGroup(route.label)}
                     type="button"
                   >
-                    {icon && (
-                      <span aria-hidden="true" className={`w-4 text-center ${iconColor}`}>
-                        {icon}
+                    {iconName ? (
+                      <span aria-hidden="true" className={`flex w-[18px] items-center justify-center ${iconColor}`}>
+                        <AdminIcon name={iconName} size={14} />
                       </span>
-                    )}
+                    ) : route.label === "Settings" ? (
+                      <SettingsIcon aria-hidden="true" className={`h-[14px] w-[14px] ${iconColor}`} />
+                    ) : null}
                     {route.label}
                   </button>
-                  {expandedGroups.has(route.label) && (
-                    <ul className="ml-7 mt-1 space-y-0.5 border-l border-default-200 pl-3 dark:border-white/10">
+                  {expandedGroup === route.label && (
+                    <ul className="mt-0.5 space-y-0.5">
                       {route.children.map((child) =>
                         child.path ? (
                           <li key={child.path}>
                             <Link
                               aria-current={isCurrentPath(child.path) ? "page" : undefined}
-                              className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
+                              className={`block rounded-lg py-[7px] pl-[42px] pr-3 text-sm ${
                                 isCurrentPath(child.path)
-                                  ? "bg-default-100 text-foreground"
+                                  ? "font-semibold text-foreground"
                                   : "text-default-500 hover:bg-default-100/60 hover:text-foreground"
                               }`}
                               href={child.path}
@@ -95,7 +99,7 @@ export function SidebarMenu({
               ) : route.path ? (
                 <Link
                   aria-current={isCurrentPath(route.path) ? "page" : undefined}
-                  className={`flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-semibold transition-colors ${
+                  className={`flex items-center gap-2.5 rounded-[10px] px-3 py-[9px] text-sm font-semibold ${
                     isCurrentPath(route.path)
                       ? "bg-default-100 text-foreground"
                       : "text-default-700 hover:bg-default-100/60 hover:text-foreground"
@@ -103,11 +107,13 @@ export function SidebarMenu({
                   href={route.path ?? "#"}
                   onClick={onNavigate}
                 >
-                  {icon && (
-                    <span aria-hidden="true" className={`w-4 text-center ${iconColor}`}>
-                      {icon}
+                  {iconName ? (
+                    <span aria-hidden="true" className={`flex w-[18px] items-center justify-center ${iconColor}`}>
+                      <AdminIcon name={iconName} size={14} />
                     </span>
-                  )}
+                  ) : route.label === "Settings" ? (
+                    <SettingsIcon aria-hidden="true" className={`h-[14px] w-[14px] ${iconColor}`} />
+                  ) : null}
                   {route.label}
                 </Link>
               ) : null}

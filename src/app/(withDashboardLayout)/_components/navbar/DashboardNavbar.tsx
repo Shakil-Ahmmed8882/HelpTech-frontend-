@@ -20,9 +20,7 @@ export default function DashboardNavbar({
   const searchParams = useSearchParams();
   const [searchTerm, setSearchTerm] = useState(searchParams.get("searchTerm") ?? "");
   const isAdmin = pathname.startsWith("/admin-dashboard");
-  const settingsPath = isAdmin
-    ? "/admin-dashboard/activity-logs"
-    : "/user-dashboard/notification-settings";
+  const settingsPath = "/user-dashboard/notification-settings";
 
   useEffect(() => {
     setSearchTerm(searchParams.get("searchTerm") ?? "");
@@ -65,20 +63,33 @@ export default function DashboardNavbar({
         </form>
         <div className="ml-auto flex items-center gap-4">
           <ThemeSwitch />
-          <Link
-            aria-label="Settings"
-            className="hidden text-default-500 hover:text-foreground sm:block"
-            href={settingsPath}
-          >
-            <SettingsIcon />
-          </Link>
-          <Link
-            aria-label="Notifications"
-            className="hidden text-default-500 hover:text-foreground sm:block"
-            href={settingsPath}
-          >
-            <NotificationIcon />
-          </Link>
+          {isAdmin ? (
+            <>
+              <span aria-hidden="true" className="hidden text-default-500 sm:block">
+                <SettingsIcon />
+              </span>
+              <span aria-hidden="true" className="hidden text-default-500 sm:block">
+                <NotificationIcon />
+              </span>
+            </>
+          ) : (
+            <>
+              <Link
+                aria-label="Settings"
+                className="hidden text-default-500 hover:text-foreground sm:block"
+                href={settingsPath}
+              >
+                <SettingsIcon />
+              </Link>
+              <Link
+                aria-label="Notifications"
+                className="hidden text-default-500 hover:text-foreground sm:block"
+                href={settingsPath}
+              >
+                <NotificationIcon />
+              </Link>
+            </>
+          )}
           <DashboardNavbarDropdown />
         </div>
       </header>

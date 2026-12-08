@@ -1,0 +1,305 @@
+.page {
+  min-width: 0;
+  min-height: calc(100vh - 64px);
+  overflow-x: hidden;
+  padding: 24px 32px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  color: #239ddf;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.headerButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chartGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.chartCard {
+  min-width: 0;
+  min-height: 243px;
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.cardTitle {
+  margin-bottom: 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.donutLayout {
+  display: flex;
+  min-height: 180px;
+  align-items: center;
+  gap: 26px;
+}
+
+.donut {
+  width: 150px;
+  height: 150px;
+  flex: none;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #a1a1aa;
+  font-size: 12.5px;
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.legendDot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.shareRows {
+  display: grid;
+  gap: 11px;
+}
+
+.shareRow {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  color: #d4d4d8;
+  font-size: 14px;
+}
+
+.barTrack {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #27272a;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 300ms ease;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.statCard {
+  position: relative;
+  min-width: 0;
+  min-height: 136px;
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.statIcon {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(35, 157, 223, 0.14);
+  color: #239ddf;
+}
+
+.statLabel {
+  position: absolute;
+  top: 22px;
+  right: 18px;
+  color: #a1a1aa;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.statValue {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.statNote {
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.skeletonBar {
+  display: block;
+  height: 30px;
+  margin: 8px 0 4px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.quickSection {
+  margin-top: 18px;
+}
+
+.sectionTitle {
+  margin-bottom: 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.quickGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quickCard {
+  display: grid;
+  gap: 6px;
+  border-radius: 18px;
+  padding: 18px;
+  text-decoration: none;
+}
+
+.quickIcon {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  background: #27272a;
+  color: #239ddf;
+}
+
+.quickLabel {
+  font-weight: 700;
+}
+
+.quickOpen {
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+.emptyMessage {
+  margin-top: 12px;
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+.errorBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: #fb7185;
+}
+
+.retryButton {
+  flex: none;
+  border-radius: 10px;
+  background: #239ddf;
+  padding: 8px 12px;
+  color: white;
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .chartGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .page {
+    padding: 20px 16px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .statGrid,
+  .quickGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .donutLayout {
+    gap: 18px;
+  }
+
+  .donut {
+    width: 128px;
+    height: 128px;
+  }
+
+  .legend {
+    gap: 10px;
+  }
+
+  .errorBox {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

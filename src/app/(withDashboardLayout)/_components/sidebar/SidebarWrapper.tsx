@@ -25,7 +25,7 @@ export default function SidebarWrapper({
   return (
     <aside
       aria-label="Dashboard navigation"
-      className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-default-200 bg-background px-4 py-[22px] transition-transform duration-200 dark:border-white/10 lg:translate-x-0 ${
+      className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-default-200 bg-background px-4 py-[22px] dark:border-white/10 lg:translate-x-0 ${
         isOpen ? "translate-x-0" : "-translate-x-full"
       }`}
     >
@@ -38,7 +38,7 @@ export default function SidebarWrapper({
         ×
       </button>
       <Link
-        className="mx-1 mb-5 flex h-[46px] items-center justify-center gap-2 rounded-xl bg-primaryColor font-semibold text-white"
+        className="mx-1 mb-5 flex h-[41px] items-center justify-center gap-2 rounded-xl bg-primaryColor font-semibold text-white"
         href={createPostPath}
         onClick={onClose}
       >
@@ -48,7 +48,7 @@ export default function SidebarWrapper({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <SidebarMenu onNavigate={onClose} routes={routes} />
       </div>
-      <div className="border-t border-default-200 pt-4 dark:border-white/10">
+      <div className="mt-auto pb-1 pt-4">
         <LogoutButton />
       </div>
     </aside>

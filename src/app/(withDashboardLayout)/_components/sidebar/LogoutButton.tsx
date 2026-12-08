@@ -16,7 +16,7 @@ const LogoutButton = () => {
     setIsLoading(true)
   };
   return (<button
-    className="w-full text-lg font-semibold text-[#ff009dd9] text-start px-3"
+    className="w-full px-3 text-left text-[17px] font-bold text-danger"
     onClick={handleLogout}
     aria-label="Logout" // Accessible label for screen readers
   >
