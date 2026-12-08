@@ -1,69 +1,97 @@
 "use client";
 
-// components/ThreeDotMenu.tsx
-import React, { useState, useRef } from "react";
-import useClickOutside from "@/src/hooks"; // Ensure you have this hook or import from wherever it's defined
+import { useState } from "react";
+import { Button } from "@nextui-org/button";
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader } from "@nextui-org/modal";
+import { useQueryClient } from "@tanstack/react-query";
+import { AdminIcon } from "@/src/components/admin/AdminIcon";
 import { useDeleteUser } from "@/src/hooks/admin.analytics.hook";
 import { useUpdateUserInfo } from "@/src/hooks/auth.hook";
-import { IUser } from "@/src/types";
+import type { IUser } from "@/src/types";
+import styles from "@/src/styles/admin-dashboard.module.css";
 
-interface ThreeDotMenuProps {
+interface UserActionsProps {
   userId: string;
-  user: IUser
+  user: IUser;
+  isOwn: boolean;
 }
 
-const ThreeDotMenu = ({ userId,user }: ThreeDotMenuProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const userBlockDeleteRef = useRef(null);
-  const { mutate: handleDeleteUserById} = useDeleteUser();
-  const { mutate: handleEditUserInfo, data: updateduserInfo } = useUpdateUserInfo();
+export default function ThreeDotMenu({ userId, user, isOwn }: UserActionsProps) {
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser();
+  const { mutate: updateUser, isPending: isUpdating } = useUpdateUserInfo("User status updated.");
 
-
-  const handleMenuToggle = () => {
-    setIsOpen(!isOpen);
-  };
-  // Handle outside click to close menu
-  useClickOutside(userBlockDeleteRef, () => setIsOpen(false));
-
-
-  const userData = {status :user.status ==="BLOCKED"?"ACTIVE":"BLOCKED"}
-  const handleBlockUser = async () => {
-    handleEditUserInfo({ id: userId, userData});
-    setIsOpen(false);
+  const toggleStatus = () => {
+    const status = user.status === "BLOCKED" ? "ACTIVE" : "BLOCKED";
+    updateUser(
+      { id: userId, userData: { status } },
+      { onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["ALL_USERS"] }) },
+    );
   };
 
-  // Delete User logic
-  const handleDeleteUser = async () => {
-    handleDeleteUserById(userId);
-    setIsOpen(false);
+  const confirmDelete = () => {
+    deleteUser(userId, {
+      onSuccess: () => {
+        setIsDeleteOpen(false);
+        void queryClient.invalidateQueries({ queryKey: ["ALL_USERS"] });
+      },
+    });
   };
 
   return (
-    <div ref={userBlockDeleteRef} className="relative inline-block z-[999999]">
-      {/* Three Dot Button */}
-      <button onClick={handleMenuToggle} className="text-lg cursor-pointer">
-        ⋮
-      </button>
+    <>
+      <div className={styles.rowActions}>
+        {!isOwn && (
+          <>
+            <button
+              aria-label={`${user.status === "BLOCKED" ? "Activate" : "Block"} ${user.username}`}
+              className={`${styles.actionButton} ${user.status === "BLOCKED" ? styles.actionPositive : ""}`}
+              disabled={isUpdating}
+              onClick={toggleStatus}
+              title={user.status === "BLOCKED" ? "Activate user" : "Block user"}
+              type="button"
+            >
+              <AdminIcon name={user.status === "BLOCKED" ? "check" : "block"} size={16} />
+            </button>
+            <button
+              aria-label={`Delete ${user.username}`}
+              className={`${styles.actionButton} ${styles.actionDanger}`}
+              disabled={isDeleting}
+              onClick={() => setIsDeleteOpen(true)}
+              title="Delete user"
+              type="button"
+            >
+              <AdminIcon name="trash" size={16} />
+            </button>
+          </>
+        )}
+      </div>
 
-      {/* Dropdown Menu */}
-      {isOpen && (
-        <ul className="absolute right-0 mt-2 w-40 bg-default-100 py-3 rounded shadow-lg z-10">
-          <li
-            onClick={handleBlockUser}
-            className="cursor-pointer px-4 py-2 text-default-900 hover:bg-default-200"
-          >
-            {user.status ==="BLOCKED"?"Activate user":"Block User"}
-          </li>
-          <li
-            onClick={handleDeleteUser}
-            className="cursor-pointer px-4 py-2 hover:bg-default-200 text-danger"
-          >
-            Delete User
-          </li>
-        </ul>
+      {!isOwn && (
+        <Modal
+          classNames={{
+            base: "border border-default-200 bg-default-50 dark:border-white/10 dark:bg-[#18181b]",
+          }}
+          isOpen={isDeleteOpen}
+          onOpenChange={setIsDeleteOpen}
+        >
+          <ModalContent>
+            <ModalHeader>Delete this user?</ModalHeader>
+            <ModalBody>
+              <p>This cannot be undone.</p>
+            </ModalBody>
+            <ModalFooter className={styles.userDeleteFooter}>
+              <Button isDisabled={isDeleting} variant="bordered" onPress={() => setIsDeleteOpen(false)}>
+                Cancel
+              </Button>
+              <Button color="danger" isLoading={isDeleting} onPress={confirmDelete}>
+                Delete
+              </Button>
+            </ModalFooter>
+          </ModalContent>
+        </Modal>
       )}
-    </div>
+    </>
   );
-};
-
-export default ThreeDotMenu;
+}

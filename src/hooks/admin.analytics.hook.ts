@@ -8,7 +8,6 @@ export const useGetAdminDashboardAnalyticMatrix = () => {
       queryFn: async () => await getAdminDashboardAnalyticMatrix(),
     });
   };
-  
 
 export const useGetAllUsers = () => {
     return useQuery({
@@ -22,7 +21,7 @@ export const useDeleteUser = () => {
       mutationKey: ["ALL_USERS"],
       mutationFn: async (id:string) => await deleteUser(id),
       onSuccess: () => toast.success("user deleted successfully"),
-      onError: (error:any) => toast.success("could not delete user")
+      onError: () => toast.error("could not delete user")
     });
   };
   

@@ -255,6 +255,258 @@
   font-weight: 600;
 }
 
+.usersHeader {
+  margin-bottom: 18px;
+}
+
+.usersTitle {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.usersSubtitle {
+  margin-top: 4px;
+  color: #a1a1aa;
+}
+
+.userColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+.userCard {
+  min-width: 0;
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.userCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.activePill {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+}
+
+.blockedPill {
+  background: rgba(244, 63, 94, 0.15);
+  color: #fb7185;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.userCount {
+  margin-left: auto;
+  color: #a1a1aa;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.userRows {
+  display: grid;
+  gap: 10px;
+}
+
+.userRow {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: #09090b;
+  padding: 11px 14px;
+  transition: background-color 150ms ease;
+}
+
+.userRow:hover {
+  background: #27272a;
+}
+
+.userAvatar {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.userAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.userIdentity {
+  min-width: 0;
+  flex: 1;
+}
+
+.userName,
+.userEmail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userName {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.userEmail {
+  margin-top: 2px;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.rowActions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.actionButton {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: #27272a;
+  color: #d4d4d8;
+}
+
+.actionButton:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.actionPositive {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+.actionDanger {
+  background: rgba(244, 63, 94, 0.12);
+  color: #fb7185;
+}
+
+.userEmptyState {
+  display: grid;
+  min-height: 160px;
+  place-items: center;
+  border: 1px dashed rgba(161, 161, 170, 0.35);
+  border-radius: 14px;
+  color: #a1a1aa;
+  text-align: center;
+}
+
+.usersLoadingRows {
+  display: grid;
+  gap: 10px;
+}
+
+.usersLoadingRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: #09090b;
+  padding: 11px 14px;
+}
+
+.usersLoadingIdentity {
+  min-width: 0;
+  flex: 1;
+}
+
+.userDeleteFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px 24px;
+}
+
+:global(html:not(.dark)) .legend,
+:global(html:not(.dark)) .shareRow,
+:global(html:not(.dark)) .statLabel,
+:global(html:not(.dark)) .statNote,
+:global(html:not(.dark)) .quickOpen,
+:global(html:not(.dark)) .emptyMessage,
+:global(html:not(.dark)) .usersSubtitle,
+:global(html:not(.dark)) .userCount,
+:global(html:not(.dark)) .userEmail {
+  color: #71717a;
+}
+
+:global(html:not(.dark)) .quickIcon {
+  background: #f4f4f5;
+}
+
+:global(html:not(.dark)) .userRow,
+:global(html:not(.dark)) .usersLoadingRow {
+  border-color: rgba(24, 24, 27, 0.1);
+  background: #fafafa;
+  color: #18181b;
+}
+
+:global(html:not(.dark)) .userRow:hover {
+  background: #f4f4f5;
+}
+
+:global(html:not(.dark)) .actionButton {
+  background: #e4e4e7;
+  color: #52525b;
+}
+
+:global(html:not(.dark)) .actionPositive {
+  background: rgba(34, 197, 94, 0.12);
+  color: #15803d;
+}
+
+:global(html:not(.dark)) .actionDanger {
+  background: rgba(244, 63, 94, 0.12);
+  color: #e11d48;
+}
+
+:global(html:not(.dark)) .userEmptyState {
+  border-color: rgba(113, 113, 122, 0.35);
+  color: #71717a;
+}
+
 @media (max-width: 1023px) {
   .chartGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -262,6 +514,10 @@
 
   .statGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .userColumns {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
