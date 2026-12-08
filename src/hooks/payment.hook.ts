@@ -18,7 +18,6 @@ export const useGetAllPaymentHistories = (
   return useQuery({
     queryKey: ["PAYMENT_HISTORY", searchTerm, page, limit, sort],
     queryFn: () => getAllPaymentHistories({ searchTerm, page, limit, sort }),
-    enabled: !!searchTerm, // Only fetch if searchTerm is truthy
     placeholderData: (previousData) => previousData,
   });
 };

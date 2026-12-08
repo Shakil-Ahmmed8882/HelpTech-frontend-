@@ -946,6 +946,255 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+.paymentsPageHeader {
+  margin-bottom: 18px;
+}
+
+.paymentsTitle {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.paymentsSubtitle {
+  margin-top: 4px;
+  color: #a1a1aa;
+}
+
+.paymentsToolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.paymentsSearch {
+  display: flex;
+  width: 260px;
+  max-width: 100%;
+  height: 42px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  background: #27272a;
+  padding: 0 14px;
+  color: #a1a1aa;
+}
+
+.paymentsSearchInput {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fafafa;
+  font-size: 14px;
+}
+
+.paymentsSearchInput::placeholder {
+  color: #a1a1aa;
+  opacity: 1;
+}
+
+.receiptsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.receiptCard {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  transition: border-color 150ms ease;
+}
+
+.receiptCard:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.receiptHeader {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(120deg, rgba(251, 191, 36, 0.14), rgba(35, 157, 223, 0.1));
+  padding: 18px;
+}
+
+.receiptAmount {
+  display: inline-flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.receiptCurrency {
+  color: #a1a1aa;
+}
+
+.receiptAmountValue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.receiptBody {
+  display: grid;
+  gap: 10px;
+  border-top: 2px dashed #27272a;
+  padding: 16px 18px;
+}
+
+.receiptPerson {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.receiptAvatar {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.receiptAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.receiptIdentity {
+  min-width: 0;
+  flex: 1;
+}
+
+.receiptName,
+.receiptEmail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.receiptName {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.receiptEmail {
+  margin-top: 2px;
+  color: #a1a1aa;
+  font-size: 11.5px;
+}
+
+.transactionChip {
+  display: flex;
+  min-width: 0;
+  min-height: 28px;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 9px;
+  background: #27272a;
+  padding: 5px 10px;
+  color: #a1a1aa;
+  text-align: left;
+}
+
+.transactionType {
+  flex: none;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+}
+
+.transactionValue {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: #d4d4d8;
+  font-family: var(--font-mono), monospace;
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transactionCopy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1aa;
+}
+
+.receiptDate {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: #a1a1aa;
+  font-size: 12.5px;
+}
+
+.receiptDateValue {
+  overflow: hidden;
+  color: #d4d4d8;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paymentsLoadingCard {
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.paymentsLoadingHeader {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+}
+
+.paymentsLoadingBody {
+  display: grid;
+  gap: 10px;
+  border-top: 2px dashed #27272a;
+  padding: 16px 18px;
+}
+
+.paymentsEmptyState {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  color: #a1a1aa;
+  text-align: center;
+}
+
+.paymentsEmptyIcon {
+  display: inline-flex;
+  width: 50px;
+  height: 50px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: rgba(35, 157, 223, 0.14);
+  color: #239ddf;
+}
+
 :global(html:not(.dark)) .legend,
 :global(html:not(.dark)) .shareRow,
 :global(html:not(.dark)) .statLabel,
@@ -1082,6 +1331,40 @@
   background: rgba(35, 157, 223, 0.1);
 }
 
+:global(html:not(.dark)) .paymentsSubtitle,
+:global(html:not(.dark)) .receiptEmail,
+:global(html:not(.dark)) .paymentsEmptyState {
+  color: #71717a;
+}
+
+:global(html:not(.dark)) .paymentsSearch {
+  background: #f4f4f5;
+  color: #71717a;
+}
+
+:global(html:not(.dark)) .paymentsSearchInput {
+  color: #18181b;
+}
+
+:global(html:not(.dark)) .paymentsSearchInput::placeholder {
+  color: #71717a;
+}
+
+:global(html:not(.dark)) .receiptBody,
+:global(html:not(.dark)) .paymentsLoadingBody {
+  border-color: #e4e4e7;
+}
+
+:global(html:not(.dark)) .transactionChip {
+  background: #f4f4f5;
+  color: #71717a;
+}
+
+:global(html:not(.dark)) .transactionValue,
+:global(html:not(.dark)) .receiptDateValue {
+  color: #3f3f46;
+}
+
 @media (max-width: 1023px) {
   .chartGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -1142,6 +1425,18 @@
   .postThumb {
     width: 58px;
     height: 42px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .receiptsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .receiptsGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
