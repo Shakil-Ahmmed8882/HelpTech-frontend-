@@ -5,7 +5,6 @@ import {
   ModalHeader,
   ModalBody,
 } from "@nextui-org/modal";
-import { useState } from "react";
 
 interface DeletePostProps {
   title: string;
