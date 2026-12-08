@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Controller, Control, SubmitHandler, useForm } from "react-hook-form";
@@ -9,9 +9,10 @@ import { Input } from "@nextui-org/input";
 import { Select, SelectItem } from "@nextui-org/select";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useTheme } from "next-themes";
+import type { Jodit } from "jodit-react";
 import { useUser } from "@/src/context/user.provider";
 import { useCreatePost } from "@/src/hooks/post.hook";
-import { IUser } from "@/src/types";
 import { uploadToImageBB } from "@/src/utils/uploadImage";
 import { HTModal } from "@/src/components/modals/HTModal";
 import styles from "../editor.module.css";
@@ -136,6 +137,8 @@ function SuccessScreen({
 
 export default function CreatePost({ redirect }: { redirect?: string }) {
   const router = useRouter();
+  const { resolvedTheme } = useTheme();
+  const editorTheme = resolvedTheme === "light" ? "light" : "dark";
   const { user } = useUser();
   const { mutate: createPost, isPending: createPostPending, isSuccess, reset: resetMutation } = useCreatePost();
   const { control, register, handleSubmit, watch, setValue, setError, clearErrors, reset, formState: { errors, isDirty } } = useForm<PostFormValues>({
@@ -152,6 +155,18 @@ export default function CreatePost({ redirect }: { redirect?: string }) {
   const category = watch("category") ?? "";
   const isPremium = Boolean(watch("isPremium"));
   const contentIsReady = useMemo(() => hasContentText(content), [content]);
+  const editorConfig = useMemo(() => ({
+    height: 340,
+    toolbarSticky: false,
+    toolbarAdaptive: false,
+    statusbar: false,
+    placeholder: "Write your post...",
+    buttons: ["bold", "italic", "image", "link"],
+    theme: editorTheme === "dark" ? "dark" : "default",
+  }), [editorTheme]);
+  const labelEditor = useCallback((editor: Jodit) => {
+    editor.editor.setAttribute("aria-label", "Content");
+  }, []);
   const hasUnsavedChanges = isDirty || contentIsReady || Boolean(imageFile);
 
   useEffect(() => {
@@ -247,7 +262,7 @@ export default function CreatePost({ redirect }: { redirect?: string }) {
   const formContent = isSuccess && !redirect ? (
     <SuccessScreen category={category} onWriteAnother={handleWriteAnother} previewUrl={imagePreview} title={title} />
   ) : (
-    <form className="grid gap-4 pb-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:pb-0" onSubmit={onFormSubmit} noValidate>
+    <form className="grid gap-4 pb-16 max-sm:pb-24 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:pb-0" onSubmit={onFormSubmit} noValidate>
       <aside className="order-1 grid content-start gap-3 lg:col-start-2 lg:row-start-1">
         <PremiumToggleCard
           isPremium={isPremium}
@@ -261,14 +276,16 @@ export default function CreatePost({ redirect }: { redirect?: string }) {
           onFileChange={handleImageChange}
           previewUrl={imagePreview}
         />
-        <Button
-          className="h-12 w-full rounded-xl bg-primaryColor text-sm font-semibold text-white shadow-lg shadow-black/20 max-sm:fixed max-sm:inset-x-4 max-sm:bottom-3 max-sm:z-40 max-sm:w-auto lg:static"
-          isDisabled={createPostPending || isUploading}
-          isLoading={createPostPending || isUploading}
-          type="submit"
-        >
-          {isUploading ? "Uploading image" : createPostPending ? "Posting" : "Post"}
-        </Button>
+        <div className="max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:z-40 max-sm:bg-background/95 max-sm:px-4 max-sm:pb-3 max-sm:pt-2 max-sm:backdrop-blur lg:static">
+          <Button
+            className="h-12 w-full rounded-xl bg-primaryColor text-sm font-semibold text-white shadow-lg shadow-black/20"
+            isDisabled={createPostPending || isUploading}
+            isLoading={createPostPending || isUploading}
+            type="submit"
+          >
+            {isUploading ? "Uploading image" : createPostPending ? "Posting" : "Post"}
+          </Button>
+        </div>
       </aside>
 
       <div className="order-2 grid min-w-0 content-start gap-4 lg:col-start-1 lg:row-start-1">
@@ -288,17 +305,19 @@ export default function CreatePost({ redirect }: { redirect?: string }) {
 
         <div className={`min-h-[340px] overflow-hidden rounded-2xl border bg-default-50 dark:bg-[#18181b] ${hasAttemptedSubmit && errors.content ? "border-danger" : "border-default-200 dark:border-white/10"}`}>
           <label className="sr-only" htmlFor="post-content">Content</label>
-          <JoditEditor
-            className={styles.editor}
-            config={{ height: 340, toolbarSticky: false, toolbarAdaptive: false, statusbar: false, placeholder: "Write your post..." }}
-            id="post-content"
-            onChange={(nextContent: string) => {
-              setContent(nextContent);
-              setValue("content", nextContent, { shouldDirty: true });
-              if (hasContentText(nextContent)) clearErrors("content");
-            }}
-            value={content}
-          />
+          <div className={styles.themeHost} data-theme={editorTheme}>
+            <JoditEditor
+              className={styles.editor}
+              config={editorConfig}
+              editorRef={labelEditor}
+              onChange={(nextContent: string) => {
+                setContent(nextContent);
+                setValue("content", nextContent, { shouldDirty: true });
+                if (hasContentText(nextContent)) clearErrors("content");
+              }}
+              value={content}
+            />
+          </div>
           {hasAttemptedSubmit && errors.content?.message && <p className="px-4 pb-3 text-xs text-danger">{errors.content.message}</p>}
         </div>
 
@@ -330,7 +349,7 @@ export default function CreatePost({ redirect }: { redirect?: string }) {
   );
 
   return redirect ? pageContent : (
-    <HTModal buttonClassName="bg-primaryColor !text-white" buttonText="Write post" title="Create post">
+    <HTModal buttonClassName="bg-primaryColor !text-white" buttonText="Write post" modalSize="5xl">
       <div className="py-4">{pageContent}</div>
     </HTModal>
   );

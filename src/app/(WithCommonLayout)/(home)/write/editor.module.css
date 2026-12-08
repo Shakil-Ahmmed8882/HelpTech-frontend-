@@ -1,12 +1,13 @@
-.editor :global(.jodit-container:not(.jodit_inline)) {
+.themeHost {
+  min-width: 0;
+}
+
+.editor:global(.jodit-container:not(.jodit_inline)) {
   border: 0 !important;
-  background: #18181b !important;
 }
 
 .editor :global(.jodit-toolbar__box) {
   overflow-x: auto;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-  background: #1f1f23 !important;
   scrollbar-width: none;
 }
 
@@ -15,22 +16,60 @@
 }
 
 .editor :global(.jodit-toolbar-button__button) {
-  color: #d4d4d8 !important;
-}
-
-.editor :global(.jodit-toolbar-button__button:hover) {
-  background: #27272a !important;
+  transition: background-color 120ms ease;
 }
 
 .editor :global(.jodit-wysiwyg) {
   min-height: 340px;
-  background: #18181b !important;
-  color: #fafafa !important;
   font-family: Inter, sans-serif;
 }
 
 .editor :global(.jodit-wysiwyg)::before {
   color: #71717a;
+}
+
+.themeHost[data-theme="dark"] .editor:global(.jodit-container:not(.jodit_inline)) {
+  background: #18181b !important;
+}
+
+.themeHost[data-theme="dark"] .editor :global(.jodit-toolbar__box) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: #1f1f23 !important;
+}
+
+.themeHost[data-theme="dark"] .editor :global(.jodit-toolbar-button__button) {
+  color: #d4d4d8 !important;
+}
+
+.themeHost[data-theme="dark"] .editor :global(.jodit-toolbar-button__button:hover) {
+  background: #27272a !important;
+}
+
+.themeHost[data-theme="dark"] .editor :global(.jodit-wysiwyg) {
+  background: #18181b !important;
+  color: #fafafa !important;
+}
+
+.themeHost[data-theme="light"] .editor:global(.jodit-container:not(.jodit_inline)) {
+  background: #ffffff !important;
+}
+
+.themeHost[data-theme="light"] .editor :global(.jodit-toolbar__box) {
+  border-bottom: 1px solid #e4e4e7 !important;
+  background: #f4f4f5 !important;
+}
+
+.themeHost[data-theme="light"] .editor :global(.jodit-toolbar-button__button) {
+  color: #3f3f46 !important;
+}
+
+.themeHost[data-theme="light"] .editor :global(.jodit-toolbar-button__button:hover) {
+  background: #e4e4e7 !important;
+}
+
+.themeHost[data-theme="light"] .editor :global(.jodit-wysiwyg) {
+  background: #ffffff !important;
+  color: #18181b !important;
 }
 
 @media (max-width: 639px) {

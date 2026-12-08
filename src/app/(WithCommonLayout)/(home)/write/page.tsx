@@ -1,29 +1,28 @@
 "use client";
-import React from "react";
 
 import Container from "@/src/components/UI/Container";
 
 import PostForm from "./_component/PostForm";
-import Image from "next/image";
-import pen from "@/src/assets/images/write/pen.png";
 
+const WRITE_SUBTITLE =
+  "Share a tip, tutorial or news item with the Help Tech community.";
 
-const WritePage = ({redirect}:{redirect?:string | undefined}) => {
+const WritePage = ({ redirect }: { redirect?: string }) => {
   if (redirect) return <PostForm redirect={redirect} />;
 
   return (
     <Container>
-      <div className="flex gap-3 items-center justify-between">
-        <h1 className="hidden sm:block text-3xl md:text-6xl font-bold text-center text-default-200">Write your sotry.. </h1>
-        <PostForm {...{redirect}}/>
-      </div>
-      <div>
-        <Image
-          alt=""
-          className="w-1/3  opacity-40  mx-auto object-cover"
-          src={pen}
-        />
-      </div>
+      <section className="mx-auto my-8 max-w-3xl rounded-[22px] border border-default-200 bg-default-50 p-6 shadow-sm dark:border-white/10 dark:bg-[#18181b] sm:p-8">
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">
+          Create Post
+        </h1>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-default-600">
+          {WRITE_SUBTITLE}
+        </p>
+        <div className="mt-6">
+          <PostForm />
+        </div>
+      </section>
     </Container>
   );
 };

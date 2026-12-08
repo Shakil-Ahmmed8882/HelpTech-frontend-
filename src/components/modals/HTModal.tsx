@@ -1,4 +1,5 @@
 import { Button } from "@nextui-org/button";
+import type { ModalProps } from "@nextui-org/modal";
 import {
   Modal,
   ModalContent,
@@ -11,9 +12,10 @@ import { ReactNode } from "react";
 
 interface Iprops {
   buttonText: string;
-  title: string;
+  title?: string;
   children: ReactNode;
   buttonClassName?: string;
+  modalSize?: ModalProps["size"];
 }
 
 export const HTModal = ({
@@ -21,17 +23,18 @@ export const HTModal = ({
   title,
   children,
   buttonClassName,
+  modalSize,
 }: Iprops) =>  {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
   return (
     <>
       <Button className={buttonClassName} onPress={onOpen}>{buttonText}</Button>
-      <Modal className="py-4 overflow-auto !min-h-screen" isOpen={isOpen} onOpenChange={onOpenChange}>
+      <Modal className="py-4" isOpen={isOpen} onOpenChange={onOpenChange} scrollBehavior="inside" size={modalSize}>
         <ModalContent>
           {(onClose) => (
             <>
-              <ModalHeader className="flex flex-col gap-1">{title}</ModalHeader>
+              {title ? <ModalHeader className="flex flex-col gap-1">{title}</ModalHeader> : null}
               <ModalBody>{children}</ModalBody>
               {/* <ModalFooter>
                 <Button color="danger" variant="light" onPress={onClose}>
