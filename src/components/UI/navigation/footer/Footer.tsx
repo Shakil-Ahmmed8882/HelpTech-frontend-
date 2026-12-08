@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-type FooterIconName = "home" | "plans" | "about" | "write" | "signin" | "create";
+type FooterIconName = "home" | "plans" | "about" | "write" | "signin" | "create" | "privacy" | "terms";
 
 type FooterLink = {
   label: string;
@@ -21,6 +21,11 @@ const accountLinks: FooterLink[] = [
   { label: "Create account", href: "/register", icon: "create" },
 ];
 
+const legalLinks: FooterLink[] = [
+  { label: "Privacy Policy", href: "/privacy-policy", icon: "privacy" },
+  { label: "Terms of Service", href: "/terms", icon: "terms" },
+];
+
 function FooterIcon({ name }: { name: FooterIconName }) {
   const paths: Record<FooterIconName, React.ReactNode> = {
     home: <><path d="m3 10 9-7 9 7v10H3z" /><path d="M9 20v-6h6v6" /></>,
@@ -29,6 +34,8 @@ function FooterIcon({ name }: { name: FooterIconName }) {
     write: <><path d="m4 20 4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z" /><path d="m13.5 6.5 4 4" /></>,
     signin: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></>,
     create: <><path d="M5 12h14m-6-6 6 6-6 6" /></>,
+    privacy: <><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z" /><path d="m9 12 2 2 4-4" /></>,
+    terms: <><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6m-6 4h6" /></>,
   };
 
   return (
@@ -93,9 +100,10 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-3">
+        <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           <LinkGroup heading="Explore" links={exploreLinks} />
           <LinkGroup heading="Account" links={accountLinks} />
+          <LinkGroup heading="Legal" links={legalLinks} />
         </nav>
 
         <div className="mt-5 flex flex-col items-start justify-between gap-3 border-t border-default-200 pt-4 text-xs text-default-500 dark:border-white/10 dark:text-zinc-400 sm:flex-row sm:items-center">

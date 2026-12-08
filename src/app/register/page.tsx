@@ -93,6 +93,13 @@ export default function RegisterPage() {
           </Button>
         </HTForm>
 
+        <p className="mt-3 text-center text-xs leading-5 text-default-500">
+          By creating an account, you agree to our{" "}
+          <Link className="font-medium text-primaryColor hover:underline" href="/terms">Terms of Service</Link>
+          {" "}and acknowledge our{" "}
+          <Link className="font-medium text-primaryColor hover:underline" href="/privacy-policy">Privacy Policy</Link>.
+        </p>
+
         <div className="my-5 flex items-center gap-3 text-xs text-default-500">
           <Divider className="flex-1" />
           <span>or</span>
