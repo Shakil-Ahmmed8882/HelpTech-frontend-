@@ -718,6 +718,234 @@
   color: #239ddf;
 }
 
+.historyPageHeader {
+  margin-bottom: 18px;
+}
+
+.historyTitle {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.historySubtitle {
+  margin-top: 4px;
+  color: #a1a1aa;
+}
+
+.historyToolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.historySearch {
+  display: flex;
+  width: 260px;
+  max-width: 100%;
+  height: 42px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  background: #27272a;
+  padding: 0 14px;
+  color: #a1a1aa;
+}
+
+.historySearchInput {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fafafa;
+  font-size: 14px;
+}
+
+.historySearchInput::placeholder {
+  color: #a1a1aa;
+  opacity: 1;
+}
+
+.historyTable {
+  max-height: min(484px, calc(100vh - 250px));
+  overflow: auto;
+  border-radius: 18px;
+}
+
+.historyHeaderRow,
+.historyRow {
+  display: grid;
+  grid-template-columns: 120px 2fr 1.2fr 1.2fr 1.3fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+.historyHeaderRow {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #18181b;
+  color: #a1a1aa;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.historyRow {
+  min-height: 55px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 150ms ease;
+}
+
+.historyRow:last-child {
+  border-bottom: 0;
+}
+
+.historyRow:hover {
+  background: #27272a;
+}
+
+.historyActionPill {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.historyLogin {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+}
+
+.historyLogout {
+  background: rgba(244, 63, 94, 0.15);
+  color: #fb7185;
+}
+
+.historyUser {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.historyAvatar {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.historyUserText {
+  min-width: 0;
+}
+
+.historyUserName,
+.historyUserEmail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.historyUserName {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.historyUserEmail,
+.historyUserMeta {
+  color: #a1a1aa;
+  font-size: 11.5px;
+}
+
+.historyUserMeta {
+  display: none;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+
+.historyCell {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: #a1a1aa;
+  font-size: 12.5px;
+}
+
+.historyIpValue,
+.historyDeviceValue,
+.historyDateValue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.historyIpValue {
+  color: #d4d4d8;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+}
+
+.historyDateValue {
+  color: #d4d4d8;
+}
+
+.historyEmptyState {
+  display: grid;
+  min-height: 200px;
+  place-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  color: #a1a1aa;
+  text-align: center;
+}
+
+.historyEmptyIcon {
+  display: inline-flex;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(35, 157, 223, 0.14);
+  color: #239ddf;
+}
+
+.historyLoadingHeader,
+.historyLoadingRow {
+  display: grid;
+  grid-template-columns: 120px 2fr 1.2fr 1.2fr 1.3fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+.historyLoadingHeader {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.historyLoadingRow {
+  min-height: 55px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
 :global(html:not(.dark)) .legend,
 :global(html:not(.dark)) .shareRow,
 :global(html:not(.dark)) .statLabel,
@@ -800,6 +1028,60 @@
   color: #0284c7;
 }
 
+:global(html:not(.dark)) .historySubtitle,
+:global(html:not(.dark)) .historyUserEmail,
+:global(html:not(.dark)) .historyUserMeta,
+:global(html:not(.dark)) .historyCell,
+:global(html:not(.dark)) .historyEmptyState {
+  color: #71717a;
+}
+
+:global(html:not(.dark)) .historyHeaderRow {
+  border-color: rgba(24, 24, 27, 0.1);
+  background: #fff;
+  color: #71717a;
+}
+
+:global(html:not(.dark)) .historyRow,
+:global(html:not(.dark)) .historyLoadingHeader,
+:global(html:not(.dark)) .historyLoadingRow {
+  border-color: rgba(24, 24, 27, 0.1);
+}
+
+:global(html:not(.dark)) .historyRow:hover {
+  background: #f4f4f5;
+}
+
+:global(html:not(.dark)) .historySearch {
+  background: #f4f4f5;
+  color: #71717a;
+}
+
+:global(html:not(.dark)) .historySearchInput {
+  color: #18181b;
+}
+
+:global(html:not(.dark)) .historySearchInput::placeholder {
+  color: #71717a;
+}
+
+:global(html:not(.dark)) .historyIpValue,
+:global(html:not(.dark)) .historyDateValue {
+  color: #3f3f46;
+}
+
+:global(html:not(.dark)) .historyLogin {
+  color: #15803d;
+}
+
+:global(html:not(.dark)) .historyLogout {
+  color: #e11d48;
+}
+
+:global(html:not(.dark)) .historyEmptyIcon {
+  background: rgba(35, 157, 223, 0.1);
+}
+
 @media (max-width: 1023px) {
   .chartGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -863,6 +1145,25 @@
   }
 }
 
+@media (min-width: 640px) and (max-width: 767px) {
+  .historyHeaderRow,
+  .historyRow,
+  .historyLoadingHeader,
+  .historyLoadingRow {
+    grid-template-columns: 120px minmax(0, 1fr) 1.2fr;
+  }
+
+  .historyIpCell,
+  .historyDeviceCell {
+    display: none;
+  }
+
+  .historyUserMeta {
+    display: grid;
+    gap: 3px;
+  }
+}
+
 @media (max-width: 639px) {
   .page {
     padding: 20px 16px;
@@ -905,5 +1206,53 @@
   .errorBox {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .historyTable {
+    max-height: calc(100vh - 320px);
+  }
+
+  .historyHeaderRow {
+    display: none;
+  }
+
+  .historyRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .historyActionCell {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .historyUserCell {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .historyDateCell {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .historyIpCell,
+  .historyDeviceCell {
+    display: none;
+  }
+
+  .historyUserMeta {
+    display: grid;
+    gap: 3px;
+  }
+
+  .historyLoadingHeader {
+    display: none;
+  }
+
+  .historyLoadingRow {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
