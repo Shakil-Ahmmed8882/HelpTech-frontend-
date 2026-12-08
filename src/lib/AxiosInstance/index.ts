@@ -37,7 +37,11 @@ axiosInstance.interceptors.response.use(
     const originalRequest = error.config;
 
     // Check if the error is a 401 (Unauthorized) and retry the request once
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    // Auth endpoints (login, register, social-login, refresh) return 401 for bad credentials;
+    // refreshing a token there would only hide the real message.
+    const isAuthCall = String(originalRequest?.url ?? "").includes("/auth/");
+
+    if (error.response?.status === 401 && !originalRequest._retry && !isAuthCall) {
       originalRequest._retry = true;
 
       // Attempt to get a new access token using refresh token
@@ -47,11 +51,16 @@ axiosInstance.interceptors.response.use(
 
         if (newAccessToken) {
           // Update Authorization header with the new access token
-          originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
+          originalRequest.headers["Authorization"] = `${newAccessToken}`;
 
           // Set the new access token into cookies (on server-side response)
           // You cannot modify cookies directly in server-side requests, this must be handled on the client response
-          cookies().set("accessToken", newAccessToken);
+          try {
+            cookies().set("accessToken", newAccessToken);
+          } catch {
+            // Cookies are read-only while rendering a Server Component; the retry below still
+            // works, the next Server Action or route handler will persist the new token.
+          }
 
           // Retry the original request with the new token
           return axiosInstance(originalRequest);

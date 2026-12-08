@@ -4,18 +4,28 @@ import { cookies } from "next/headers";
 import { FieldValues } from "react-hook-form";
 import { jwtDecode } from "jwt-decode";
 import axiosInstance from "@/src/lib/AxiosInstance";
+import axios from "axios";
+import envConfig from "@/src/config/envConfig";
+import {
+  accessCookieOptions,
+  refreshCookieOptions,
+} from "@/src/config/cookieOptions";
 import { createLoginLogoutHistory } from "../login-history";
+
+// Show the backend's message ("Invalid email or password.") instead of "AxiosError: ... 401".
+const errorMessage = (error: any) =>
+  error?.response?.data?.message || error?.message || "Something went wrong";
 
 export const registerUser = async (userData: FieldValues) => {
   try {
     const { data } = await axiosInstance.post("/auth/register", userData);
     if (data.success) {
-      cookies().set("accessToken", data?.data?.accessToken);
-      cookies().set("refreshToken", data?.data?.refreshToken);
+      cookies().set("accessToken", data?.data?.accessToken, accessCookieOptions);
+      cookies().set("refreshToken", data?.data?.refreshToken, refreshCookieOptions);
     }
     return data;
   } catch (error: any) {
-    throw new Error(error);
+    throw new Error(errorMessage(error));
   }
 };
 
@@ -24,14 +34,20 @@ export const loginUser = async (userData: FieldValues) => {
     const { data } = await axiosInstance.post("/auth/login", userData);
 
     if (data.success) {
-      cookies().set("accessToken", data?.data?.accessToken);
-      cookies().set("refreshToken", data?.data?.refreshToken);
-      await createLoginLogoutHistory({actionType: "login"})
+      cookies().set("accessToken", data?.data?.accessToken, accessCookieOptions);
+      cookies().set("refreshToken", data?.data?.refreshToken, refreshCookieOptions);
+
+      // Login history is a nice-to-have: never fail a successful login because of it.
+      try {
+        await createLoginLogoutHistory({ actionType: "login" });
+      } catch (historyError: any) {
+        console.error("[auth] login history failed:", historyError?.message);
+      }
     }
 
     return data;
   } catch (error: any) {
-    throw new Error(error);
+    throw new Error(errorMessage(error));
   }
 };
 
@@ -72,22 +88,17 @@ export const getNewAccessToken = async () => {
   try {
     const refreshToken = cookies().get("refreshToken")?.value;
 
-    const res = await axiosInstance({
-      url: "/auth/refresh-token",
-      method: "POST",
-      withCredentials: true,
-      headers: {
-        cookies: `refreshToken=${refreshToken}`,
-      },
+    // Plain axios on purpose: axiosInstance would re-enter its own 401 handler. The backend
+    // reads the token from the body (cookie-parser never saw the old custom "cookies" header).
+    const res = await axios.post(`${envConfig.baseApi}/auth/refresh-token`, {
+      refreshToken,
     });
 
-    return res.data;
+    return res.data?.data;
   } catch (error) {
     throw new Error("Failed to get new access token");
   }
 };
-
-
 
 export const updateUserInfo = async (id:string,userData: FieldValues) => {
 
@@ -102,7 +113,7 @@ export const updateUserInfo = async (id:string,userData: FieldValues) => {
     // when admin using this function not to set cookie in browser 
     if(userData.status) return ; 
     if (data.success) {
-      cookies().set("accessToken", data?.data?.accessToken);
+      cookies().set("accessToken", data?.data?.accessToken, accessCookieOptions);
     }
     return data;
   } catch (error: any) {
