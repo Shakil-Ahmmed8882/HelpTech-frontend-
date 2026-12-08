@@ -68,6 +68,7 @@ export interface IUser {
   posts?: number;
   isPremiumUser: boolean;
   notificationPreferences?: INotificationPreferences;
+  privacy?: IPrivacySettings;
   createdAt?: string;
   updatedAt?: string;
   __v?: number;
@@ -80,6 +81,12 @@ export interface INotificationPreferences {
   newPremiumPost: boolean;
   paymentReceipts: boolean;
   securityAlerts: boolean;
+}
+
+export interface IPrivacySettings {
+  showEmail: boolean;
+  showFollowers: boolean;
+  profilePublic: boolean;
 }
 
 export interface IInput {
