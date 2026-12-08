@@ -1,120 +1,85 @@
 import Image from "next/image";
 import Link from "next/link";
 
-type FooterIconName = "home" | "plans" | "about" | "write" | "signin" | "create" | "privacy" | "terms";
-
-type FooterLink = {
-  label: string;
-  href: string;
-  icon: FooterIconName;
-};
-
-const exploreLinks: FooterLink[] = [
-  { label: "Home", href: "/", icon: "home" },
-  { label: "Pricing/Plan", href: "/pricing", icon: "plans" },
-  { label: "About Us", href: "/about", icon: "about" },
+const footerLinks = [
+  { label: "Home", href: "/" },
+  { label: "Pricing/Plan", href: "/pricing" },
+  { label: "About Us", href: "/about" },
+  { label: "Write", href: "/write" },
+  { label: "Sign in", href: "/login" },
+  { label: "Create account", href: "/register" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms of Service", href: "/terms" },
 ];
-
-const accountLinks: FooterLink[] = [
-  { label: "Write", href: "/write", icon: "write" },
-  { label: "Sign in", href: "/login", icon: "signin" },
-  { label: "Create account", href: "/register", icon: "create" },
-];
-
-const legalLinks: FooterLink[] = [
-  { label: "Privacy Policy", href: "/privacy-policy", icon: "privacy" },
-  { label: "Terms of Service", href: "/terms", icon: "terms" },
-];
-
-function FooterIcon({ name }: { name: FooterIconName }) {
-  const paths: Record<FooterIconName, React.ReactNode> = {
-    home: <><path d="m3 10 9-7 9 7v10H3z" /><path d="M9 20v-6h6v6" /></>,
-    plans: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>,
-    about: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></>,
-    write: <><path d="m4 20 4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z" /><path d="m13.5 6.5 4 4" /></>,
-    signin: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></>,
-    create: <><path d="M5 12h14m-6-6 6 6-6 6" /></>,
-    privacy: <><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z" /><path d="m9 12 2 2 4-4" /></>,
-    terms: <><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6m-6 4h6" /></>,
-  };
-
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-4 w-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.8"
-      viewBox="0 0 24 24"
-    >
-      {paths[name]}
-    </svg>
-  );
-}
-
-function LinkGroup({ heading, links }: { heading: string; links: FooterLink[] }) {
-  return (
-    <section className="min-w-0 rounded-2xl border border-default-200/80 bg-background/50 p-4 dark:border-white/10 dark:bg-black/20 sm:p-5">
-      <h2 className="mb-3 text-sm font-semibold tracking-wide text-default-900 dark:text-zinc-50">
-        {heading}
-      </h2>
-      <ul className="grid gap-2.5">
-        {links.map(({ label, href, icon }) => (
-          <li key={href}>
-            <Link
-              className="inline-flex min-h-7 max-w-full items-center gap-2 rounded-md text-sm text-default-700 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:text-zinc-300 dark:focus-visible:ring-offset-[#18181b]"
-              href={href}
-            >
-              <FooterIcon name={icon} />
-              <span className="break-words">{label}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-background px-0 py-6 text-foreground">
-      <div className="mx-auto w-full max-w-[1440px] rounded-[22px] border border-default-200 bg-default-50 px-5 py-6 text-default-900 shadow-sm dark:border-white/10 dark:bg-[#18181b] dark:text-zinc-50 sm:px-8 sm:py-7">
-        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex min-w-0 items-center gap-3">
-            <Link aria-label="HelpTech home" className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="/">
-              <Image alt="" height={38} src="/helpTechLogo.png" width={38} />
-            </Link>
-            <div className="min-w-0">
-              <p className="text-base font-bold tracking-tight">HelpTech</p>
-              <p className="mt-1 text-sm leading-5 text-default-500 dark:text-zinc-400">
-                Your beautiful place to grow your tech knowledge.
-              </p>
-            </div>
+    <footer className="w-full text-foreground">
+      <section className="w-full bg-[linear-gradient(100deg,#0d2a3b,#0c1a24_70%,#09090b)] px-6 py-8 text-white sm:px-10 sm:py-9">
+        <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-6 sm:flex-row sm:items-center sm:gap-8">
+          <div>
+            <h2 className="max-w-[640px] text-[22px] font-extrabold leading-[1.45] tracking-[-0.02em] sm:text-[26px]">
+              Your beautiful place to grow your tech knowledge.
+            </h2>
+            <p className="mt-1.5 text-sm text-[#a1a1aa] sm:text-[15px]">
+              Join to write, vote and follow the people you trust.
+            </p>
           </div>
-          <p className="hidden text-[10px] font-bold uppercase tracking-[0.14em] text-primary sm:block">
-            Explore HelpTech
-          </p>
+
+          <div className="flex shrink-0 gap-3">
+            <Link
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#239DDF] px-6 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c1a24]"
+              href="/register"
+            >
+              Create account
+            </Link>
+            <Link
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#27272a] px-6 text-[15px] font-semibold text-[#e4e4e7] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c1a24]"
+              href="/login"
+            >
+              Sign in
+            </Link>
+          </div>
         </div>
+      </section>
 
-        <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-          <LinkGroup heading="Explore" links={exploreLinks} />
-          <LinkGroup heading="Account" links={accountLinks} />
-          <LinkGroup heading="Legal" links={legalLinks} />
-        </nav>
-
-        <div className="mt-5 flex flex-col items-start justify-between gap-3 border-t border-default-200 pt-4 text-xs text-default-500 dark:border-white/10 dark:text-zinc-400 sm:flex-row sm:items-center">
-          <p>© {currentYear} HelpTech. All rights reserved.</p>
+      <div className="w-full bg-background px-6 py-5 text-default-500 sm:px-10 sm:py-[22px]">
+        <div className="mx-auto flex max-w-[1360px] flex-col items-center gap-4 sm:flex-row sm:justify-between sm:gap-6">
           <Link
-            className="inline-flex min-h-8 items-center gap-2 rounded-md font-medium text-default-700 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:text-zinc-300 dark:focus-visible:ring-offset-[#18181b]"
-            href="/register"
+            aria-label="HelpTech home"
+            className="flex shrink-0 items-center gap-2.5 rounded-md text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="/"
           >
-            Create account
-            <FooterIcon name="create" />
+            <Image
+              alt=""
+              className="h-[30px] w-[30px] object-contain"
+              height={30}
+              src="/helpTechLogo.png"
+              width={30}
+            />
+            <span className="text-xl font-bold tracking-[-0.03em]">HelpTech</span>
           </Link>
+
+          <nav
+            aria-label="Footer navigation"
+            className="grid w-full max-w-[360px] grid-cols-4 justify-center gap-x-2 gap-y-2 text-center sm:flex sm:w-auto sm:max-w-none sm:flex-1 sm:flex-wrap sm:gap-x-7 sm:gap-y-2"
+          >
+            {footerLinks.map(({ label, href }) => (
+              <Link
+                className="rounded-sm text-xs text-default-700 transition-colors hover:text-[#239DDF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-[#c4c4cc] sm:text-sm"
+                href={href}
+                key={href}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+
+          <p className="shrink-0 whitespace-nowrap text-center text-[13px] text-default-500">
+            © {currentYear} HelpTech. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
