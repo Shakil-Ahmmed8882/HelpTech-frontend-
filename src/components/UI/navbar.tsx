@@ -2,149 +2,259 @@
 
 import {
   Navbar as NextUINavbar,
+  NavbarBrand,
   NavbarContent,
   NavbarMenu,
-  NavbarMenuToggle,
-  NavbarBrand,
-  NavbarItem,
   NavbarMenuItem,
+  NavbarMenuToggle,
+  NavbarItem,
 } from "@nextui-org/navbar";
-import { Link } from "@nextui-org/link";
-import { link as linkStyles } from "@nextui-org/theme";
-import NextLink from "next/link";
-import clsx from "clsx";
-import { siteConfig } from "@/src/config/site";
-import { ThemeSwitch } from "@/src/components/UI/theme-switch";
-import { Logo, SearchIcon } from "@/src/components/icons";
-import NavbarDropdown from "./NavbarDropdown";
-import { useUser } from "@/src/context/user.provider";
-import { NotificationIcon, WriteIcon } from "@/src/assets/icons";
 import { Input } from "@nextui-org/input";
-import { useEffect, useRef, useState } from "react";
-import { useGetAllSearchedPosts } from "@/src/hooks/post.hook";
-import { SearchResults } from "./navigation/navbar/SearchResults";
-import useClickOutside from "@/src/hooks";
+import { Link } from "@nextui-org/link";
 import Image from "next/image";
+import NextLink from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+
+import { NotificationIcon, WriteIcon } from "@/src/assets/icons";
+import { SearchIcon } from "@/src/components/icons";
+import NavbarDropdown from "@/src/components/UI/NavbarDropdown";
+import { ThemeSwitch } from "@/src/components/UI/theme-switch";
+import { siteConfig } from "@/src/config/site";
+import { useUser } from "@/src/context/user.provider";
+import { useGetAllSearchedPosts } from "@/src/hooks/post.hook";
+import { SearchResults } from "@/src/components/UI/navigation/navbar/SearchResults";
+
+const navItemClass = (active: boolean) =>
+  `whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+    active ? "bg-primary/10 text-primary" : "text-default-700"
+  }`;
 
 export const Navbar = () => {
-  const { user } = useUser();
-
-  // useState to track the search input value
+  const pathname = usePathname();
+  const { user, isLoading } = useUser();
   const [searchValue, setSearchValue] = useState("");
+  const [showSearchResults, setShowSearchResults] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
   const { data } = useGetAllSearchedPosts(searchValue);
-  const searchResults = data?.data || [];
-
-  // Handle the onChange event and log the value
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchValue(e.target.value);
-  };
-
-  const searchResultRef = useRef<HTMLDivElement>(null);
-  const [showSearchResultBody, setShowSearchResultBody] = useState(false);
-
-  // Use the click outside hook to clear search results and input value
-  useClickOutside(searchResultRef, () => {
-    setShowSearchResultBody(false);
-    setSearchValue("");
-  });
+  const searchResults = data?.data ?? [];
 
   useEffect(() => {
-    if (searchResults.length > 0) {
-      setShowSearchResultBody(true);
-    }
-  }, [searchResults.length]);
+    const handleOutsidePointer = (event: PointerEvent) => {
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(event.target as Node)
+      ) {
+        setShowSearchResults(false);
+        setSearchValue("");
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsidePointer);
+    return () => document.removeEventListener("pointerdown", handleOutsidePointer);
+  }, []);
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+  const isWriteActive =
+    isActive("/write") || isActive("/user-dashboard/create-post");
+
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <NextUINavbar className="!px-0 py-3" maxWidth="xl" position="sticky">
-      <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
-        <NavbarBrand as="li" className="gap-3 max-w-fit ">
-          <NextLink className="flex justify-start items-center gap-1" href="/">
-            <Image alt="logo" width={40} height={40} src="/helpTechLogo.png" />{" "}
-            {/* Note the leading slash */}
+    <NextUINavbar
+      aria-label="Main navigation"
+      className="!px-3 py-2 sm:!px-5"
+      classNames={{ wrapper: "max-w-screen-xl gap-3 sm:gap-5" }}
+      isMenuOpen={isMenuOpen}
+      maxWidth="xl"
+      onMenuOpenChange={setIsMenuOpen}
+      position="sticky"
+    >
+      <NavbarContent justify="start" className="basis-auto grow-0">
+        <NavbarBrand className="mr-1 max-w-fit flex-none gap-2">
+          <NextLink
+            aria-label="HelpTech home"
+            className="flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="/"
+            onClick={closeMenu}
+          >
+            <Image
+              alt="HelpTech"
+              height={42}
+              priority
+              src="/helpTechLogo.png"
+              width={42}
+            />
           </NextLink>
         </NavbarBrand>
-
-        <ul className="hidden lg:flex gap-4 justify-start ml-2">
+        <ul className="hidden items-center gap-1 lg:flex">
           {siteConfig.navItems.map((item) => (
-            <NavbarItem key={item.href}>
+            <li key={item.href}>
               <NextLink
-                className={clsx(
-                  linkStyles({ color: "foreground" }),
-                  "data-[active=true]:text-primary data-[active=true]:font-medium"
-                )}
-                color="foreground"
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className={navItemClass(isActive(item.href))}
                 href={item.href}
               >
                 {item.label}
               </NextLink>
-            </NavbarItem>
+            </li>
           ))}
         </ul>
       </NavbarContent>
 
-      {/* Search Input using basic useState */}
-      <div ref={searchResultRef} className="hidden md:flex w-1/2">
-        <Input
-          value={searchValue} // Controlled input value
-          onChange={handleSearchChange} // Handle input change
-          placeholder="Search.."
-          startContent={<SearchIcon />}
-        />
-      </div>
+      <NavbarContent justify="center" className="hidden min-w-0 grow xl:flex">
+        <div className="relative w-full max-w-[420px]" ref={searchContainerRef}>
+          <Input
+            aria-label="Search posts"
+            classNames={{ inputWrapper: "h-10 bg-default-100 shadow-none" }}
+            placeholder="Search posts..."
+            startContent={<SearchIcon aria-hidden="true" />}
+            value={searchValue}
+            onChange={(event) => {
+              setSearchValue(event.target.value);
+              setShowSearchResults(true);
+            }}
+            onFocus={() => setShowSearchResults(true)}
+          />
+          {showSearchResults && searchValue.trim() && searchResults.length > 0 ? (
+            <SearchResults results={searchResults} />
+          ) : null}
+        </div>
+      </NavbarContent>
 
-      <NavbarContent className="flex basis-1/5 sm:basis-full" justify="end">
-        <NavbarItem className="hidden sm:flex gap-4 items-center">
-          <Link className="text-default-600" href="/write">
-            <WriteIcon />
-          </Link>
-          <NotificationIcon />
+      <NavbarContent justify="end" className="basis-auto grow gap-1 sm:gap-2">
+        <NavbarItem className="hidden sm:flex">
+          <NextLink
+            aria-current={isWriteActive ? "page" : undefined}
+            className={`inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+              isWriteActive ? "ring-2 ring-primary/50 ring-offset-2 ring-offset-background" : ""
+            }`}
+            href="/write"
+          >
+            <WriteIcon aria-hidden="true" className="h-4 w-4" />
+            <span>Write</span>
+          </NextLink>
+        </NavbarItem>
+        {user ? (
+          <>
+            {user.isPremiumUser ? (
+              <NavbarItem className="hidden sm:flex">
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-1.5 text-xs font-semibold text-amber-500 dark:text-amber-300">
+                  <span aria-hidden="true">★</span> Premium
+                </span>
+              </NavbarItem>
+            ) : null}
+            <NavbarItem className="hidden sm:flex">
+              <NavbarDropdown />
+            </NavbarItem>
+          </>
+        ) : !isLoading ? (
+          <NavbarItem className="hidden sm:flex">
+            <Link
+              as={NextLink}
+              className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              href="/login"
+            >
+              Get started
+            </Link>
+          </NavbarItem>
+        ) : null}
+        <NavbarItem className="hidden items-center md:flex">
+          <span aria-label="Notifications" className="text-default-600">
+            <NotificationIcon aria-hidden="true" className="h-5 w-5" />
+          </span>
+        </NavbarItem>
+        <NavbarItem className="hidden lg:flex">
           <ThemeSwitch />
         </NavbarItem>
-      </NavbarContent>
-      <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
-        <ThemeSwitch />
-        <NavbarMenuToggle />
-      </NavbarContent>
-      {user ? (
-        <NavbarItem className="flex justify-end gap-2">
-          <NavbarDropdown />
+        <NavbarItem className="lg:hidden">
+          <ThemeSwitch />
         </NavbarItem>
-      ) : (
-        <NavbarItem className="hidden sm:flex gap-2">
-          <Link
-            className="p-2 px-5 rounded-full bg-primaryColor text-white"
-            href="/login"
-          >
-            Get started
-          </Link>
+        <NavbarItem className="lg:hidden">
+          <NavbarMenuToggle
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="text-default-700"
+          />
         </NavbarItem>
-      )}
-      <NavbarMenu>
-        <div className="mx-4 mt-2 flex flex-col gap-2">
-          {siteConfig.navMenuItems.map((item, index) => (
-            <NavbarMenuItem key={`${item}-${index}`}>
-              <Link
-                color={
-                  index === 2
-                    ? "primary"
-                    : index === siteConfig.navMenuItems.length - 1
-                      ? "danger"
-                      : "foreground"
-                }
-                href="#"
-                size="lg"
-              >
-                {item.label}
-              </Link>
-            </NavbarMenuItem>
-          ))}
-        </div>
-      </NavbarMenu>
+      </NavbarContent>
 
-      {/* Search Results Section */}
-      {showSearchResultBody && (
-        <SearchResults {...{ searchResultRef }} results={searchResults} />
-      )}
+      <NavbarMenu className="gap-2 bg-background/95 px-5 pb-6 pt-4 backdrop-blur-md">
+        <div className="mb-2 flex items-center gap-3">
+          <div className="relative min-w-0 flex-1">
+            <Input
+              aria-label="Search posts"
+              classNames={{ inputWrapper: "h-11 bg-default-100 shadow-none" }}
+              placeholder="Search posts..."
+              startContent={<SearchIcon aria-hidden="true" />}
+              value={searchValue}
+              onChange={(event) => {
+                setSearchValue(event.target.value);
+                setShowSearchResults(true);
+              }}
+              onFocus={() => setShowSearchResults(true)}
+            />
+          </div>
+        </div>
+        {siteConfig.navMenuItems.map((item) => (
+          <NavbarMenuItem key={item.href}>
+            <NextLink
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`block w-full rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                isActive(item.href) ? "bg-primary/10 text-primary" : "text-default-700"
+              }`}
+              href={item.href}
+              onClick={closeMenu}
+            >
+              {item.label}
+            </NextLink>
+          </NavbarMenuItem>
+        ))}
+        <NavbarMenuItem>
+          <NextLink
+            aria-current={isWriteActive ? "page" : undefined}
+            className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-base font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="/write"
+            onClick={closeMenu}
+          >
+            <WriteIcon aria-hidden="true" className="h-4 w-4" /> Write
+          </NextLink>
+        </NavbarMenuItem>
+        {user ? (
+          <>
+            {user.isPremiumUser ? (
+              <NavbarMenuItem>
+                <span className="mx-4 inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-sm font-semibold text-amber-500 dark:text-amber-300">
+                  <span aria-hidden="true">★</span> Premium
+                </span>
+              </NavbarMenuItem>
+            ) : null}
+            <NavbarMenuItem>
+              <NextLink
+                className="block rounded-xl px-4 py-3 text-default-700 hover:bg-default-100"
+                href={user.role === "user" ? "/user-dashboard" : "/admin-dashboard"}
+                onClick={closeMenu}
+              >
+                Dashboard
+              </NextLink>
+            </NavbarMenuItem>
+            <NavbarMenuItem>
+              <NavbarDropdown />
+            </NavbarMenuItem>
+          </>
+        ) : !isLoading ? (
+          <NavbarMenuItem>
+            <NextLink
+              className="block rounded-xl px-4 py-3 text-default-700 hover:bg-default-100"
+              href="/login"
+              onClick={closeMenu}
+            >
+              Get started
+            </NextLink>
+          </NavbarMenuItem>
+        ) : null}
+      </NavbarMenu>
     </NextUINavbar>
   );
 };
