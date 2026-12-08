@@ -14,7 +14,7 @@ const categories = [
   { id: 8, name: "Entrepreneurship", tag: "Entrepreneurship" },
 ];
 
-const Category = ({ variant = "chips" }: { variant?: "chips" | "rail" }) => {
+const Category = ({ variant = "chips" }: { variant?: "chips" | "rail" | "home" }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const activeTag = searchParams.get("category") ?? "all";
@@ -24,6 +24,34 @@ const Category = ({ variant = "chips" }: { variant?: "chips" | "rail" }) => {
     params.set("category", tag);
     router.push(`/?${params.toString()}`);
   };
+
+  if (variant === "home") {
+    return (
+      <div className="mx-auto flex max-w-full justify-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-center">
+        <div aria-label="Post categories" className="flex w-max items-center justify-center gap-2.5" role="group">
+          {categories.map((category) => {
+            const selected = activeTag === category.tag;
+
+            return (
+              <button
+                aria-pressed={selected}
+                className={`shrink-0 rounded-full border px-[18px] py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                  selected
+                    ? "border-white bg-white text-black"
+                    : "border-default-200 text-default-500 hover:bg-default-100 hover:text-foreground dark:border-white/10 dark:text-[#a1a1aa] dark:hover:bg-[#27272a] dark:hover:text-white"
+                }`}
+                key={category.id}
+                onClick={() => handleCategory(category.tag)}
+                type="button"
+              >
+                {category.name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   if (variant === "rail") {
     return (
