@@ -37,6 +37,35 @@ export const deletePost = async (id: string) => {
   }
 };
 
+async function fetchPosts(apiUrl: string, token?: string): Promise<PostsResponse> {
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (token) headers.Authorization = token;
+
+  let response: Response;
+  try {
+    response = await fetch(apiUrl, {
+      method: "GET",
+      headers,
+      next: { tags: ["POST"] },
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`POSTS_NETWORK_ERROR: ${message}`);
+  }
+
+  let data: PostsResponse & { message?: string };
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error(`[HTTP ${response.status}] Posts response could not be read`);
+  }
+
+  if (!response.ok) {
+    throw new Error(`[HTTP ${response.status}] ${data?.message ?? "Posts could not be loaded"}`);
+  }
+
+  return data;
+}
 
 // Fetch posts using the same filters as the feed and premium content views.
 export const getAllPosts = async (query: string | PostQueryParams): Promise<PostsResponse> => {
@@ -54,23 +83,11 @@ export const getAllPosts = async (query: string | PostQueryParams): Promise<Post
     const queryString = params.toString();
     const apiUrl = `${process.env.NEXT_PUBLIC_BASE_API}/posts${queryString ? `?${queryString}` : ""}`;
 
-    const res = await fetch(apiUrl, {
-      method: "GET",
-      headers: {
-        Authorization: `${token}`,
-        "Content-Type": "application/json",
-      },
-      next: {
-        tags: ["POST"],
-      },
-      
-    });
+    const data = await fetchPosts(apiUrl, token);
     revalidateTag("POST");
-    const data = await res.json();
-    if (!res.ok) throw new Error(data?.message ?? "Posts could not be loaded");
     return data;
-  } catch (error: any) {
-    throw new Error(error);
+  } catch (error) {
+    throw error instanceof Error ? error : new Error(String(error));
   }
 };
 
@@ -79,24 +96,12 @@ export const getAllPosts = async (query: string | PostQueryParams): Promise<Post
 export const getAllSearchedPosts = async (searchTerm = "") => {
   try {
     const token = cookies().get("accessToken")?.value;
-    const res = await fetch(
+    return await fetchPosts(
       `${process.env.NEXT_PUBLIC_BASE_API}/posts?searchTerm=${encodeURIComponent(searchTerm)}`,
-      {
-        method: "GET",
-        headers: {
-          Authorization: `${token}`,
-          "Content-Type": "application/json",
-        },
-        next: {
-          tags: ["POST"],
-        },
-      }
+      token
     );
-    const data = await res.json();
-
-    return data;
-  } catch (error: any) {
-    throw new Error(error);
+  } catch (error) {
+    throw error instanceof Error ? error : new Error(String(error));
   }
 };
 
