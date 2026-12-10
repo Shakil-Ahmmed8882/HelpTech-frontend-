@@ -58,7 +58,7 @@ export function WritePostProvider({ children }: { children: ReactNode }) {
       <Modal
         backdrop="blur"
         className={modalMode === "write"
-          ? "h-[min(92dvh,900px)] max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-[640px]"
+          ? "h-[min(92dvh,900px)] max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-[760px]"
           : "max-w-[480px]"}
         isDismissable={!confirmDiscard}
         isKeyboardDismissDisabled={false}
@@ -67,7 +67,7 @@ export function WritePostProvider({ children }: { children: ReactNode }) {
           if (!isOpen) handleRequestClose();
         }}
         scrollBehavior="inside"
-        size={modalMode === "write" ? "xl" : "sm"}
+        size={modalMode === "write" ? "5xl" : "sm"}
       >
         <ModalContent className="flex max-h-full flex-col overflow-hidden">
           {modalMode === "write" ? (

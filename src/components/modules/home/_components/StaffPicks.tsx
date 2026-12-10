@@ -1,4 +1,4 @@
-import Image from "next/image";
+import PostImage from "@/src/components/UI/PostImage";
 import Link from "next/link";
 
 import { IPost } from "@/src/types";
@@ -27,11 +27,7 @@ function PopularPost({ post, index }: { post: IPost; index: number }) {
       href={`/post/${post._id}`}
     >
       <span className="relative h-[58px] w-[58px] shrink-0 overflow-hidden rounded-[12px] outline outline-1 outline-black/10 outline-offset-[-1px] dark:outline-white/10">
-        {post.images?.[0] ? (
-          <Image alt="" className="object-cover" fill sizes="58px" src={post.images[0]} unoptimized />
-        ) : (
-          <PostCoverArt index={index} />
-        )}
+        <PostImage fallback={<PostCoverArt className="h-full w-full" index={index} />} sizes="58px" src={post.images?.[0]} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="mb-1 block truncate text-[11px] font-medium text-primaryColor">

@@ -318,7 +318,7 @@ export default function CreatePost({
     statusbar: false,
     readonly: isBusy,
     placeholder: "Write your post…",
-    buttons: ["bold", "italic", "image", "link"],
+    buttons: ["bold", "italic"],
     theme: editorTheme === "dark" ? "dark" : "default",
   }), [editorTheme, isBusy]);
   const labelEditor = useCallback((editor: Jodit) => {
@@ -350,8 +350,12 @@ export default function CreatePost({
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [hasUnsavedChanges, isSuccess]);
 
+  // Free the blob URL only when it is replaced or the form unmounts. Revoking it right after it
+  // is created (as before) breaks the <img> that is still showing it.
   useEffect(() => {
-    if (imagePreview.startsWith("blob:")) URL.revokeObjectURL(imagePreview);
+    return () => {
+      if (imagePreview.startsWith("blob:")) URL.revokeObjectURL(imagePreview);
+    };
   }, [imagePreview]);
 
   useEffect(() => {

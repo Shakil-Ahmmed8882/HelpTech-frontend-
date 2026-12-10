@@ -1,9 +1,9 @@
-import WritePage from "@/src/app/(WithCommonLayout)/(home)/write/page";
+import WritePostPage from "@/src/app/(WithCommonLayout)/(home)/write/_component/WritePostPage";
 
 const CreatePost = () => {
   return (
     <section>
-      <WritePage redirect="/user-dashboard/my-posts"/>
+      <WritePostPage redirect="/user-dashboard/my-posts"/>
     </section>
   );
 };

@@ -1,9 +1,9 @@
-import WritePage from "@/src/app/(WithCommonLayout)/(home)/write/page";
+import WritePostPage from "@/src/app/(WithCommonLayout)/(home)/write/_component/WritePostPage";
 
 const CreatePostPage = () => {
   return (
     <section>
-      <WritePage/>
+      <WritePostPage/>
     </section>
   );
 };

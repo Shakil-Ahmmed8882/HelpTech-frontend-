@@ -1,5 +1,5 @@
 import { formatDistanceToNow } from "date-fns";
-import Image from "next/image";
+import PostImage from "@/src/components/UI/PostImage";
 import { IPost } from "@/src/types";
 
 function EditIcon() {
@@ -17,17 +17,19 @@ function StarIcon() {
 function Thumbnail({ post }: { post: IPost }) {
   return (
     <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-[10px] border border-default-200 dark:border-white/10">
-      {post.images?.[0] ? (
-        <Image alt="" className="object-cover" fill sizes="44px" src={post.images[0]} unoptimized />
-      ) : (
-        <div aria-hidden="true" className="h-full w-full bg-gradient-to-br from-[#12425f] via-[#1b2a3a] to-[#2b2057]">
-          <svg aria-hidden="true" className="h-full w-full p-1 text-white/60" fill="none" viewBox="0 0 44 44">
-            <circle cx="22" cy="22" r="5" stroke="currentColor" strokeWidth="1.5" />
-            <circle cx="22" cy="22" r="11" stroke="currentColor" strokeWidth="1.5" />
-            <circle cx="22" cy="22" r="18" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
-        </div>
-      )}
+      <PostImage
+        fallback={
+          <div aria-hidden="true" className="h-full w-full bg-gradient-to-br from-[#12425f] via-[#1b2a3a] to-[#2b2057]">
+            <svg aria-hidden="true" className="h-full w-full p-1 text-white/60" fill="none" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="5" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="22" cy="22" r="11" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="22" cy="22" r="18" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </div>
+        }
+        sizes="44px"
+        src={post.images?.[0]}
+      />
     </div>
   );
 }

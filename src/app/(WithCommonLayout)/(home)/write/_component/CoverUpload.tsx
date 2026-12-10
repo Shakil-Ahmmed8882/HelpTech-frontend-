@@ -69,7 +69,7 @@ export default function CoverUpload({
         {showPreview && (
           <Image alt="" className="object-cover" fill sizes="640px" src={previewUrl} unoptimized />
         )}
-        {showPreview && <span aria-hidden="true" className="absolute inset-0 bg-black/55" />}
+        {showPreview && <span aria-hidden="true" className="absolute inset-0 bg-black/40" />}
 
         <input
           accept="image/png,image/jpeg"

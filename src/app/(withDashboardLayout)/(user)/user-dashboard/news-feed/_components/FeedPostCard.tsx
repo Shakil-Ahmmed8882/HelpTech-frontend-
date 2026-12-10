@@ -1,6 +1,6 @@
 import { formatDistanceToNow } from "date-fns";
 import { Avatar } from "@nextui-org/avatar";
-import Image from "next/image";
+import PostImage from "@/src/components/UI/PostImage";
 import Link from "next/link";
 import { DislikeIcon, EyeIcon, LikeIcon, MessageCircle } from "@/src/components/icons";
 import { IPost } from "@/src/types";
@@ -32,21 +32,17 @@ export default function FeedPostCard({ post }: { post: IPost }) {
       href={`/post/${post._id}`}
     >
       <div className="relative order-1 aspect-video w-full overflow-hidden rounded-[14px] border border-default-200 dark:border-white/10 md:order-2 md:aspect-auto md:h-[130px] md:w-[150px] md:shrink-0">
-        {imageUrl ? (
-          <Image
-            alt={post.title}
-            className="object-cover"
-            fill
-            sizes="(max-width: 767px) 100vw, 150px"
-            src={imageUrl}
-            unoptimized
-          />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="h-full w-full bg-gradient-to-br from-[#12425f] via-[#1b2a3a] to-[#2b2057]"
-          />
-        )}
+        <PostImage
+          alt={post.title}
+          fallback={
+            <div
+              aria-hidden="true"
+              className="h-full w-full bg-gradient-to-br from-[#12425f] via-[#1b2a3a] to-[#2b2057]"
+            />
+          }
+          sizes="(max-width: 767px) 100vw, 150px"
+          src={imageUrl}
+        />
       </div>
 
       <div className="order-2 min-w-0 flex-1 md:order-1">
