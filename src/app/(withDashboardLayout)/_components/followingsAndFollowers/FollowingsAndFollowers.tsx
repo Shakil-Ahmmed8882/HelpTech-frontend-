@@ -202,7 +202,7 @@ export default function FollowingsAndFollowers() {
     });
     setOptimisticUnfollowingIds((current) => {
       const next = new Set(current);
-      [...next].filter((id) => !confirmedFollowingIds.has(id)).forEach((id) => next.delete(id));
+      Array.from(next).filter((id) => !confirmedFollowingIds.has(id)).forEach((id) => next.delete(id));
       return next.size === current.size ? current : next;
     });
   }, [confirmedFollowingIds]);
@@ -280,8 +280,8 @@ export default function FollowingsAndFollowers() {
       : followingPeople;
   const searchText = searchTerm.trim().toLocaleLowerCase();
   const currentFollowingIds = new Set([
-    ...confirmedFollowingIds,
-    ...optimisticFollowingIds,
+    ...Array.from(confirmedFollowingIds),
+    ...Array.from(optimisticFollowingIds),
   ].filter((id) => !optimisticUnfollowingIds.has(id)));
   const candidatePeople = activeTab === "followings" ? followingSearchBase : activePeople;
   const visiblePeople = candidatePeople.filter(({ profile }) => {
