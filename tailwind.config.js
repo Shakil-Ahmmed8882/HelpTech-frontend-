@@ -21,6 +21,21 @@ module.exports = {
   },
   darkMode: "class", // Enable dark mode using a class
   plugins: [
-    nextui(), // Add NextUI plugin for Tailwind
+    nextui({
+      themes: {
+        light: {
+          colors: {
+            primary: { DEFAULT: "#239DDF", foreground: "#ffffff" },
+            focus: "#239DDF",
+          },
+        },
+        dark: {
+          colors: {
+            primary: { DEFAULT: "#239DDF", foreground: "#ffffff" },
+            focus: "#239DDF",
+          },
+        },
+      },
+    }), // NextUI plugin with the HelpTech brand blue as `primary`
   ],
 };
