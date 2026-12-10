@@ -2,26 +2,27 @@
 
 import Container from "@/src/components/UI/Container";
 
-import PostForm from "./_component/PostForm";
-
-const WRITE_SUBTITLE =
-  "Share a tip, tutorial or news item with the Help Tech community.";
+import PostForm, { WRITE_POST_SUBTITLE } from "./_component/PostForm";
 
 const WritePage = ({ redirect }: { redirect?: string }) => {
-  if (redirect) return <PostForm redirect={redirect} />;
+  const pageContent = (
+    <div className="mx-auto w-full max-w-[640px]">
+      <header className="mb-4">
+        <h1 className="text-[28px] font-extrabold leading-tight tracking-tight">Create post</h1>
+        <p className="mt-2 text-sm leading-6 text-default-600">{WRITE_POST_SUBTITLE}</p>
+      </header>
+      <PostForm redirect={redirect} />
+    </div>
+  );
+
+  if (redirect) {
+    return <section className="px-4 py-6 sm:px-8">{pageContent}</section>;
+  }
 
   return (
     <Container>
-      <section className="mx-auto my-8 max-w-3xl rounded-[22px] border border-default-200 bg-default-50 p-6 shadow-sm dark:border-white/10 dark:bg-[#18181b] sm:p-8">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          Create Post
-        </h1>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-default-600">
-          {WRITE_SUBTITLE}
-        </p>
-        <div className="mt-6">
-          <PostForm />
-        </div>
+      <section className="mx-auto my-8 w-full max-w-[640px] rounded-[22px] border border-default-200 bg-default-50 p-4 shadow-sm dark:border-white/10 dark:bg-[#18181b] sm:p-6">
+        {pageContent}
       </section>
     </Container>
   );

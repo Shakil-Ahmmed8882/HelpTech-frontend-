@@ -20,7 +20,7 @@
 }
 
 .editor :global(.jodit-wysiwyg) {
-  min-height: 340px;
+  min-height: 190px;
   font-family: Inter, sans-serif;
 }
 

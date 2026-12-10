@@ -11,7 +11,6 @@ import {
 } from "@nextui-org/navbar";
 import { Input } from "@nextui-org/input";
 import { Link } from "@nextui-org/link";
-import Image from "next/image";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -19,11 +18,19 @@ import { useEffect, useRef, useState } from "react";
 import { NotificationIcon, WriteIcon } from "@/src/assets/icons";
 import { SearchIcon } from "@/src/components/icons";
 import NavbarDropdown from "@/src/components/UI/NavbarDropdown";
+import Logo from "@/src/components/UI/Logo";
+import WritePostLink from "@/src/components/modules/write/WritePostLink";
 import { ThemeSwitch } from "@/src/components/UI/theme-switch";
 import { siteConfig } from "@/src/config/site";
 import { useUser } from "@/src/context/user.provider";
 import { useGetAllSearchedPosts } from "@/src/hooks/post.hook";
 import { SearchResults } from "@/src/components/UI/navigation/navbar/SearchResults";
+
+function getHttpStatus(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error);
+  const match = message.match(/\[HTTP\s+(\d{3})\]/i);
+  return match ? Number(match[1]) : undefined;
+}
 
 const navItemClass = (active: boolean) =>
   `whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
@@ -37,8 +44,31 @@ export const Navbar = () => {
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
-  const { data } = useGetAllSearchedPosts(searchValue);
+  const { data, isError: isSearchError, error: searchError } = useGetAllSearchedPosts(searchValue);
   const searchResults = data?.data ?? [];
+  const requiresSignInToSearch =
+    !user && isSearchError && [401, 403].includes(getHttpStatus(searchError) ?? 0);
+  const searchSignInHref = `/login?${new URLSearchParams({
+    redirect: `/?${new URLSearchParams({ searchTerm: searchValue.trim() }).toString()}`,
+  }).toString()}`;
+  const searchSignInNotice =
+    showSearchResults && searchValue.trim() && requiresSignInToSearch ? (
+      <div className="absolute left-0 right-0 top-full z-50 mt-2 rounded-xl border border-default-200 bg-background p-4 shadow-xl">
+        <p className="text-sm text-default-600">Sign in to search all posts.</p>
+        <NextLink
+          className="mt-3 inline-flex min-h-9 items-center justify-center rounded-lg bg-[#239DDF] px-4 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#239DDF]"
+          href={searchSignInHref}
+        >
+          Sign in
+        </NextLink>
+      </div>
+    ) : null;
+  const searchDropdown =
+    showSearchResults && searchValue.trim()
+      ? searchResults.length > 0
+        ? <SearchResults results={searchResults} />
+        : searchSignInNotice
+      : null;
 
   useEffect(() => {
     const handleOutsidePointer = (event: PointerEvent) => {
@@ -58,7 +88,9 @@ export const Navbar = () => {
   const isActive = (href: string) =>
     href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
   const isWriteActive =
-    isActive("/write") || isActive("/user-dashboard/create-post");
+    isActive("/write") ||
+    isActive("/user-dashboard/create-post") ||
+    isActive("/admin-dashboard/create-post");
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -74,20 +106,13 @@ export const Navbar = () => {
     >
       <NavbarContent justify="start" className="basis-auto grow-0">
         <NavbarBrand className="mr-1 max-w-fit flex-none gap-2">
-          <NextLink
-            aria-label="HelpTech home"
-            className="flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          <Logo
+            className="rounded-lg"
             href="/"
             onClick={closeMenu}
-          >
-            <Image
-              alt="HelpTech"
-              height={42}
-              priority
-              src="/helpTechLogo.png"
-              width={42}
-            />
-          </NextLink>
+            showWordmark={false}
+            size={42}
+          />
         </NavbarBrand>
         <ul className="hidden items-center gap-1 lg:flex">
           {siteConfig.navItems.map((item) => (
@@ -118,24 +143,21 @@ export const Navbar = () => {
             }}
             onFocus={() => setShowSearchResults(true)}
           />
-          {showSearchResults && searchValue.trim() && searchResults.length > 0 ? (
-            <SearchResults results={searchResults} />
-          ) : null}
+          {searchDropdown}
         </div>
       </NavbarContent>
 
       <NavbarContent justify="end" className="basis-auto grow gap-1 sm:gap-2">
         <NavbarItem className="hidden sm:flex">
-          <NextLink
+          <WritePostLink
             aria-current={isWriteActive ? "page" : undefined}
             className={`inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
               isWriteActive ? "ring-2 ring-primary/50 ring-offset-2 ring-offset-background" : ""
             }`}
-            href="/write"
           >
             <WriteIcon aria-hidden="true" className="h-4 w-4" />
             <span>Write</span>
-          </NextLink>
+          </WritePostLink>
         </NavbarItem>
         {user ? (
           <>
@@ -195,6 +217,7 @@ export const Navbar = () => {
               }}
               onFocus={() => setShowSearchResults(true)}
             />
+            {searchSignInNotice}
           </div>
         </div>
         {siteConfig.navMenuItems.map((item) => (
@@ -212,14 +235,13 @@ export const Navbar = () => {
           </NavbarMenuItem>
         ))}
         <NavbarMenuItem>
-          <NextLink
+          <WritePostLink
             aria-current={isWriteActive ? "page" : undefined}
             className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-base font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            href="/write"
             onClick={closeMenu}
           >
             <WriteIcon aria-hidden="true" className="h-4 w-4" /> Write
-          </NextLink>
+          </WritePostLink>
         </NavbarMenuItem>
         {user ? (
           <>

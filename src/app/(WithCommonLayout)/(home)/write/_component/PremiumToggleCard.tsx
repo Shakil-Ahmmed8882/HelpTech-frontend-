@@ -6,7 +6,7 @@ function StarIcon() {
   );
 }
 
-export default function PremiumToggleCard({ isPremium, onToggle }: { isPremium: boolean; onToggle: () => void }) {
+export default function PremiumToggleCard({ isPremium, onToggle, disabled = false }: { isPremium: boolean; onToggle: () => void; disabled?: boolean }) {
   return (
     <section className={`rounded-[20px] border p-4 transition-colors ${isPremium ? "border-amber-400/40 bg-gradient-to-br from-amber-400/15 to-primaryColor/10" : "border-default-200 bg-default-50 dark:border-white/10 dark:bg-[#18181b]"}`}>
       <div className="flex items-start gap-3">
@@ -24,6 +24,7 @@ export default function PremiumToggleCard({ isPremium, onToggle }: { isPremium: 
         aria-checked={isPremium}
         aria-label="Is it premium?"
         className={`mt-3 inline-flex h-[26px] w-11 items-center rounded-full p-[3px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${isPremium ? "bg-amber-400" : "bg-default-300 dark:bg-[#3f3f46]"}`}
+        disabled={disabled}
         onClick={onToggle}
         role="switch"
         type="button"

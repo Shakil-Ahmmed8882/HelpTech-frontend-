@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WritePostLink from "@/src/components/modules/write/WritePostLink";
 
 type AboutIconName = "reader" | "write" | "premium" | "vote" | "comment" | "follow" | "arrow";
 
@@ -109,9 +110,9 @@ export default function AboutPage() {
             <p className="max-w-[480px] text-[13px] leading-[1.6] text-default-600 dark:text-zinc-400">
               Create posts with text, images, categories and tags, then take part in comments and votes.
             </p>
-            <Link className={`${linkClass} mt-2`} href="/write">
+            <WritePostLink className={`${linkClass} mt-2`}>
               Write a post <AboutIcon className="h-3.5 w-3.5" name="arrow" />
-            </Link>
+            </WritePostLink>
           </article>
         </section>
 
