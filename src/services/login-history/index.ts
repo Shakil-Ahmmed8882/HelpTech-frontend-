@@ -21,31 +21,44 @@ export const createLoginLogoutHistory = async (actionType: {
   }
 };
 
-// Fetch all posts, optionally filtered by category
-export const getAllLoginAndOutHistories = async (searchTerm: string) => {
+export interface LoginHistoryQuery {
+  searchTerm: string;
+  page: number;
+  limit: number;
+  sort: string;
+}
+
+export interface LoginHistoryResponse {
+  meta?: {
+    page?: number;
+    limit?: number;
+    total?: number;
+    totalPage?: number;
+  };
+  data?: import("@/src/types/history.type").ILoginHistory[];
+}
+
+export const getAllLoginAndOutHistories = async (query: LoginHistoryQuery) => {
   try {
     const { data } = await axiosInstance.get("/login/logout-histories", {
-      params: { searchTerm },
+      params: query,
     });
-
-
     return data;
   } catch (error: any) {
-    throw new Error(`Failed to fetch login/logout histories: ${error?.message || error}`);
+    const message = error?.response?.data?.message || error?.message || "Request failed";
+    throw new Error(`Failed to fetch login/logout histories: ${message}`);
   }
 };
 
-// Fetch all posts, optionally filtered by category
-export const getAllLoginAndOutHistoriesOfSingleUser = async (searchTerm: string) => {
+export const getAllLoginAndOutHistoriesOfSingleUser = async (query: LoginHistoryQuery) => {
   try {
     const { data } = await axiosInstance.get("/login/logout-histories/single-user", {
-      params: { searchTerm },
+      params: query,
     });
-
-
     return data;
   } catch (error: any) {
-    throw new Error(`Failed to fetch login/logout histories: ${error?.message || error}`);
+    const message = error?.response?.data?.message || error?.message || "Request failed";
+    throw new Error(`Failed to fetch login/logout histories: ${message}`);
   }
 };
 

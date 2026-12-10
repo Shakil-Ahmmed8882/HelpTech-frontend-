@@ -3,10 +3,10 @@ import Footer from "@/src/components/UI/navigation/footer/Footer";
 
 export default function layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative flex flex-col h-screen min-h-screen">
+    <div className="relative flex min-h-screen flex-col">
       <Navbar />
-      <main>{children}</main>
-      <Footer/>
+      <main className="flex flex-1 flex-col">{children}</main>
+      <Footer />
     </div>
   );
 }

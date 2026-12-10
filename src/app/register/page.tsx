@@ -1,98 +1,148 @@
-
-
-
-
 "use client";
 
-import { Button } from "@nextui-org/button";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Button } from "@nextui-org/button";
+import { Divider } from "@nextui-org/divider";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FieldValues, SubmitHandler } from "react-hook-form";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
-import loginValidationSchema from "@/src/schemas/logoin.schema";
-import Loading from "@/src/components/UI/Loading";
-import HTInput from "@/src/components/form/HTInput";
+import AuthShell from "@/src/components/modules/auth/AuthShell";
 import HTForm from "@/src/components/form/HTForm";
-import { useUserRegistration } from "@/src/hooks/auth.hook";
-import { useUser } from "@/src/context/user.provider";
+import HTInput from "@/src/components/form/HTInput";
+import Loading from "@/src/components/UI/Loading";
 import GoogleLoginBtn from "@/src/components/UI/buttons/GoogleLoginBtn";
-
-import { Divider } from "@nextui-org/divider";
 import GithubLoginBtn from "@/src/components/UI/buttons/GithubLoginBtn";
-import Container from "@/src/components/UI/wrapper/Container";
-import Logo from "@/src/components/UI/Logo";
+import { EyeIcon } from "@/src/components/icons";
+import { useUser } from "@/src/context/user.provider";
+import { useUserRegistration } from "@/src/hooks/auth.hook";
+import registerValidationSchema from "@/src/schemas/register.schema";
 
-const LoginPage = () => {
+export default function RegisterPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { setIsLoading: userLoading } = useUser();
   const redirect = searchParams.get("redirect");
-  const { mutate: handleUserLogin, isPending, isSuccess } = useUserRegistration();
+  const [provider, setProvider] = useState<"google" | "github" | null>(null);
+  const { setIsLoading: setUserLoading } = useUser();
+  const { mutate: handleRegistration, isPending, isSuccess } = useUserRegistration();
+  const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit: SubmitHandler<FieldValues> = (data) => {
-    handleUserLogin(data);
-    userLoading(true);
+    handleRegistration(data);
+    setUserLoading(true);
   };
 
   useEffect(() => {
     if (!isPending && isSuccess) {
-      if (redirect) {
-        router.push(redirect);
-      } else {
-        router.push("/");
-      }
+      router.push(redirect ?? "/");
     }
-  }, [isPending, isSuccess]);
+  }, [isPending, isSuccess, redirect, router]);
 
   return (
-    <>
+    <AuthShell mode="register">
       {isPending && <Loading />}
-      <Container>
-        <div className="flex h-[calc(100vh-200px)] w-full flex-col items-center justify-center">
-        <h3 className="my-2 text-2xl font-bold flex items-center  gap-3">Sign up with <Logo/></h3>
-          <p className="mb-4 text-default-50">
-            Welcome Back! Let&lsquo;s Get Started
-          </p>
-          <section className="flex flex-col-reverse lg:flex-row  justify-center w-full gap-3">
-            <div className="lg:w-[40%]">
-              <HTForm
-                resolver={zodResolver(loginValidationSchema)}
-                onSubmit={onSubmit}
-              >
-                <div className="py-3">
-                  <HTInput label="Name" name="username" />
-                </div>
-                <div className="py-3">
-                  <HTInput label="Email" name="email" type="email" />
-                </div>
-                <div className="py-3">
-                  <HTInput label="Password" name="password" type="password" />
-                </div>
-
-                <Button
-                  className="my-3 w-full rounded-md bg-default-900 font-semibold text-default"
-                  size="lg"
-                  type="submit"
+      <div className="flex flex-col gap-5">
+        <HTForm className="flex flex-col gap-5" resolver={zodResolver(registerValidationSchema)} onSubmit={onSubmit}>
+          <div>
+            <label className="mb-2 block text-sm font-semibold" htmlFor="username">
+              Name
+            </label>
+            <HTInput
+              className="w-full"
+              tall
+              id="username"
+              name="username"
+              placeholder="Your name"
+            />
+          </div>
+          <div>
+            <label className="mb-2 block text-sm font-semibold" htmlFor="email">
+              Email
+            </label>
+            <HTInput
+              className="w-full"
+              tall
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              type="email"
+            />
+          </div>
+          <div>
+            <label className="mb-2 block text-sm font-semibold" htmlFor="password">
+              Password
+            </label>
+            <HTInput
+              className="w-full"
+              tall
+              endContent={
+                <button
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="rounded-sm text-default-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  type="button"
                 >
-                 Register
-                </Button>
-              </HTForm>
-              <div className="text-center">
-                Aleady have an account?{" "}
-                <Link href={"/login"}>Login</Link>
-              </div>
-            </div>
-            <div className="lg:w-[20%]">
-              <GoogleLoginBtn label="Sign in" />
-              <GithubLoginBtn label="Sign in" />
-              <Divider className="lg:hidden my-6" />
-            </div>
-          </section>
-        </div>
-      </Container>
-    </>
-  );
-};
+                  <EyeIcon />
+                </button>
+              }
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              type={showPassword ? "text" : "password"}
+            />
+          </div>
+          <Button
+            className="h-[52px] w-full rounded-xl bg-[#239DDF] text-base font-semibold text-white"
+            isDisabled={!!provider}
+            isLoading={isPending}
+            spinnerPlacement="start"
+            type="submit"
+          >
+            Create account
+          </Button>
+        </HTForm>
 
-export default LoginPage;
+        <p className="-mt-2 text-center text-xs leading-5 text-default-500">
+          By creating an account, you agree to our{" "}
+          <Link className="font-medium text-[#239DDF] hover:underline" href="/terms">
+            Terms of Service
+          </Link>{" "}
+          and acknowledge our{" "}
+          <Link className="font-medium text-[#239DDF] hover:underline" href="/privacy-policy">
+            Privacy Policy
+          </Link>
+          .
+        </p>
+
+        <div className="flex items-center gap-3 text-sm text-default-500">
+          <Divider className="flex-1" />
+          <span>or</span>
+          <Divider className="flex-1" />
+        </div>
+        <div className="flex flex-col gap-5">
+          <GoogleLoginBtn
+            isDisabled={provider === "github"}
+            isLoading={provider === "google"}
+            label="Sign up"
+            onFail={() => setProvider(null)}
+            onStart={() => setProvider("google")}
+          />
+          <GithubLoginBtn
+            isDisabled={provider === "google"}
+            isLoading={provider === "github"}
+            label="Sign up"
+            onFail={() => setProvider(null)}
+            onStart={() => setProvider("github")}
+          />
+        </div>
+
+        <p className="text-center text-sm text-default-500">
+          Already have an account?{" "}
+          <Link className="font-semibold text-[#239DDF]" href="/login">
+            Sign in
+          </Link>
+        </p>
+      </div>
+    </AuthShell>
+  );
+}

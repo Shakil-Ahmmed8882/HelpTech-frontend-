@@ -1,16 +1,13 @@
 import { ReactNode } from "react";
-import SidebarWrapper from "./_components/sidebar/SidebarWrapper";
-import DashboardNavbar from "./_components/navbar/DashboardNavbar";
-import DashboardContainer from "@/src/components/UI/wrapper/DashboarContainer";
+import DashboardShell from "./_components/DashboardShell";
+import { ChatProvider } from "@/src/chat/ChatProvider";
+import "@/src/chat/chat.css";
 
 const layout = ({ children }: { children: ReactNode }) => {
   return (
-    <DashboardContainer>
-      <section className="flex min-h-screen">
-        <SidebarWrapper />
-        <DashboardNavbar>{children}</DashboardNavbar>
-      </section>
-    </DashboardContainer>
+    <ChatProvider>
+      <DashboardShell>{children}</DashboardShell>
+    </ChatProvider>
   );
 };
 

@@ -1,5 +1,4 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { getAllPaymentHistories, getAllPaymentHistoriesOfSingleUser, pay } from "../services/payment";
 
 export const usePay = () => {
@@ -10,25 +9,29 @@ export const usePay = () => {
 
 
 
-export const  useGetAllPaymentHistories = (searchTerm: string) => {
+export const useGetAllPaymentHistories = (
+  searchTerm: string,
+  page = 1,
+  limit = 10,
+  sort = "-createdAt",
+) => {
   return useQuery({
-    queryKey: ["PAYMENT_HISTORY", searchTerm], // Include searchTerm in query key
-    queryFn: async () => {
-      const response = await getAllPaymentHistories(searchTerm);
-      return response;
-    },
-    enabled: !!searchTerm, // Only fetch if searchTerm is truthy
+    queryKey: ["PAYMENT_HISTORY", searchTerm, page, limit, sort],
+    queryFn: () => getAllPaymentHistories({ searchTerm, page, limit, sort }),
+    placeholderData: (previousData) => previousData,
   });
 };
 
 
-export const useGetAllPaymentHistoriesOfSingleUser = (searchTerm: string) => {
+export const useGetAllPaymentHistoriesOfSingleUser = (
+  searchTerm: string,
+  page = 1,
+  limit = 6,
+  sort = "-createdAt",
+) => {
   return useQuery({
-    queryKey: ["PAYMENT_SINGLE_HISTORY", searchTerm],
-    queryFn: async () => {
-      const response = await getAllPaymentHistoriesOfSingleUser(searchTerm);
-      return response;
-    },
-    enabled: !!searchTerm, // Only fetch if searchTerm is truthy
+    queryKey: ["PAYMENT_SINGLE_HISTORY", searchTerm, page, limit, sort],
+    queryFn: () => getAllPaymentHistoriesOfSingleUser({ searchTerm, page, limit, sort }),
+    placeholderData: (previousData) => previousData,
   });
 };

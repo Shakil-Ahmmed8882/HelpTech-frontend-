@@ -1,35 +1,99 @@
 "use client";
 
-import { NotificationIcon, SettingsIcon } from "@/src/assets/icons";
-import { ThemeSwitch } from "@/src/components/UI/theme-switch";
+import { FormEvent, ReactNode, useEffect, useState } from "react";
+import Link from "next/link";
 import { Input } from "@nextui-org/input";
-import { ReactNode } from "react";
+import { MenuIcon, NotificationIcon, SettingsIcon } from "@/src/assets/icons";
+import { ThemeSwitch } from "@/src/components/UI/theme-switch";
 import DashboardNavbarDropdown from "./DashboardNavbarDropdown";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-const DashboardNavbar = ({ children }: { children: ReactNode }) => {
+export default function DashboardNavbar({
+  children,
+  onMenuClick,
+}: {
+  children: ReactNode;
+  onMenuClick: () => void;
+}) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState(searchParams.get("searchTerm") ?? "");
+  const isAdmin = pathname.startsWith("/admin-dashboard");
+  const settingsPath = "/user-dashboard/notification-settings";
+
+  useEffect(() => {
+    setSearchTerm(searchParams.get("searchTerm") ?? "");
+  }, [searchParams]);
+
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const params = new URLSearchParams(searchParams.toString());
+    const query = searchTerm.trim();
+    if (query) params.set("searchTerm", query);
+    else params.delete("searchTerm");
+    const suffix = params.toString();
+    router.push(suffix ? `${pathname}?${suffix}` : pathname, { scroll: false });
+  };
+
   return (
-    <section className="block sm:flex-2 !w-full bg-gradient-to-b from-[#f4f4f4e5] to-[#ffffff]  dark:from-[#272727] dark:to-[#000] rounded-tr-lg sm:ml-12 md:ml-0 sticky top-0">
-      <div className="flex justify-between items-center  rounded-lg w-full p-2">
-        <h2 className="font-bold w-1/3 hidden md:block">Dashboard</h2>
-        <nav className="flex justify-between md:middle-center gap-3 w-full md:w-2/3 h-8">
+    <div className="min-h-screen min-w-0">
+      <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-default-200 bg-background/95 px-4 backdrop-blur dark:border-white/10 sm:px-8">
+        <button
+          aria-label="Open dashboard menu"
+          className="rounded-lg p-2 text-default-500 hover:bg-default-100 lg:hidden"
+          onClick={onMenuClick}
+          type="button"
+        >
+          <MenuIcon />
+        </button>
+        <h1 className="block w-auto shrink-0 text-lg font-bold sm:w-[200px]">
+          {pathname === "/user-dashboard/chat" ? "Chat" : "Dashboard"}
+        </h1>
+        <form className="hidden w-full max-w-[520px] sm:block" onSubmit={submitSearch}>
           <Input
-            className="w-full hidden sm:flex"
+            aria-label="Search"
+            classNames={{ inputWrapper: "bg-default-100" }}
+            onValueChange={setSearchTerm}
             placeholder="search"
-            type="text"
+            size="sm"
+            type="search"
+            value={searchTerm}
           />
-          <div className="w-full md:w-[200px] flex justify-end text-end md:middle-center items-center gap-3">
-            <ThemeSwitch />
-            <div className=" hidden md:flex items-center gap-3">
-              <SettingsIcon />
-              <NotificationIcon />
-            </div>
-            <DashboardNavbarDropdown />
-          </div>
-        </nav>
-      </div>
-      <div className="min-h-screen w-full middle-center ">{children}</div>
-    </section>
+        </form>
+        <div className="ml-auto flex items-center gap-4">
+          <ThemeSwitch />
+          {isAdmin ? (
+            <>
+              <span aria-hidden="true" className="hidden text-default-500 sm:block">
+                <SettingsIcon />
+              </span>
+              <span aria-hidden="true" className="hidden text-default-500 sm:block">
+                <NotificationIcon />
+              </span>
+            </>
+          ) : (
+            <>
+              <Link
+                aria-label="Settings"
+                className="hidden text-default-500 hover:text-foreground sm:block"
+                href={settingsPath}
+              >
+                <SettingsIcon />
+              </Link>
+              <Link
+                aria-label="Notifications"
+                className="hidden text-default-500 hover:text-foreground sm:block"
+                href={settingsPath}
+              >
+                <NotificationIcon />
+              </Link>
+            </>
+          )}
+          <DashboardNavbarDropdown />
+        </div>
+      </header>
+      <main className="min-h-[calc(100vh-64px)]">{children}</main>
+    </div>
   );
-};
-
-export default DashboardNavbar;
+}

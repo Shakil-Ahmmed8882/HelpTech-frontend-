@@ -13,8 +13,8 @@ const roleBasedRoutes = {
 };
 
 const generalProtectedRoutes = {
-  admin: [/^\/post/],
-  user:[/^\/post/] ,
+  admin: [/^\/post/, /^\/write$/],
+  user: [/^\/post/, /^\/write$/],
 };
 
 
@@ -33,7 +33,9 @@ export async function middleware(request: NextRequest) {
     if (AuthRoutes.includes(pathname)) {
       return NextResponse.next();
     } else {
-      return NextResponse.redirect(new URL(`/login?redirect=${pathname}`, request.url));
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("redirect", `${pathname}${request.nextUrl.search}`);
+      return NextResponse.redirect(loginUrl);
     }
   }
 
@@ -59,7 +61,7 @@ export async function middleware(request: NextRequest) {
 
 // See "Matching Paths" below to learn more
 export const config = {
-  matcher: ["/post/:page*","/user-dashboard/:page*", "/admin-dashboard/:page*" , "/login", "/register"],
+  matcher: ["/post/:page*", "/write", "/user-dashboard/:page*", "/admin-dashboard/:page*", "/login", "/register"],
 };
 
 

@@ -8,6 +8,7 @@ import { ThemeProviderProps } from "next-themes/dist/types";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
 import { UserProvider } from "@/src/context/user.provider";
+import { WritePostProvider } from "@/src/context/write-post.provider";
 
 export interface ProvidersProps {
   children: React.ReactNode;
@@ -22,10 +23,12 @@ export function Providers({ children, themeProps }: ProvidersProps) {
   return (
     <QueryClientProvider client={queryClient}>
       <UserProvider>
-      <NextUIProvider navigate={router.push}>
-        <Toaster />
-        <NextThemesProvider {...themeProps}>{children}</NextThemesProvider>
-      </NextUIProvider>
+        <NextUIProvider navigate={router.push}>
+          <NextThemesProvider {...themeProps}>
+            <Toaster />
+            <WritePostProvider>{children}</WritePostProvider>
+          </NextThemesProvider>
+        </NextUIProvider>
       </UserProvider>
     </QueryClientProvider>
   );

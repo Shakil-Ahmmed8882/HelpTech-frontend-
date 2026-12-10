@@ -11,6 +11,8 @@ interface formConfig {
 interface IProps extends formConfig {
   children: ReactNode;
   onSubmit: SubmitHandler<any>;
+  noValidate?: boolean;
+  className?: string;
 }
 
 export default function HTForm({
@@ -18,6 +20,8 @@ export default function HTForm({
   onSubmit,
   defaultValues,
   resolver,
+  noValidate = false,
+  className,
 }: IProps) {
   const formConfig: formConfig = {};
 
@@ -35,7 +39,7 @@ export default function HTForm({
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={submitHandler(onSubmit)}>{children}</form>
+      <form className={className} method="post" noValidate={noValidate} onSubmit={submitHandler(onSubmit)}>{children}</form>
     </FormProvider>
   );
 }

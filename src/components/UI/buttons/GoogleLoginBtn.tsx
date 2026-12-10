@@ -6,18 +6,32 @@ import { useSearchParams } from "next/navigation";
 import googleIcon from "../../../assets/images/icons/google.png";
 import Image from "next/image";
 
-const GoogleLoginBtn = ({label}:{label:string}) => {
+interface IProps {
+  label: string;
+  isLoading?: boolean;
+  isDisabled?: boolean;
+  onStart?: () => void;
+  onFail?: () => void;
+}
+
+const GoogleLoginBtn = ({ label, isLoading = false, isDisabled = false, onStart, onFail }: IProps) => {
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect");
 
   return (
     <Button
-      className="w-full mt-3 flex items-center bg-default-50"
-      onClick={() => {
-        signIn("google", { callbackUrl: redirect ? redirect : "/" });
+      aria-busy={isLoading}
+      className="h-[52px] w-full justify-center gap-3 rounded-xl border border-white/10 bg-default-100 text-[15px] font-semibold text-foreground"
+      isDisabled={isDisabled}
+      isLoading={isLoading}
+      spinnerPlacement="start"
+      onPress={() => {
+        onStart?.();
+        void signIn("google", { callbackUrl: redirect ? redirect : "/" }).catch(() => onFail?.());
       }}
     >
-      <Image alt="google icon" height={25} src={googleIcon} width={25} /> {label} with Google
+      {!isLoading && <Image alt="" height={20} src={googleIcon} width={20} />}
+      {label} with Google
     </Button>
   );
 };

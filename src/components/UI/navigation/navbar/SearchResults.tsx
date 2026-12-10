@@ -1,48 +1,46 @@
-import useClickOutside from "@/src/hooks";
+"use client";
+
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 
 interface SearchResultProps {
   results: Array<{ _id: string; title: string; images: string[] }>;
-  searchResultRef: React.RefObject<HTMLDivElement>;
 }
 
-
-
-export const SearchResults = ({ results , searchResultRef}: SearchResultProps) => {
-  return (
-    <motion.div
-      ref={searchResultRef}
-      className="w-1/2 mt-4 p-4 absolute overflow-y-auth overflow-x-hidden left-80 top-11 bg-default-50 rounded-lg shadow-lg"
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 10 }}
-      transition={{ duration: 0.3 }}
-    >
-      <h3 className="font-bold text-lg mb-2">Search Results</h3>
-      <ul className="flex flex-col gap-4">
-        {results.map((post) => (
-          <Link key={post._id} href={`/post/${post?._id}`}>
-            <motion.li
-              className="flex gap-4 p-2 pb-8 hover:bg-default-100 cursor-pointer border-b border-default-200"
-              initial={{ opacity: 0, y: -5 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              {/* Image */}
-              <img
-                src={post.images?.[0] || "default-image-url"}
-                alt={post.title}
-                className="w-16 h-16 object-cover rounded-md"
+export const SearchResults = ({ results }: SearchResultProps) => (
+  <motion.div
+    aria-label="Search results"
+    className="absolute left-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(60vh,24rem)] w-full overflow-y-auto rounded-2xl border border-default-200 bg-content1 p-2 shadow-xl"
+    initial={{ opacity: 0, y: -6 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -6 }}
+    transition={{ duration: 0.16 }}
+  >
+    <h3 className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-default-500">
+      Search results
+    </h3>
+    <ul className="flex flex-col gap-1">
+      {results.map((post) => (
+        <li key={post._id}>
+          <Link
+            className="flex min-h-14 items-center gap-3 rounded-xl p-2 text-default-800 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href={`/post/${post._id}`}
+          >
+            {post.images?.[0] ? (
+              <Image
+                alt=""
+                className="h-11 w-14 flex-none rounded-lg object-cover"
+                height={44}
+                src={post.images[0]}
+                unoptimized
+                width={56}
               />
-              {/* Title */}
-              <p className="font-medium">{post.title}</p>
-            </motion.li>
+            ) : null}
+            <span className="line-clamp-2 text-sm font-medium">{post.title}</span>
           </Link>
-        ))}
-      </ul>
-    </motion.div>
-  );
-};
-
-
+        </li>
+      ))}
+    </ul>
+  </motion.div>
+);

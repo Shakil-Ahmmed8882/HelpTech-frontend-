@@ -2,20 +2,21 @@
 
 import { useUser } from "@/src/context/user.provider";
 import { logout } from "@/src/services/authService";
-import { Button } from "@nextui-org/button";
+import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
 const LogoutButton = () => {
 
   const {setIsLoading} = useUser()
   const router = useRouter();
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
+    await signOut({ redirect: false });
     router.push("/");
     setIsLoading(true)
   };
   return (<button
-    className="w-full text-lg font-semibold text-[#ff009dd9] text-start px-3"
+    className="w-full px-3 text-left text-[17px] font-bold text-danger"
     onClick={handleLogout}
     aria-label="Logout" // Accessible label for screen readers
   >

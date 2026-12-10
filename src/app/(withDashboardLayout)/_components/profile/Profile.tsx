@@ -1,139 +1,100 @@
 "use client";
-import { useEffect, useState } from "react";
+
+import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Skeleton } from "@nextui-org/skeleton";
 import { useUser } from "@/src/context/user.provider";
-import { Avatar } from "@nextui-org/avatar";
-import { Button } from "@nextui-org/button";
-import { Card, CardHeader } from "@nextui-org/card";
-import { Textarea } from "@nextui-org/input";
-import Image from "next/image";
-import badge from "@/src/assets/images/icons/badge.png";
-import FollowersAndPost from "@/src/app/(withDashboardLayout)/(user)/user-dashboard/profile/_components/FollowersAndPost";
-import star from "@/src/assets/images/icons/star.png";
+import { useGetDBStoredUser } from "@/src/hooks/user.hook";
+import ProfileCard, { ProfileUser } from "./ProfileCard";
+import ProfilePosts from "./ProfilePosts";
 
+type ProfileTab = "posts" | "about";
 
-export default function Profile() {
-  const { user } = useUser();
-  const [isClient, setIsClient] = useState(false);
-
-  // Ensure this component runs only on the client-side
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) return null; 
-
+function ProfileSkeleton() {
   return (
-    <div className="w-full p-4 ">
-      <div className="relative">
-        <img
-          src="https://images.pexels.com/photos/1323550/pexels-photo-1323550.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-          alt="Mountain landscape"
-          className="w-full h-48 object-cover"
-        />
-        <div className="absolute bottom-0 left-4 transform translate-y-1/2">
-          <Avatar
-            src={user?.profilePhoto}
-            className="w-24 relative h-24 border-4 border-white"
-          >
-          </Avatar>
-          
-        </div>
-      </div>
-      <div className="p-4 pt-16">
-        <div className="flex justify-between items-start">
-          <div>
-            <div className="flex gap-2 items-center">
-              <h1 className="text-xl font-bold">{user?.username}</h1>
-              
-                 <Image className="size-5" src={badge} alt="blue tick" />
-              
-              
-              {
-                user && user.isPremiumUser && 
-              <>
-              <Image width={100} height={100} className="w-6 h-6" alt="premiumBadge" src={star} />
-              <PremiumUserBadge/>
-              </>
-              }
+    <main className="grid gap-5 px-4 py-6 sm:px-8 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <aside className="grid gap-4 rounded-[22px] border border-default-200 bg-default-50 p-5 dark:border-white/10 dark:bg-[#18181b] lg:p-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-[96px_minmax(0,1fr)] sm:items-start lg:grid-cols-1 lg:justify-items-center">
+          <Skeleton className="mx-auto h-24 w-24 rounded-full sm:mx-0 lg:mx-auto" />
+          <div className="min-w-0 space-y-3 sm:pt-2 lg:w-full">
+            <Skeleton className="mx-auto h-5 w-36 rounded-md sm:mx-0 lg:mx-auto" />
+            <Skeleton className="mx-auto h-3 w-24 rounded-md sm:mx-0 lg:mx-auto" />
+            <div className="grid grid-cols-3 gap-2 pt-2">
+              {[0, 1, 2].map((item) => <Skeleton className="h-[62px] rounded-[14px]" key={item} />)}
             </div>
-            <p className="text-sm text-gray-500">@{user?.username}</p>
+            <Skeleton className="h-11 w-full rounded-xl" />
+            <Skeleton className="h-11 w-full rounded-xl" />
           </div>
-          <Button>Notifications</Button>
         </div>
-        <FollowersAndPost id={user?._id || ""} />
-        <Card className="my-10 bg-transparent">
-          <CardHeader className="pb-6 pt-3">
-            <h2 className="text-lg font-semibold">What are you thinking?</h2>
-          </CardHeader>
-          <div>
-            <Textarea className="" placeholder="Dream interpretation has many forms..." />
-            <div className="flex  items-center mt-5">
-              <Button className="bg-primaryColor text-white">Post</Button>
-            </div>
-          </div>
-        </Card>
-        <div className="mt-4">
-          <h2 className="text-lg font-semibold mb-2">Who to Follow</h2>
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <Avatar>
-                  <Image
-                    src="/placeholder.svg?height=40&width=40"
-                    alt="Chinmay Sarasvati"
-                  />
-                </Avatar>
-                <div>
-                  <p className="font-semibold">Chinmay Sarasvati</p>
-                  <p className="text-sm text-gray-500">@ChinmayS</p>
-                </div>
+      </aside>
+      <section className="min-w-0">
+        <div aria-hidden="true" className="mb-4 flex gap-7 border-b border-default-200 pb-3 dark:border-white/10">
+          <Skeleton className="h-5 w-14 rounded-md" />
+          <Skeleton className="h-5 w-14 rounded-md" />
+        </div>
+        <div className="grid gap-3">
+          {[0, 1, 2].map((item) => (
+            <div className="grid grid-cols-1 gap-4 rounded-[20px] border border-default-200 bg-default-50 p-4 dark:border-white/10 dark:bg-[#18181b] sm:grid-cols-[minmax(0,1fr)_200px] sm:items-center" key={item}>
+              <div className="space-y-3">
+                <Skeleton className="h-5 w-20 rounded-full" />
+                <Skeleton className="h-4 w-[82%] rounded" />
+                <Skeleton className="h-4 w-[58%] rounded" />
+                <Skeleton className="h-3 w-1/2 rounded" />
               </div>
-              <Button>Follow</Button>
+              <Skeleton className="hidden h-[100px] w-full rounded-[14px] sm:block" />
             </div>
-          </div>
+          ))}
         </div>
-        <Card className="mt-4">
-          <div className="p-4">
-            <div className="flex items-start space-x-2">
-              <Avatar>
-                <Image
-                  src="/placeholder.svg?height=40&width=40"
-                  alt="Chinmay Sarasvati"
-                />
-              </Avatar>
-              <div>
-                <div className="flex items-center space-x-1">
-                  <p className="font-semibold">Chinmay Sarasvati</p>
-                  {/* <Badge variant="secondary" className="text-xs">12min</Badge> */}
-                </div>
-                <p className="text-sm text-gray-500">@ChinmayS</p>
-                <p className="mt-1">
-                  Dream big Dream long, if its dull or uninteresting...
-                </p>
-                <div className="flex space-x-4 mt-2 text-gray-500">
-                  <button className="flex items-center space-x-1">
-                    <span className="text-xs">Reply</span>
-                  </button>
-                  <button className="flex items-center space-x-1">
-                    <span className="text-xs">Retweet</span>
-                  </button>
-                  <button className="flex items-center space-x-1">
-                    <span className="text-xs">Like</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Card>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
 
-
-
-export const PremiumUserBadge = () => {
+function ProfileLoadError({ onRetry }: { onRetry: () => void }) {
   return (
-    <p className=" p-[5px] px-4 bg-[#fec61e29] text-[#fec61e] text-sm   rounded-full">Premium</p>
-  )
+    <main className="grid min-h-[520px] place-items-center px-4 py-8 sm:px-8">
+      <section className="w-full max-w-[460px] rounded-[22px] border border-default-200 bg-default-50 p-7 text-center dark:border-white/10 dark:bg-[#18181b]">
+        <span aria-hidden="true" className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-danger/10 text-danger">
+          <svg className="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Zm3 3a1.5 1.5 0 0 1 .75 2.8V19h-1.5v-3.2A1.5 1.5 0 0 1 12 13Z" />
+          </svg>
+        </span>
+        <h1 className="mt-4 text-xl font-bold">We could not load your profile</h1>
+        <p className="mt-2 text-sm text-default-600">Please try again. Your dashboard is still available.</p>
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
+          <button className="rounded-xl bg-primaryColor px-5 py-3 text-sm font-semibold text-white" onClick={onRetry} type="button">Try again</button>
+          <Link className="rounded-xl border border-default-200 px-5 py-3 text-sm font-semibold text-foreground dark:border-white/10" href="/user-dashboard">Go to dashboard</Link>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export default function Profile() {
+  const { user, isLoading, setIsLoading } = useUser();
+  const userId = user?._id;
+  const profileQuery = useGetDBStoredUser(userId);
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+  const tab: ProfileTab = searchParams.get("tab") === "about" ? "about" : "posts";
+
+  if (isLoading || (Boolean(userId) && profileQuery.isLoading)) return <ProfileSkeleton />;
+  if (!user || !userId) return <ProfileLoadError onRetry={() => setIsLoading(true)} />;
+
+  const storedProfile = profileQuery.data?.data as Partial<ProfileUser> | undefined;
+  const profileUser = user as ProfileUser;
+
+  const selectTab = (nextTab: ProfileTab) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("tab", nextTab);
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  };
+
+  return (
+    <main className="grid gap-5 px-4 py-6 sm:px-8 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <ProfileCard storedProfile={storedProfile} user={profileUser} />
+      <ProfilePosts onTabChange={selectTab} profile={storedProfile} tab={tab} user={user} />
+    </main>
+  );
 }

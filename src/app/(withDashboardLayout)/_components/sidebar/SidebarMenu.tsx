@@ -1,69 +1,137 @@
-"use"
-import { TItem, TDashboarRoutes } from "@/src/routes/userRoutes";
-import { Accordion, AccordionItem } from "@nextui-org/accordion";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { Button } from "@nextui-org/button";
-import { logout } from "@/src/services/authService";
-import LogoutButton from "./LogoutButton";
+"use client";
 
-export const SidebarMenu = ({ routes, isCollapsed }: { routes: TDashboarRoutes[], isCollapsed: boolean }) => {
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { TDashboarRoutes } from "@/src/routes/userRoutes";
+import { AdminIcon, type AdminIconName } from "@/src/components/admin/AdminIcon";
+import { SettingsIcon } from "@/src/assets/icons";
+import { useChat } from "@/src/chat/ChatProvider";
+
+const routeIcons: Record<string, AdminIconName> = {
+  Home: "home",
+  "Profile Management": "user",
+  "User Management": "users",
+  "Post Management": "edit",
+  "News Feed": "filter",
+  "Premium Contents": "star",
+  Chat: "chat",
+  "History Management": "clock",
+};
+
+export function SidebarMenu({
+  routes,
+  onNavigate,
+}: {
+  routes: TDashboarRoutes[];
+  onNavigate: () => void;
+}) {
+  const pathname = usePathname();
+  const { unreadCount } = useChat();
+  const isCurrentPath = (path?: string) =>
+    Boolean(path && (pathname === path || pathname === path.replace(/\/$/, "")));
+
+  const activeChildGroup = routes.find((route) =>
+    route.children?.some((child) => isCurrentPath(child.path)),
+  )?.label;
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(activeChildGroup ?? null);
+
+  useEffect(() => {
+    setExpandedGroup(activeChildGroup ?? null);
+  }, [activeChildGroup]);
+
+  const toggleGroup = (label: string) => {
+    setExpandedGroup((current) => current === label ? null : label);
+  };
 
   return (
-    <motion.div
-      animate={{ opacity: isCollapsed ? 0 : 1 }}
-      className={` h-full w-64 shadow-lg pr-4  transition-transform duration-500 ${isCollapsed ? 'transform translate-x-full' : 'transform translate-x-0'}`}
-      exit={{ opacity: 0 }}
-      initial={{ opacity: 0 }}
-    >
-      <ul>
-        {routes.map((route) => (
-          <motion.li
-            key={route.label}
-            animate={{ translateY: isCollapsed ? 20 : 0, opacity: isCollapsed ? 0 : 1 }}
-            initial={{ translateY: 20, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            {route.children ? (
-              <Accordion >
-                <AccordionItem
-                  className={`transition-all duration-500 ease-in-out ${isCollapsed ? 'max-h-0 opacity-0 overflow-hidden' : 'max-h-[500px] opacity-100'}`}
-                  title={route.label}
-                >
-                  <ul className={`pl-3 p-2 rounded-b-lg`}>
-                    {route.children.map((child: TItem) => (
-                      <motion.li
-                        key={child.path}
-                        animate={{ translateY: isCollapsed ? 20 : 0, opacity: isCollapsed ? 0 : 1 }}
-                        initial={{ translateY: 20, opacity: 0 }}
-                        transition={{ duration: 0.3, delay: 0.1 }} // Add a slight delay for children
-                      >
-                        <Link className="pb-6 block" href={`${child?.path}`}>
-                          {child.label}
-                        </Link>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </AccordionItem>
-              </Accordion>
-            ) : (
-              <motion.div
-                animate={{ translateY: isCollapsed ? 20 : 0, opacity: isCollapsed ? 0 : 1 }}
-                initial={{ translateY: 20, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-              >
+    <nav aria-label="Dashboard sections">
+      <ul className="space-y-1">
+        {routes.map((route) => {
+          const activeChild = route.children?.some((child) => isCurrentPath(child.path)) ?? false;
+          const isActive = isCurrentPath(route.path) || activeChild;
+          const iconName = routeIcons[route.label];
+          const iconColor = route.label === "Premium Contents" ? "text-amber-400" : "text-primaryColor";
+
+          return (
+            <li key={route.label}>
+              {route.children ? (
+                <>
+                  <button
+                    className={`flex w-full items-center gap-2.5 rounded-[10px] px-3 py-[9px] text-left text-sm font-semibold ${
+                      isActive
+                        ? "bg-default-100 text-foreground"
+                        : "text-default-700 hover:bg-default-100/60 hover:text-foreground"
+                    }`}
+                    aria-expanded={expandedGroup === route.label}
+                    onClick={() => toggleGroup(route.label)}
+                    type="button"
+                  >
+                    {iconName ? (
+                      <span aria-hidden="true" className={`flex w-[18px] items-center justify-center ${iconColor}`}>
+                        <AdminIcon name={iconName} size={14} />
+                      </span>
+                    ) : route.label === "Settings" ? (
+                      <SettingsIcon aria-hidden="true" className={`h-[14px] w-[14px] ${iconColor}`} />
+                    ) : null}
+                    {route.label}
+                  </button>
+                  {expandedGroup === route.label && (
+                    <ul className="mt-0.5 space-y-0.5">
+                      {route.children.map((child) =>
+                        child.path ? (
+                          <li key={child.path}>
+                            <Link
+                              aria-current={isCurrentPath(child.path) ? "page" : undefined}
+                              className={`block rounded-lg py-[7px] pl-[42px] pr-3 text-sm ${
+                                isCurrentPath(child.path)
+                                  ? "font-semibold text-foreground"
+                                  : "text-default-500 hover:bg-default-100/60 hover:text-foreground"
+                              }`}
+                              href={child.path}
+                              onClick={onNavigate}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        ) : null,
+                      )}
+                    </ul>
+                  )}
+                </>
+              ) : route.path ? (
                 <Link
-                  className={`block  pl-2 py-3 transition-all duration-300`}
-                  href={`${route.path}`}
+                  aria-current={isCurrentPath(route.path) ? "page" : undefined}
+                  className={`flex items-center gap-2.5 rounded-[10px] px-3 py-[9px] text-sm font-semibold ${
+                    isCurrentPath(route.path)
+                      ? "bg-default-100 text-foreground"
+                      : "text-default-700 hover:bg-default-100/60 hover:text-foreground"
+                  }`}
+                  href={route.path ?? "#"}
+                  onClick={onNavigate}
                 >
+                  {iconName ? (
+                    <span aria-hidden="true" className={`flex w-[18px] items-center justify-center ${iconColor}`}>
+                      <AdminIcon name={iconName} size={14} />
+                    </span>
+                  ) : route.label === "Settings" ? (
+                    <SettingsIcon aria-hidden="true" className={`h-[14px] w-[14px] ${iconColor}`} />
+                  ) : null}
                   {route.label}
+                  {route.label === "Chat" && unreadCount > 0 ? (
+                    <span
+                      aria-label={`${unreadCount} unread chat messages`}
+                      className="ml-auto inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-semibold leading-none text-white"
+                    >
+                      {unreadCount > 99 ? "99+" : unreadCount}
+                    </span>
+                  ) : null}
                 </Link>
-              </motion.div>
-            )}
-          </motion.li>
-        ))}
+              ) : null}
+            </li>
+          );
+        })}
       </ul>
-      <LogoutButton/>
-    </motion.div>
+    </nav>
   );
-};
+}

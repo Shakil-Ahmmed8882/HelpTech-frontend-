@@ -47,14 +47,6 @@ export const adminRoutes: TDashboarRoutes[] = [
         label: 'All Posts',
         path: '/admin-dashboard/all-posts',
       },
-      {
-        label: 'Pending Posts',
-        path: '/admin-dashboard/pending-posts',
-      },
-      {
-        label: 'Reported Posts',
-        path: '/admin-dashboard/reported-posts',
-      },
     ],
   },
   {
@@ -69,15 +61,6 @@ export const adminRoutes: TDashboarRoutes[] = [
         path: '/admin-dashboard/payment-history',
       },
 
-    ],
-  },
-  {
-    label: 'Settings',
-    children: [
-      {
-        label: 'Activity Logs',
-        path: '/admin-dashboard/activity-logs',
-      },
     ],
   }
 ];
