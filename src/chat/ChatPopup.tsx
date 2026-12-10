@@ -79,7 +79,7 @@ export default function ChatPopup() {
   return (
     <>
       {popupOpen ? (
-        <section aria-label="Fixy chat" aria-modal="false" className="chat-popup-panel" role="region">
+        <section aria-label="Fixy chat" className="chat-popup-panel">
           <header className="chat-popup-header">
             <FixyIcon className="chat-fixy-flat" size={42} />
             <div className="chat-popup-heading">
