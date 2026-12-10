@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import Logo from "@/src/components/UI/Logo";
 
 function SuccessIcon() {
   return (
@@ -46,14 +46,12 @@ export default function PaymentSuccess({
         aria-labelledby="payment-success-title"
         className="w-full max-w-xl rounded-[24px] border border-default-200 bg-default-50 p-6 shadow-xl shadow-black/10 dark:border-white/10 dark:bg-[#18181b] sm:p-9"
       >
-        <Link
-          aria-label="HelpTech home"
-          className="mx-auto mb-7 inline-flex items-center gap-2 rounded-lg text-base font-bold tracking-tight text-default-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-zinc-50"
+        <Logo
+          className="mx-auto mb-7 rounded-lg text-default-900 dark:text-zinc-50"
           href="/"
-        >
-          <Image alt="" height={34} src="/helpTechLogo.png" width={34} />
-          HelpTech
-        </Link>
+          size={34}
+          wordmarkClassName="text-base"
+        />
 
         <div className="mx-auto mb-4 grid h-[60px] w-[60px] place-items-center rounded-full border border-success/25 bg-success/10 text-success">
           <SuccessIcon />

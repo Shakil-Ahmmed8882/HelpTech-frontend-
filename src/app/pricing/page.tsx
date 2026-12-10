@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 
+import Logo from "@/src/components/UI/Logo";
 import { useUser } from "@/src/context/user.provider";
 import { usePay } from "@/src/hooks/payment.hook";
 
@@ -99,14 +99,12 @@ export default function PricingPlan() {
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="rounded-[24px] border border-default-200 bg-default-50 px-4 py-5 shadow-sm dark:border-white/10 dark:bg-[#18181b] sm:px-7 sm:py-7 lg:px-10">
           <header className="mb-7 flex items-center justify-between gap-3 border-b border-default-200 pb-4 dark:border-white/10">
-            <Link
-              aria-label="HelpTech home"
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg text-base font-bold tracking-tight text-default-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-zinc-50"
+            <Logo
+              className="min-h-10 rounded-lg text-default-900 dark:text-zinc-50"
               href="/"
-            >
-              <Image alt="" height={34} src="/helpTechLogo.png" width={34} />
-              <span>HelpTech</span>
-            </Link>
+              size={34}
+              wordmarkClassName="text-base"
+            />
             <Link
               className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2 text-sm font-medium text-default-600 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-zinc-300"
               href="/"
