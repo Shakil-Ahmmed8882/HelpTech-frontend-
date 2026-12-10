@@ -1,18 +1,11 @@
-import Image from "next/image";
+import Link from "next/link";
 import { ReactNode } from "react";
-import { siteConfig } from "@/src/config/site";
+import Logo from "@/src/components/UI/Logo";
 
-const loginBenefits = [
-  "Write tips and guides with a rich text editor",
-  "Upvote and downvote posts and comments",
-  "Follow the people you trust",
-];
-
-const registerSteps = [
-  { title: "Read", description: "Browse the feed, filter by category, search." },
-  { title: "Write", description: "Publish tips and guides with images." },
-  { title: "Vote", description: "Upvote or downvote posts and comments." },
-  { title: "Follow", description: "Keep up with the people you trust." },
+const authFooterLinks = [
+  { label: "Terms", href: "/terms" },
+  { label: "Privacy", href: "/privacy-policy" },
+  { label: "About", href: "/about" },
 ];
 
 export default function AuthShell({
@@ -22,54 +15,40 @@ export default function AuthShell({
   children: ReactNode;
   mode: "login" | "register";
 }) {
+  const isLogin = mode === "login";
+
   return (
-    <main className="grid min-h-screen bg-background text-foreground lg:grid-cols-2">
-      <aside className="flex min-h-[250px] flex-col justify-center overflow-hidden bg-gradient-to-br from-[#0f3a57] to-[#0b1118] px-8 py-10 text-white sm:px-12 lg:min-h-screen lg:px-20">
-        <Image
-          alt="HelpTech"
-          className="mb-6 h-14 w-14 object-contain lg:mb-8 lg:h-16 lg:w-16"
-          height={64}
-          priority
-          src="/helpTechLogo.png"
-          width={64}
-        />
-        <h1 className="max-w-xl text-4xl font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-5xl lg:text-[54px]">
-          {siteConfig.description}
-        </h1>
+    <main className="flex min-h-screen flex-col bg-background text-foreground">
+      <section className="flex flex-1 flex-col items-center justify-center px-5 py-8 sm:py-12">
+        <div className="mb-5 grid h-20 w-20 place-items-center rounded-full border border-[#239DDF]/20 bg-[#239DDF]/10 shadow-[0_8px_30px_rgba(35,157,223,0.12)] sm:mb-6 sm:h-24 sm:w-24">
+          <Logo
+            className="text-foreground [&>svg]:h-12 [&>svg]:w-12 sm:[&>svg]:h-[60px] sm:[&>svg]:w-[60px]"
+            showWordmark={false}
+            size={60}
+          />
+        </div>
 
-        {mode === "login" ? (
-          <ul className="mt-7 hidden max-w-xl list-none lg:mt-9 lg:block">
-            {loginBenefits.map((benefit) => (
-              <li
-                className="border-b border-white/10 py-3 text-[15px] text-zinc-200 before:mr-2 before:font-bold before:text-primaryColor before:content-['✓']"
-                key={benefit}
-              >
-                {benefit}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="relative mt-7 hidden max-w-xl lg:mt-9 lg:block">
-            <div className="absolute bottom-5 left-[19px] top-5 w-0.5 bg-primaryColor/40" />
-            {registerSteps.map((step, index) => (
-              <div className="relative flex items-start gap-5 py-2" key={step.title}>
-                <span className="z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primaryColor font-bold text-white shadow-[0_0_0_6px_#0c1c29]">
-                  {index + 1}
-                </span>
-                <p className="pt-1 text-sm">
-                  <strong className="text-base">{step.title}</strong>
-                  <br />
-                  <span className="text-default-400">{step.description}</span>
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
-      </aside>
+        <header className="mb-8 max-w-[440px] text-center">
+          <h1 className="text-[28px] font-bold tracking-tight">{isLogin ? "Sign in" : "Create account"}</h1>
+          <p className="mt-1 text-[15px] text-default-500">{isLogin ? "Welcome back to HelpTech" : "Join HelpTech in a minute"}</p>
+        </header>
 
-      <section className="grid place-items-center px-6 py-10 sm:px-10 lg:px-12">
-        <div className="w-full max-w-[440px]">{children}</div>
+        <div className="w-full max-w-[400px]">{children}</div>
       </section>
+
+      <footer className="mt-auto px-5 pb-6 pt-2">
+        <nav aria-label="Footer" className="flex justify-center gap-6">
+          {authFooterLinks.map(({ href, label }) => (
+            <Link
+              className="rounded-sm text-xs text-default-700 transition-colors hover:text-[#239DDF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-[#c4c4cc] sm:text-sm"
+              href={href}
+              key={href}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </footer>
     </main>
   );
 }

@@ -22,6 +22,7 @@ export default function RegisterPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const redirect = searchParams.get("redirect");
+  const [provider, setProvider] = useState<"google" | "github" | null>(null);
   const { setIsLoading: setUserLoading } = useUser();
   const { mutate: handleRegistration, isPending, isSuccess } = useUserRegistration();
   const [showPassword, setShowPassword] = useState(false);
@@ -40,78 +41,105 @@ export default function RegisterPage() {
   return (
     <AuthShell mode="register">
       {isPending && <Loading />}
-      <div>
-        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Sign up with HelpTech
-        </h2>
-        <p className="mb-5 mt-1 text-sm text-default-500">
-          Create your account. Let&apos;s Get Started
-        </p>
-
-        <HTForm resolver={zodResolver(registerValidationSchema)} onSubmit={onSubmit}>
-          <div className="mb-3">
+      <div className="flex flex-col gap-5">
+        <HTForm className="flex flex-col gap-5" resolver={zodResolver(registerValidationSchema)} onSubmit={onSubmit}>
+          <div>
+            <label className="mb-2 block text-sm font-semibold" htmlFor="username">
+              Name
+            </label>
             <HTInput
               className="w-full"
-              label="Name"
+              tall
+              id="username"
               name="username"
               placeholder="Your name"
             />
           </div>
-          <div className="mb-3">
+          <div>
+            <label className="mb-2 block text-sm font-semibold" htmlFor="email">
+              Email
+            </label>
             <HTInput
               className="w-full"
-              label="Email"
+              tall
+              id="email"
               name="email"
               placeholder="you@example.com"
               type="email"
             />
           </div>
-          <div className="mb-5">
+          <div>
+            <label className="mb-2 block text-sm font-semibold" htmlFor="password">
+              Password
+            </label>
             <HTInput
               className="w-full"
+              tall
               endContent={
                 <button
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="text-default-500"
+                  className="rounded-sm text-default-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   onClick={() => setShowPassword((visible) => !visible)}
                   type="button"
                 >
                   <EyeIcon />
                 </button>
               }
-              label="Password"
+              id="password"
               name="password"
               placeholder="••••••••"
               type={showPassword ? "text" : "password"}
             />
           </div>
           <Button
-            className="h-[54px] w-full rounded-xl bg-primaryColor font-semibold text-white shadow-[0_8px_24px_rgba(35,157,223,0.3)]"
+            className="h-[52px] w-full rounded-xl bg-[#239DDF] text-base font-semibold text-white"
+            isDisabled={!!provider}
+            isLoading={isPending}
+            spinnerPlacement="start"
             type="submit"
           >
-            Register
+            Create account
           </Button>
         </HTForm>
 
-        <p className="mt-3 text-center text-xs leading-5 text-default-500">
+        <p className="-mt-2 text-center text-xs leading-5 text-default-500">
           By creating an account, you agree to our{" "}
-          <Link className="font-medium text-primaryColor hover:underline" href="/terms">Terms of Service</Link>
-          {" "}and acknowledge our{" "}
-          <Link className="font-medium text-primaryColor hover:underline" href="/privacy-policy">Privacy Policy</Link>.
+          <Link className="font-medium text-[#239DDF] hover:underline" href="/terms">
+            Terms of Service
+          </Link>{" "}
+          and acknowledge our{" "}
+          <Link className="font-medium text-[#239DDF] hover:underline" href="/privacy-policy">
+            Privacy Policy
+          </Link>
+          .
         </p>
 
-        <div className="my-5 flex items-center gap-3 text-xs text-default-500">
+        <div className="flex items-center gap-3 text-sm text-default-500">
           <Divider className="flex-1" />
           <span>or</span>
           <Divider className="flex-1" />
         </div>
-        <GoogleLoginBtn label="Sign up" />
-        <GithubLoginBtn label="Sign up" />
+        <div className="flex flex-col gap-5">
+          <GoogleLoginBtn
+            isDisabled={provider === "github"}
+            isLoading={provider === "google"}
+            label="Sign up"
+            onFail={() => setProvider(null)}
+            onStart={() => setProvider("google")}
+          />
+          <GithubLoginBtn
+            isDisabled={provider === "google"}
+            isLoading={provider === "github"}
+            label="Sign up"
+            onFail={() => setProvider(null)}
+            onStart={() => setProvider("github")}
+          />
+        </div>
 
-        <p className="mt-5 text-center text-sm text-default-500">
+        <p className="text-center text-sm text-default-500">
           Already have an account?{" "}
-          <Link className="font-semibold text-primaryColor" href="/login">
-            Login
+          <Link className="font-semibold text-[#239DDF]" href="/login">
+            Sign in
           </Link>
         </p>
       </div>

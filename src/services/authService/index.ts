@@ -13,8 +13,14 @@ import {
 import { createLoginLogoutHistory } from "../login-history";
 
 // Show the backend's message ("Invalid email or password.") instead of "AxiosError: ... 401".
-const errorMessage = (error: any) =>
-  error?.response?.data?.message || error?.message || "Something went wrong";
+// For schema failures the backend sends a generic "Validation Error" plus the real reasons in
+// errorSources, so show the first reason instead of the generic text.
+const errorMessage = (error: any) => {
+  const data = error?.response?.data;
+  const firstReason = data?.errorSources?.[0]?.message;
+
+  return firstReason || data?.message || error?.message || "Something went wrong";
+};
 
 export const registerUser = async (userData: FieldValues) => {
   try {

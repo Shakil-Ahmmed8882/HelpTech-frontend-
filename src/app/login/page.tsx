@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@nextui-org/button";
@@ -22,6 +22,7 @@ export default function LoginPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const redirect = searchParams.get("redirect");
+  const [provider, setProvider] = useState<"google" | "github" | null>(null);
   const { setIsLoading: setUserLoading } = useUser();
   const { mutate: handleUserLogin, isPending, isSuccess } = useUserLogin();
   useAuthErrorToast();
@@ -40,53 +41,73 @@ export default function LoginPage() {
   return (
     <AuthShell mode="login">
       {isPending && <Loading />}
-      <div>
-        <h2 className="text-[34px] font-bold tracking-tight">Login with HelpTech</h2>
-        <p className="mb-5 mt-1 text-sm text-default-500">
-          Welcome Back! Let&apos;s Get Started
-        </p>
-
-        <HTForm resolver={zodResolver(loginValidationSchema)} onSubmit={onSubmit}>
-          <div className="mb-4">
+      <div className="flex flex-col gap-5">
+        <HTForm className="flex flex-col gap-5" resolver={zodResolver(loginValidationSchema)} onSubmit={onSubmit}>
+          <div>
+            <label className="mb-2 block text-sm font-semibold" htmlFor="email">
+              Email
+            </label>
             <HTInput
               className="w-full"
-              label="Email"
+              tall
+              id="email"
               name="email"
               placeholder="you@example.com"
               type="email"
             />
           </div>
-          <div className="mb-5">
+          <div>
+            <label className="mb-2 block text-sm font-semibold" htmlFor="password">
+              Password
+            </label>
             <HTInput
               className="w-full"
-              label="Password"
+              tall
+              id="password"
               name="password"
               placeholder="••••••••"
               type="password"
             />
           </div>
           <Button
-            className="h-[50px] w-full rounded-xl bg-primaryColor font-semibold text-white"
+            className="h-[52px] w-full rounded-xl bg-[#239DDF] text-base font-semibold text-white"
+            isDisabled={!!provider}
+            isLoading={isPending}
+            spinnerPlacement="start"
             type="submit"
           >
-            Login
+            Sign in
           </Button>
         </HTForm>
 
-        <p className="my-5 text-center text-sm text-default-500">
-          Don&apos;t have account?{" "}
-          <Link className="font-semibold text-primaryColor" href="/register">
-            Register
-          </Link>
-        </p>
-
-        <div className="my-5 flex items-center gap-3 text-xs text-default-500">
+        <div className="flex items-center gap-3 text-sm text-default-500">
           <Divider className="flex-1" />
           <span>or</span>
           <Divider className="flex-1" />
         </div>
-        <GoogleLoginBtn label="Sign in" />
-        <GithubLoginBtn label="Sign in" />
+        <div className="flex flex-col gap-5">
+          <GoogleLoginBtn
+            isDisabled={provider === "github"}
+            isLoading={provider === "google"}
+            label="Sign in"
+            onFail={() => setProvider(null)}
+            onStart={() => setProvider("google")}
+          />
+          <GithubLoginBtn
+            isDisabled={provider === "google"}
+            isLoading={provider === "github"}
+            label="Sign in"
+            onFail={() => setProvider(null)}
+            onStart={() => setProvider("github")}
+          />
+        </div>
+
+        <p className="text-center text-sm text-default-500">
+          New to HelpTech?{" "}
+          <Link className="font-semibold text-[#239DDF]" href="/register">
+            Create an account
+          </Link>
+        </p>
       </div>
     </AuthShell>
   );
