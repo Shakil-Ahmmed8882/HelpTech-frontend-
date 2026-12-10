@@ -3,6 +3,7 @@
 import { ReactNode, useState } from "react";
 import SidebarWrapper from "./sidebar/SidebarWrapper";
 import DashboardNavbar from "./navbar/DashboardNavbar";
+import ChatPopup from "@/src/chat/ChatPopup";
 
 export default function DashboardShell({ children }: { children: ReactNode }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -26,6 +27,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
           {children}
         </DashboardNavbar>
       </div>
+      <ChatPopup />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { TDashboarRoutes } from "@/src/routes/userRoutes";
 import { AdminIcon, type AdminIconName } from "@/src/components/admin/AdminIcon";
 import { SettingsIcon } from "@/src/assets/icons";
+import { useChat } from "@/src/chat/ChatProvider";
 
 const routeIcons: Record<string, AdminIconName> = {
   Home: "home",
@@ -14,6 +15,7 @@ const routeIcons: Record<string, AdminIconName> = {
   "Post Management": "edit",
   "News Feed": "filter",
   "Premium Contents": "star",
+  Chat: "chat",
   "History Management": "clock",
 };
 
@@ -25,6 +27,7 @@ export function SidebarMenu({
   onNavigate: () => void;
 }) {
   const pathname = usePathname();
+  const { unreadCount } = useChat();
   const isCurrentPath = (path?: string) =>
     Boolean(path && (pathname === path || pathname === path.replace(/\/$/, "")));
 
@@ -115,6 +118,14 @@ export function SidebarMenu({
                     <SettingsIcon aria-hidden="true" className={`h-[14px] w-[14px] ${iconColor}`} />
                   ) : null}
                   {route.label}
+                  {route.label === "Chat" && unreadCount > 0 ? (
+                    <span
+                      aria-label={`${unreadCount} unread chat messages`}
+                      className="ml-auto inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-semibold leading-none text-white"
+                    >
+                      {unreadCount > 99 ? "99+" : unreadCount}
+                    </span>
+                  ) : null}
                 </Link>
               ) : null}
             </li>

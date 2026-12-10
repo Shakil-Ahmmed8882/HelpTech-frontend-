@@ -48,7 +48,7 @@ export default function DashboardNavbar({
           <MenuIcon />
         </button>
         <h1 className="block w-auto shrink-0 text-lg font-bold sm:w-[200px]">
-          Dashboard
+          {pathname === "/user-dashboard/chat" ? "Chat" : "Dashboard"}
         </h1>
         <form className="hidden w-full max-w-[520px] sm:block" onSubmit={submitSearch}>
           <Input

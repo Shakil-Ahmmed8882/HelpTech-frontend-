@@ -52,6 +52,10 @@ export const userRoutes: TDashboarRoutes[] = [
       path: '/user-dashboard/news-feed',
     },
     {
+      label: 'Chat',
+      path: '/user-dashboard/chat',
+    },
+    {
       label: 'Premium Contents',
       path: '/user-dashboard/premium-contents',
     },
