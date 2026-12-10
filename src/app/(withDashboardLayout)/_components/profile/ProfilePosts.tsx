@@ -1,5 +1,5 @@
 import { format, formatDistanceToNow } from "date-fns";
-import Image from "next/image";
+import PostImage from "@/src/components/UI/PostImage";
 import Link from "next/link";
 import { EyeIcon, DislikeIcon, LikeIcon, MessageCircle } from "@/src/components/icons";
 import { useGetAllOfMyPosts } from "@/src/hooks/post.hook";
@@ -24,17 +24,20 @@ function PostSkeleton() {
 function PostThumbnail({ post }: { post: IPost }) {
   return (
     <div className="relative hidden h-[100px] w-full overflow-hidden rounded-[14px] border border-default-200 dark:border-white/10 sm:block">
-      {post.images?.[0] ? (
-        <Image alt={post.title} className="object-cover" fill sizes="200px" src={post.images[0]} unoptimized />
-      ) : (
-        <div aria-hidden="true" className="grid h-full place-items-center bg-gradient-to-br from-[#12425f] via-[#1b2a3a] to-[#2b2057]">
-          <svg className="h-16 w-16 text-white/50" fill="none" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="14" stroke="currentColor" strokeWidth="2" />
-            <circle cx="50" cy="50" r="32" stroke="currentColor" strokeOpacity=".7" strokeWidth="2" />
-            <circle cx="50" cy="50" r="46" stroke="currentColor" strokeOpacity=".35" strokeWidth="2" />
-          </svg>
-        </div>
-      )}
+      <PostImage
+        alt={post.title}
+        fallback={
+          <div aria-hidden="true" className="grid h-full place-items-center bg-gradient-to-br from-[#12425f] via-[#1b2a3a] to-[#2b2057]">
+            <svg className="h-16 w-16 text-white/50" fill="none" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="14" stroke="currentColor" strokeWidth="2" />
+              <circle cx="50" cy="50" r="32" stroke="currentColor" strokeOpacity=".7" strokeWidth="2" />
+              <circle cx="50" cy="50" r="46" stroke="currentColor" strokeOpacity=".35" strokeWidth="2" />
+            </svg>
+          </div>
+        }
+        sizes="200px"
+        src={post.images?.[0]}
+      />
     </div>
   );
 }

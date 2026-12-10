@@ -1,5 +1,5 @@
 import { Avatar } from "@nextui-org/avatar";
-import Image from "next/image";
+import PostImage from "@/src/components/UI/PostImage";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import { DislikeIcon, EyeIcon, LikeIcon, MessageCircle } from "@/src/components/icons";
@@ -34,18 +34,13 @@ export default function PremiumPostCard({ post }: { post: IPost }) {
         className="relative mb-3 block h-[150px] overflow-hidden rounded-xl border border-default-200 dark:border-white/10 sm:h-[165px]"
         href={`/post/${post._id}`}
       >
-        {post.images?.[0] ? (
-          <Image
-            alt={post.title}
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-            fill
-            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-            src={post.images[0]}
-            unoptimized
-          />
-        ) : (
-          <div aria-hidden="true" className="h-full w-full bg-gradient-to-br from-[#12425f] via-[#1b2a3a] to-[#2b2057]" />
-        )}
+        <PostImage
+          alt={post.title}
+          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          fallback={<div aria-hidden="true" className="h-full w-full bg-gradient-to-br from-[#12425f] via-[#1b2a3a] to-[#2b2057]" />}
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+          src={post.images?.[0]}
+        />
         <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-amber-300 backdrop-blur-sm">
           <StarIcon /> Premium
         </span>

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import PostImage from "@/src/components/UI/PostImage";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -281,11 +281,7 @@ function TrendingPostRow({ post, rank, index }: { post: IPost; rank: number; ind
         {String(rank).padStart(2, "0")}
       </span>
       <span className="relative h-[58px] w-[72px] shrink-0 overflow-hidden rounded-[10px] outline outline-1 outline-black/10 outline-offset-[-1px] dark:outline-white/10 sm:w-[86px]">
-        {post.images?.[0] ? (
-          <Image alt="" className="object-cover" fill sizes="86px" src={post.images[0]} unoptimized />
-        ) : (
-          <PostCoverArt index={index} />
-        )}
+        <PostImage fallback={<PostCoverArt className="h-full w-full" index={index} />} sizes="86px" src={post.images?.[0]} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="line-clamp-2 block text-sm font-semibold leading-5 text-foreground group-hover:text-primaryColor sm:text-[15px]">
