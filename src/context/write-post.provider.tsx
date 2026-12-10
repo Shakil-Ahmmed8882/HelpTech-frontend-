@@ -67,7 +67,7 @@ export function WritePostProvider({ children }: { children: ReactNode }) {
           if (!isOpen) handleRequestClose();
         }}
         scrollBehavior="inside"
-        size={modalMode === "write" ? "xl" : "sm"}
+        size={modalMode === "write" ? "5xl" : "sm"}
       >
         <ModalContent className="flex max-h-full flex-col overflow-hidden">
           {modalMode === "write" ? (
