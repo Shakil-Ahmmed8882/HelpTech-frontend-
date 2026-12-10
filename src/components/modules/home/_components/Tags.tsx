@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import WritePostLink from "@/src/components/modules/write/WritePostLink";
 
 const categories = [
   { id: 1, name: "All", tag: "all" },
@@ -27,15 +28,16 @@ const Category = ({ variant = "chips" }: { variant?: "chips" | "rail" | "home" }
 
   if (variant === "home") {
     return (
-      <div className="mx-auto flex max-w-full justify-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-center">
+      <div className="flex max-w-full justify-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:justify-end">
         <div aria-label="Post categories" className="flex w-max items-center justify-center gap-2.5" role="group">
           {categories.map((category) => {
             const selected = activeTag === category.tag;
 
             return (
               <button
+                aria-label={`${category.name} posts`}
                 aria-pressed={selected}
-                className={`shrink-0 rounded-full border px-[18px] py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                   selected
                     ? "border-white bg-white text-black"
                     : "border-default-200 text-default-500 hover:bg-default-100 hover:text-foreground dark:border-white/10 dark:text-[#a1a1aa] dark:hover:bg-[#27272a] dark:hover:text-white"
@@ -56,12 +58,11 @@ const Category = ({ variant = "chips" }: { variant?: "chips" | "rail" | "home" }
   if (variant === "rail") {
     return (
       <nav aria-label="Categories" className="flex flex-col">
-        <Link
+        <WritePostLink
           className="mb-6 block rounded-full bg-primaryColor px-4 py-3 text-center font-semibold text-white"
-          href="/write"
         >
           ✎ Write
-        </Link>
+        </WritePostLink>
         <h2 className="mb-2 mt-1 font-mono text-xs uppercase tracking-[0.14em] text-default-500">
           Categories
         </h2>

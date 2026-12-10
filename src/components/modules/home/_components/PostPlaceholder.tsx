@@ -59,13 +59,13 @@ export function PostAvatar({
   );
 }
 
-export function PostCoverArt({ index }: { index: number }) {
+export function PostCoverArt({ index, className }: { index: number; className?: string }) {
   const { hues, art } = coverVariants[index % coverVariants.length];
 
   return (
     <div
       aria-hidden="true"
-      className="relative h-[60px] w-full shrink-0 overflow-hidden rounded-[12px]"
+      className={`relative shrink-0 overflow-hidden rounded-[12px] ${className ?? "h-[60px] w-full"}`.trim()}
       style={{
         background: `linear-gradient(135deg,hsl(${hues[0]} 70% 30%),hsl(${hues[1]} 60% 22%))`,
       }}
@@ -180,10 +180,10 @@ export default function PostPlaceholder({
   return (
     <article
       aria-hidden="true"
-      className="rounded-[18px] border border-default-200 bg-default-50 p-[18px] text-foreground dark:border-white/10 dark:bg-[#18181b]"
-      style={dimmed ? { opacity: 0.55 } : undefined}
+      className={`rounded-[18px] border border-default-200 bg-default-50 p-[18px] text-foreground dark:border-white/10 dark:bg-[#18181b] ${dimmed ? "pointer-events-none select-none" : ""}`.trim()}
+      style={dimmed ? { opacity: 0.42 } : undefined}
     >
-      <PostCoverArt index={index} />
+      <PostCoverArt className="h-[110px] w-full" index={index} />
       <div className="h-3" />
       <div className="flex items-center gap-2.5">
         <PostAvatar index={index} />

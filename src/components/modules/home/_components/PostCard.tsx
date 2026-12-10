@@ -49,7 +49,7 @@ export default function PostCard({ post, index }: { post: IPost; index: number }
     >
       <article className="h-full rounded-[18px] border border-default-200 bg-default-50 p-[18px] text-foreground transition-colors group-hover:border-default-300 dark:border-white/10 dark:bg-[#18181b] dark:group-hover:border-white/20">
         {coverImage && !imageFailed ? (
-          <div className="relative h-[60px] w-full overflow-hidden rounded-[12px]">
+          <div className="relative h-[110px] w-full overflow-hidden rounded-[12px] outline outline-1 outline-black/10 outline-offset-[-1px] dark:outline-white/10">
             <Image
               alt=""
               className="object-cover"
@@ -61,7 +61,7 @@ export default function PostCard({ post, index }: { post: IPost; index: number }
             />
           </div>
         ) : (
-          <PostCoverArt index={index} />
+          <PostCoverArt className="h-[110px] w-full" index={index} />
         )}
 
         <div className="h-3" />
