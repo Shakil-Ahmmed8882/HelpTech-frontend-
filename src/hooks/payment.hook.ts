@@ -1,10 +1,17 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { getAllPaymentHistories, getAllPaymentHistoriesOfSingleUser, pay } from "../services/payment";
+import type { PaymentCheckout } from "../services/payment";
 
 export const usePay = () => {
-  return useMutation<any, Error, number>({
+  return useMutation<PaymentCheckout, Error, number>({
     mutationKey: ["PAYMETNT"],
-    mutationFn: async (amount: number) => await pay(amount)});
+    mutationFn: async (amount: number) => {
+      const result = await pay(amount);
+      if (!result.success) throw new Error(result.message);
+      return result;
+    },
+    retry: false,
+  });
 };
 
 

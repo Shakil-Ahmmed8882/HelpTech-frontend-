@@ -98,7 +98,7 @@ export const getNewAccessToken = async () => {
     // reads the token from the body (cookie-parser never saw the old custom "cookies" header).
     const res = await axios.post(`${envConfig.baseApi}/auth/refresh-token`, {
       refreshToken,
-    });
+    }, { timeout: 8_000, signal: AbortSignal.timeout(8_000) });
 
     return res.data?.data;
   } catch (error) {

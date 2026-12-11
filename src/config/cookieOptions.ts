@@ -1,7 +1,6 @@
 // Cookie options for the auth cookies.
 // refreshToken is only ever read on the server, so it is httpOnly.
-// accessToken is NOT httpOnly on purpose: after a premium payment the browser rewrites it
-// (app/pricing/payment-success). Move that into a server action, then add httpOnly here.
+// Payment confirmation refreshes these cookies through a server action.
 const secure = process.env.NODE_ENV === "production";
 
 export const accessCookieOptions = {
